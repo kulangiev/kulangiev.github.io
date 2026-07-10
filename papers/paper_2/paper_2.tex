@@ -28,7 +28,7 @@
 \maketitle
 
 \begin{abstract}
-\noindent In a companion paper, we showed that the Painlev\'{e}-Gullstrand (PG) flow $v = \sqrt{2GM/r}$ regularizes the static-metric pathology of the logarithmic superfluid vacuum, yielding the PPN parameter $\gamma = 1$ for any barotropic equation of state. Here we derive this macroscopic flow as a collective mean-field effect of $N$ microscopic vortex-Gausson solitons---the topological defects of the logarithmic condensate. We show that the self-consistency requirement selects the PG flow uniquely: the static solution fails catastrophically (the spatial-to-temporal metric ratio diverges at the background equation-of-state exponent $\alpha = -1$), while the PG flow closes the self-consistency loop exactly. Postulating that each soliton sources the acoustic metric through a localized perturbation, we derive the emergent gravitational constant $\Geff \sim c^2/(\xi^2\rho_0)$, where $\xi$ is the healing length and $\rho_0$ is the vacuum condensate mass density. This expression is universal---independent of the source mass $M$ and the distance $r$. Matching $\Geff$ to Newton's constant, combined with the natural condensate packing density $n_0 \sim 1/\xi^3$, determines $\xi \sim \ell_P$ (the Planck length) and $\rho_0 \sim m_P/\ell_P^3$ (the Planck density). An independent derivation from the Bernoulli relation of the logarithmic fluid confirms that Newtonian gravity ($\delta\rho \propto 1/r$) requires exactly the PG velocity profile ($v^2 \propto 1/r$). The continuity constraint is discussed as an open problem.
+\noindent In a companion paper, we showed that the Painlev\'{e}-Gullstrand (PG) flow $v = \sqrt{2GM/r}$ regularizes the static-metric pathology of the logarithmic superfluid vacuum, yielding the PPN parameter $\gamma = 1$ for any barotropic equation of state. Here we analyze this macroscopic flow as a collective effect of $N$ microscopic vortex-Gausson solitons---the topological defects of the logarithmic condensate---and establish the conditions a self-consistent collective flow must satisfy. We show that the self-consistency requirement is met by the PG flow but not by the static configuration: the static solution is ill-defined (the spatial-to-temporal metric ratio diverges at the background equation-of-state exponent $\alpha = -1$), while the PG flow closes the self-consistency loop. The PG profile is the unique \emph{irrotational} weak-field solution carrying a Newtonian potential; whether vortical or multi-fluid configurations admit others is left open. Postulating that each soliton sources the acoustic metric through a localized perturbation, we derive the emergent gravitational constant $\Geff \sim c^2/(\xi^2\rho_0)$, where $\xi$ is the healing length and $\rho_0$ is the vacuum condensate mass density. This expression is universal---independent of the source mass $M$ and the distance $r$. Matching $\Geff$ to Newton's constant, combined with the natural condensate packing density $n_0 \sim 1/\xi^3$, determines $\xi \sim \ell_P$ (the Planck length) and $\rho_0 \sim m_P/\ell_P^3$ (the Planck density). An independent derivation from the Bernoulli relation of the logarithmic fluid confirms that Newtonian gravity ($\delta\rho \propto 1/r$) requires exactly the PG velocity profile ($v^2 \propto 1/r$). The continuity constraint is discussed as an open problem.
 \end{abstract}
 
 
@@ -45,9 +45,9 @@ In a companion paper~\cite{kulangiev_2026}, we established that a superfluid vac
 
 (iii) The static pathology: the static acoustic metric gives $\gamma_{\mathrm{static}} = (1-\alpha)/(1+\alpha)$, which has a pole at $\alpha = -1$. The relativistic logarithmic equation of state at the background density gives precisely $\alpha = -1$, making the static acoustic metric mathematically ill-defined.
 
-(iv) The PG solution: the flowing acoustic metric with $v(r) = \sqrt{2\Geff M/r}$ gives $\gamma = 1$ exactly, and is the unique self-consistent weak-field configuration.
+(iv) The PG solution: the flowing acoustic metric with $v(r) = \sqrt{2\Geff M/r}$ gives $\gamma = 1$ exactly, and is the unique self-consistent irrotational weak-field configuration.
 
-The central open problem identified in~\cite{kulangiev_2026} was the derivation of the macroscopic PG flow from the microscopic soliton dynamics. In this paper, we close this gap. We show that the collective effect of $N$ vortex-Gausson solitons embedded in the logarithmic condensate produces a macroscopic gravitational potential $\Phi = -\Geff M/r$ through the coarse-grained acoustic metric, and that the self-consistency of this metric uniquely selects the PG flow. We derive the emergent gravitational constant $\Geff$ in terms of microscopic parameters and show that matching it to Newton's $G$ determines the vacuum condensate density.
+The central open problem identified in~\cite{kulangiev_2026} was the derivation of the macroscopic PG flow from the microscopic soliton dynamics. In this paper we address this problem within a coarse-grained mean-field treatment: postulating that each vortex-Gausson sources a localized perturbation of the acoustic metric, we show that the collective potential is $\Phi = -\Geff M/r$, that self-consistency of the coarse-grained metric selects the PG flow over the ill-defined static alternative, and that the resulting gravitational constant $\Geff$, matched to Newton's $G$, fixes the vacuum condensate density. The derivation of the single-soliton perturbation itself from the underlying field equations, and the steady-state continuity mechanism, remain open (Secs.~\ref{sec:G_eff},~\ref{sec:continuity}).
 
 
 % ====================================================================
@@ -64,13 +64,32 @@ The vacuum condensate is described by a complex order parameter $\psi(x,t)$ sati
 \end{equation}
 with healing length $\xi = \heff/(\meff \cs)$ setting the microscopic scale. The Madelung decomposition $\psi = \sqrt{\rho}\,e^{iS/\heff}$ yields a continuity equation and a Hamilton-Jacobi equation coupling the condensate density $\rho$ and flow velocity $\mathbf{v} = \nabla S/\meff$~\cite{kulangiev_2026}.
 
-\paragraph{Two distinct densities}
-A dimensional clarification: in the relativistic Lagrangian $\mathcal{L} = \rho X - V(\rho)$ with $X = \partial_\mu S\,\partial^\mu S$, the variable $\rho = |\psi|^2$ has units of inverse-energy-volume, not mass density~\cite{kulangiev_2026}. The physical mass density of the condensate, the quantity one would measure as kg/m$^3$, is computed from the time-time component of the stress-energy tensor:
+
+\paragraph{Notation for densities}
+The framework distinguishes two physically separate density-like quantities, which have \emph{different dimensions} and must not be conflated (Table~\ref{tab:densities}). The order-parameter amplitude $\rho = |\psi|^2$ is the Lagrangian field variable; in $\mathcal{L} = \rho X - V(\rho)$ with $X = \partial_\mu S\,\partial^\mu S$ it carries units of inverse-energy-volume~\cite{kulangiev_2026}. The physical mass density---the quantity measured in kg/m$^3$ that sources gravity---is the time-time component of the stress-energy tensor,
 \begin{equation}
     \rho_{\mathrm{mass}} = T_{00}/c^2 = [\rho V'(\rho) + V(\rho)]/c^2\,,
 \label{eq:rho_mass_def}
 \end{equation}
-which at the background reduces to a constant. Throughout this paper, when $\rho_0$ appears in dimensional formulae for the gravitational coupling (Eqs.~\ref{eq:G_eff}, \ref{eq:planck_scale}), we mean $\rho_0^{\mathrm{phys}} = T_{00}/c^2$ at the background; when $\rho$ or $\rho_0$ appears in the field equations and Bernoulli relations (Eqs.~\ref{eq:log_kg}, \ref{eq:bernoulli_log}), we mean the Lagrangian variable. The two are linearly related at fixed background through Eq.~(\ref{eq:rho_mass_def}); the conversion factor is absorbed into the O(1) prefactors of the dimensional analysis below.
+which reduces to a constant at the background. The map from $|\psi|^2$ to $\rho_{\mathrm{mass}}$ in Eq.~(\ref{eq:rho_mass_def}) carries dimensions and is not a numerical rescaling. The symbol $\rho_0$ denotes the background \emph{mass} density $\rho_{\mathrm{mass}}$ at the background throughout this paper; the order-parameter amplitude appears only in the field equation~(\ref{eq:log_kg}), the Bernoulli relation~(\ref{eq:bernoulli_log}), and the simulation~(Sec.~\ref{sec:numerics}), where it enters as $|\psi|^2/\rho_0$ in dimensionless normalized form.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lll}
+\hline
+Symbol & Meaning & Units \\
+\hline
+$\rho_0$ & background mass density (sources $\Geff$, Eq.~\ref{eq:G_eff}) & kg/m$^3$ \\
+$\rho_{\mathrm{mass}}$ & physical mass density, $T_{00}/c^2$ & kg/m$^3$ \\
+$|\psi|^2$ & order-parameter amplitude (Lagrangian variable) & (energy$\cdot$volume)$^{-1}$ \\
+$\bar\rho(r)$ & coarse-grained order-parameter amplitude, $\langle|\psi|^2\rangle_\ell$ & (energy$\cdot$volume)$^{-1}$ \\
+$\bar\rho_0$ & background value of $\bar\rho$ & (energy$\cdot$volume)$^{-1}$ \\
+$\rho_c$ & reference density in $V(\rho)$, $\rho_c = e\rho_0$ & as $|\psi|^2$ \\
+\hline
+\end{tabular}
+\caption{Density quantities. The mass density $\rho_0$ and the order-parameter amplitude $|\psi|^2$ are physically distinct and dimensionally different, related (at the background) by the dimensionful map Eq.~(\ref{eq:rho_mass_def}); they are not interchangeable.}
+\label{tab:densities}
+\end{table}
 
 In the superfluid vacuum model, fundamental particles are topological defects---vortex-Gaussons---with core size $\sim\xi$ and energy $E_v$~\cite{bialynicki_birula_1979,avdeenkov_2011}. A macroscopic gravitating body (star, planet) consists of $N = M/m$ such solitons, where $M$ is the total mass and $m$ is the mass per particle. The gravitational field is measured at distances $r \gg R_{\mathrm{star}} \gg N^{1/3}\xi$, far from any individual soliton.
 
@@ -85,7 +104,7 @@ We introduce a coarse-graining scale $\ell$ satisfying $\xi \ll \ell \ll r$ and 
 \end{align}
 where $n(r)$ is the number density of solitons. The macroscopic condensate density $\rhob$ is conceptually distinct from the particle mass density $\rho_{\mathrm{mass}}$: the former describes the vacuum substrate, the latter describes the matter embedded within it.
 
-\newpage
+
 \subsection{Coarse-grained equations}
 
 After coarse-graining, the condensate obeys the steady-state Euler equations:
@@ -115,7 +134,7 @@ The acoustic metric in Painlev\'{e}-Gullstrand form is~\cite{unruh_1981,visser_1
     ds^2 = \frac{\rhob}{\cs}\!\left[-(c_s^2 - \vb^2)\,dt^2 - 2\vb\,dr\,dt + dr^2 + r^2 d\Omega^2\right]\,.
 \label{eq:acoustic_metric}
 \end{equation}
-Transforming to Schwarzschild-like coordinates via $dT = dt + \vb\,dr/(c_s^2 - \vb^2)$:
+The overall conformal prefactor $\rhob/\cs$ is fixed only up to a constant background normalization; it cancels identically in null-geodesic observables and in the metric ratios $\delta g/g$ (Eqs.~\ref{eq:phi_from_metric}, \ref{eq:gtt_two_channel}) from which $\gamma$ and $\Phieff$ are read, so its dimension does not enter any physical result. Transforming to Schwarzschild-like coordinates via $dT = dt + \vb\,dr/(c_s^2 - \vb^2)$:
 \begin{align}
     g_{TT} &= -\frac{\rhob}{\cs}(c_s^2 - \vb^2)\,,\\
     g_{rr} &= \frac{\rhob\,\cs}{c_s^2 - \vb^2}\,.
@@ -128,12 +147,12 @@ The effective Newtonian potential is read off from the temporal component:
 
 \subsection{Solution A: Static (\texorpdfstring{$\vb = 0$}{v=0})}
 
-With no flow, the density perturbation $\epsilon = \delta\rhob/\rho_0$ creates~\cite{kulangiev_2026}:
+With no flow, the density perturbation $\epsilon = \delta\rhob/\bar\rho_0$ creates~\cite{kulangiev_2026}:
 \begin{equation}
     \frac{\delta g_{TT}}{g_{TT}} = (1+\alpha)\,\epsilon\,,\qquad
     \frac{\delta g_{rr}}{g_{rr}} = (1-\alpha)\,\epsilon\,,
 \end{equation}
-where $\alpha = d\ln c_s / d\ln\rho$. The corresponding PPN parameter is
+where $\alpha = d\ln c_s / d\ln\bar\rho$. The corresponding PPN parameter is
 \begin{equation}
     \gamma_{\mathrm{static}} = \frac{1-\alpha}{1+\alpha}\,.
 \label{eq:gamma_static}
@@ -146,13 +165,13 @@ For the relativistic logarithmic equation of state at the background density, $\
 The static acoustic metric is mathematically pathological: the spatial metric perturbation diverges relative to the temporal one, and no finite weak-field expansion around the static background exists. Physically, the pole signals that the static configuration is not a stable background for perturbations of the density alone. Any consistent treatment must therefore introduce additional dynamical content beyond the static density channel; this is the role of the macroscopic flow developed in Sec.~\ref{sec:solution_b}.
 
 
-\subsection{Solution B: Painlev\'{e}-Gullstrand flow \texorpdfstring{($\vb = \sqrt{2|\Phieff|}$, $\rhob \approx \rho_0$)}{(v = sqrt(2|Phi\_eff|), rho approx rho\_0)}}
+\subsection{Solution B: Painlev\'{e}-Gullstrand flow \texorpdfstring{($\vb = \sqrt{2|\Phieff|}$, $\rhob \approx \bar\rho_0$)}{(v = sqrt(2|Phi\_eff|), rhobar approx rhobar\_0)}}
 \label{sec:solution_b}
 
-With $\vb^2 = 2|\Phieff|$ and $\rhob = \rho_0$:
+With $\vb^2 = 2|\Phieff|$ and $\rhob = \bar\rho_0$ (the amplitude at its background value):
 \begin{align}
-    g_{TT} &\approx -\rho_0 c_s\,(1 - 2U)\,,\\
-    g_{rr} &\approx \frac{\rho_0}{c_s}\,(1 + 2U)\,,
+    g_{TT} &\approx -\bar\rho_0 c_s\,(1 - 2U)\,,\\
+    g_{rr} &\approx \frac{\bar\rho_0}{c_s}\,(1 + 2U)\,,
 \end{align}
 where $U = \Geff M/(c_s^2 r)$ is the dimensionless potential. This gives $\Phieff = -\Geff M/r$ and $\gamma = 1$.
 
@@ -164,10 +183,10 @@ The Bernoulli equation verifies self-consistency: with $\vb^2 = 2|\Phieff|$ and 
 
 The PG flow does perturb the condensate density. The fluid's own Bernoulli relation---the linearized Hamilton-Jacobi equation with \emph{no} externally inserted potential (Sec.~\ref{sec:bernoulli})---reads $\tfrac{1}{2}\vb^2 + \tilde{c}_s^2\,\epsilon = 0$, giving a genuine first-order depletion
 \begin{equation}
-    \epsilon \equiv \frac{\delta\rhob}{\rho_0} = -\frac{\vb^2}{2\tilde{c}_s^2} = -2U \neq 0\,,
+    \epsilon \equiv \frac{\delta\rhob}{\bar\rho_0} = -\frac{\vb^2}{2\tilde{c}_s^2} = -2U \neq 0\,,
 \label{eq:epsilon_depletion}
 \end{equation}
-where $\tilde{c}_s^2 = \heff^2 b_R/(2\meff^2) = c^2/2$ is the stiffness of the Hamilton-Jacobi flow-density relation, fixed exactly by the Gausson invariant $b_R\sigma^2=1$ with $\sigma=\xi$~\cite{kulangiev_2026e}, and $U = \Geff M/(c^2 r) > 0$. The density does not vanish around a gravitating mass; it is depleted at $O(U)$.
+where $\tilde{c}_s^2 = \heff^2 b_R/(2\meff^2) = c^2/2$ is the stiffness of the Hamilton-Jacobi flow-density relation, fixed exactly by the Gausson invariant $b_R\sigma^2=1$ with $\sigma=\xi$~\cite{kulangiev_2026e}, and $U = \Geff M/(c_s^2 r) > 0$. The density does not vanish around a gravitating mass; it is depleted at $O(U)$.
 
 What vanishes is the \emph{gravitational effect} of this depletion. Expanding the temporal metric component $g_{TT} = -(\rhob/c_s)(c_s^2 - \vb^2)$ to first order with $c_s \propto \rhob^{\,\alpha}$ separates a density channel from a flow channel:
 \begin{equation}
@@ -207,6 +226,7 @@ agreeing with the metric-derived depletion of Sec.~\ref{sec:density_decoupling},
 
 It is tempting to close the argument by Poisson's equation: a Newtonian potential $\Phi \propto 1/r$ would imply a density well $\delta\rho \propto 1/r$, which with Eq.~(\ref{eq:bernoulli_relation}) gives $v^2 \propto 1/r$. This route is \emph{not} valid here. As shown in Sec.~\ref{sec:density_decoupling}, at the background exponent $\alpha = -1$ the density perturbation decouples from the temporal metric: the depletion is real but produces no first-order potential, and there is no ``$\Phi \propto -\delta\rho$'' identification for the Poisson step to act on. The density well comes along for the ride; it does not drive the geometry.
 
+\newpage
 \subsection{The flow-sourced profile}
 
 The potential is carried by the flow. At $\alpha=-1$ the flow-sourced potential is $\Phieff = -\tfrac{1}{2}v^2$ (Eq.~\ref{eq:phi_eff_flow}), and the fluid's equation of motion $\tfrac12 v^2 + \Phieff = 0$ is then satisfied identically---the self-consistency identity that makes PG valid for any barotropic equation of state. The radial profile is fixed by requiring the flow to reproduce the Newtonian potential of a mass $M$, with $\Geff$ derived independently in Sec.~\ref{sec:G_eff}:
@@ -264,7 +284,7 @@ A second relation is required to fix $\xi$ and $\rho_0$ separately. The natural 
     \rho_0 = m_{\mathrm{eff}}\,n_0 \sim \frac{m_{\mathrm{eff}}}{\xi^3}\,,
 \label{eq:rho_packing}
 \end{equation}
-where $m_{\mathrm{eff}}$ is the mass of one condensate particle. Combined with the healing-length relation $\xi = \hbar/(m_{\mathrm{eff}}\,c)$ from the soliton-core balance condition~\cite{kulangiev_2026}, Eqs.~(\ref{eq:G_match})~and~(\ref{eq:rho_packing}) yield:
+Equation~(\ref{eq:rho_packing}) expresses the mass density directly in terms of the condensate particle mass and number density; it is a natural-packing \emph{assumption}, not a derivation, and supplies the second relation needed to close the dimensional system. The full closure---including the Gausson energy functional that fixes $m_{\mathrm{eff}}$ and the demonstration that this system is consistent---is carried out in the Planck-scale companion paper~\cite{kulangiev_2026e}. Eqs.~(\ref{eq:G_match})~and~(\ref{eq:rho_packing}) yield:
 \begin{equation}
     m_{\mathrm{eff}}^2 \sim \frac{\hbar\,c}{G}\,,\quad\text{i.e.}\quad m_{\mathrm{eff}} \sim m_P\,,
 \label{eq:meff_planck}
@@ -280,6 +300,7 @@ The detailed self-consistency derivation, including O(1) prefactors, is presente
 
 
 % ====================================================================
+\newpage
 \section{Numerical Verification of the Soliton Building Block}
 \label{sec:numerics}
 % ====================================================================
@@ -318,9 +339,9 @@ This result establishes that a \emph{single} vortex-Gausson cannot produce the P
 
 \subsection{PG flow self-consistency and stability}
 
-The preceding subsections verify the soliton building block. We now verify the collective result: that the PG inflow $v = \sqrt{2\Geff M/r}$ with $\rho \approx \rho_0$ is a self-consistent and dynamically stable solution of the coarse-grained Euler equations with the relativistic logarithmic equation of state.
+The preceding subsections verify the soliton building block. We now test a narrower claim: that the PG inflow $v = \sqrt{2\Geff M/r}$ with $\bar\rho \approx \bar\rho_0$ is a \emph{dynamically stable} solution of the coarse-grained Euler equations with the relativistic logarithmic equation of state. We stress at the outset that this simulation imposes the gravitational potential externally and tests the \emph{stability} of the PG configuration under perturbation; it does not demonstrate that the flow \emph{emerges} self-consistently from the soliton dynamics, which remains the open problem of Sec.~\ref{sec:continuity}.
 
-We solve the one-dimensional spherical Euler equations (continuity and momentum) on a radial grid of 4096 points ($r \in [5, 400]$) with the relativistic logarithmic sound speed $c_s^2 = c^2/[2\ln(\rho/\rho_c) + 3]$ (Paper~1~\cite{kulangiev_2026}), a gravitational source $\Phi = -GM/r$, and a distributed sink $\mathcal{S}(r) = \rho_0\,|\nabla\cdot\mathbf{v}_{\mathrm{PG}}|$ balancing the PG flow divergence (Sec.~\ref{sec:continuity}). Time integration uses a third-order TVD Runge-Kutta scheme with CFL number 0.25.
+We solve the one-dimensional spherical Euler equations (continuity and momentum) on a radial grid of 4096 points ($r \in [5, 400]$; convergence in resolution and domain size is documented below) with the relativistic logarithmic sound speed $c_s^2 = c^2/[2\ln(\rho/\rho_c) + 3]$ (Paper~1~\cite{kulangiev_2026}), a gravitational source $\Phi = -GM/r$, and a distributed sink $\mathcal{S}(r) = \rho_0\,|\nabla\cdot\mathbf{v}_{\mathrm{PG}}|$ balancing the PG flow divergence (Sec.~\ref{sec:continuity}). Time integration uses a third-order TVD Runge-Kutta scheme with CFL number 0.25.
 
 Two cases are evolved for $2 \times 10^5$ time steps ($T \approx 4822$ in units of $r_{\mathrm{min}}/c_s$):
 
@@ -330,11 +351,14 @@ Two cases are evolved for $2 \times 10^5$ time steps ($T \approx 4822$ in units 
 
 We note that the PG attractor behavior demonstrated here is generic to any barotropic EOS that asymptotes to $c_s \to c$ at the background; the simulation thus verifies the dynamical stability of the PG configuration and the correct functioning of the distributed sink mechanism, but is not a specific test of the relativistic logarithmic equation of state. Tests sensitive to the EOS at higher orders in $\delta\rho/\rho_0$ are deferred to future work.
 
+\paragraph{Numerical convergence and boundary sensitivity}
+The Case~2 relaxation was repeated at radial resolutions $N_r = 2048$, $4096$, and $8192$ (domain $r\in[5,400]$). The recovered power-law slope is $-0.500$ at every resolution, confirming that the PG profile $v\propto r^{-1/2}$ is independent of grid spacing; the final mean velocity error remains below $0.05\%$ in all cases ($0.0003\%$, $0.015\%$, $0.047\%$ respectively, the slight increase reflecting finer resolution of the relaxation transient at fixed step count). To test sensitivity to the outer-boundary placement, the run was repeated at fixed grid spacing for domains $r_{\max} = 200$, $400$, and $800$: the slope is unchanged at $-0.500$ and the final density excursion stays at the $10^{-5}$--$10^{-4}$ level ($7.0\times10^{-6}$, $4.8\times10^{-5}$, $4.3\times10^{-5}$), confirming insensitivity to the domain size. The CFL number ($0.25$) and the timestep ($\Delta t = 0.25\,\Delta r/c_s$) scale with the grid, so refinement tests the integrator and the artificial-viscosity term ($\nu = 0.005\,\Delta r$) consistently.
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{pg_distributed_sink.pdf}
 \caption{\emph{Top row, left to right:} density deviation and velocity error versus time for exact PG (blue) and 20\% velocity perturbation (green); final density profile.
-\emph{Bottom row:} final velocity profile compared with $v_{\mathrm{PG}} = \sqrt{2GM/r}$ (dashed red); velocity power law with measured slopes; velocity ratio $v/v_{\mathrm{PG}}$. Both cases converge to $v \propto r^{-0.500}$ with $\rho/\rho_0 = 1$ to within $10^{-4}$.}
+\emph{Bottom row:} final velocity profile compared with $v_{\mathrm{PG}} = \sqrt{2GM/r}$ (dashed red); velocity power law with measured slopes; velocity ratio $v/v_{\mathrm{PG}}$. Both cases converge to $v \propto r^{-0.500}$, with the final density profile at $\rho/\rho_0 = 1$ to within a few $\times 10^{-4}$.}
 \label{fig:pg_numerical}
 \end{figure}
 
@@ -365,7 +389,7 @@ The PG flow has nonzero divergence:
 \begin{equation}
     \nabla\cdot\vb = \frac{3}{2}\sqrt{\frac{2\Geff M}{r^3}} \neq 0\,.
 \end{equation}
-In a strictly steady state with $\rhob \approx \rho_0$, this violates the continuity equation~(\ref{eq:cg_continuity}) unless balanced by a source or sink.
+In a strictly steady state with $\rhob \approx \bar\rho_0$, this violates the continuity equation~(\ref{eq:cg_continuity}) unless balanced by a source or sink.
 
 Several mechanisms could provide this balance:
 
@@ -375,9 +399,7 @@ Several mechanisms could provide this balance:
 
 \paragraph{Vortex-core absorption} Each soliton core ($\rho \to 0$ at $r = 0$) acts as a sink for the background condensate. The absorption rate $\Gamma_{\mathrm{sink}}$ per particle, summed over $N$ particles, could balance the PG inflow. This requires $N\,\Gamma_{\mathrm{sink}} = 4\pi r^2 \rho_0\,v(r)$ for all $r$, which is only satisfied at the sonic point; outside this radius, the quasi-steady approximation applies.
 
-\paragraph{Geometric redirection} The radial PG inflow may be continuously redirected into non-radial outflow---for example, into a collimated polar jet along the rotation axis of the gravitating body. Continuity is then satisfied globally: condensate flowing in radially flows out axially, with no local accumulation. The mathematical analysis of this mechanism is the subject of separate work.
-
-The choice of mechanism is deferred to future work. All four are consistent with the weak-field PG solution analyzed here; distinguishing between them requires analysis of the strong-field regime near compact objects or of the steady-state structure of the condensate at galactic and cosmological scales.
+The choice of mechanism is deferred to future work. All three are consistent with the weak-field PG solution analyzed here; distinguishing between them requires analysis of the strong-field regime near compact objects or of the steady-state structure of the condensate at galactic and cosmological scales. We note that a complete resolution may ultimately require revisiting the single-field assumption itself, rather than balancing the inflow within it.
 
 
 \subsection{The vacuum density and the cosmological constant problem}
@@ -408,7 +430,7 @@ The framework makes several testable predictions:
 
 \paragraph{Speed of gravity} The acoustic metric~(\ref{eq:acoustic_metric}) predicts that gravitational perturbations propagate at $c_s = c$, consistent with the GW170817 constraint~\cite{abbott_2017}.
 
-\paragraph{No gravitational reflection} In the PG flow solution with $\rhob \approx \rho_0$, there is no significant impedance mismatch at macroscopic scales: the density is nearly uniform and the sound speed is nearly constant. The model does not predict observable gravitational echoes at solar system scales.
+\paragraph{No gravitational reflection} In the PG flow solution with $\rhob \approx \bar\rho_0$, there is no significant impedance mismatch at macroscopic scales: the density is nearly uniform and the sound speed is nearly constant. The model does not predict observable gravitational echoes at solar system scales.
 
 \paragraph{Vacuum density} The prediction $\rho_0 \sim m_P/\lP^3 \sim 10^{96}$~kg/m$^3$ (Planck density) could in principle be constrained by high-precision measurements of $G$ and $c$ across cosmic time: any drift of $\rho_0$ or $\xi$ would produce a time-dependent $G$. Current bounds on $\dot G/G < 10^{-13}$~yr$^{-1}$~\cite{will_2014} are consistent with a static condensate.
 
@@ -422,7 +444,7 @@ The framework makes several testable predictions:
 We have derived the macroscopic PG flow as a collective
 mean-field effect of microscopic vortex-Gausson solitons in the logarithmic condensate, completing the emergent gravity program initiated in~\cite{kulangiev_2026}. The key results are:
 
-(1) The self-consistency of the acoustic metric equations uniquely selects the Painlev\'{e}-Gullstrand flow $v = \sqrt{2\Geff M/r}$, yielding $\gamma = 1$ for any barotropic equation of state. The static solution is inconsistent.
+(1) Self-consistency of the acoustic metric equations selects the Painlev\'{e}-Gullstrand flow $v = \sqrt{2\Geff M/r}$ over the ill-defined static configuration, yielding $\gamma = 1$ for any barotropic equation of state. The PG profile is the unique \emph{irrotational} weak-field solution carrying a Newtonian potential; the static density channel is mathematically ill-defined, and whether vortical or multi-fluid configurations admit others is left open.
 
 (2) The Bernoulli relation of the logarithmic fluid
 independently confirms that Newtonian gravity requires
@@ -432,13 +454,20 @@ $v^2 \propto 1/r$.
 
 (4) The first-order density depletion from the PG flow, $\epsilon = -2U$, decouples from the temporal metric at the background exponent $\alpha = -1$, so the vacuum around a gravitating mass is gravitationally indistinguishable from free vacuum at the $10^{-12}$ level even though its density is perturbed at $O(U)$.
 
-The apparent continuity constraint of the macroscopic PG inflow remains an open problem. Among the candidate mechanisms discussed in Sec.~\ref{sec:continuity}, the geometric-redirection option---where rotation defines a polar axis and the radial inflow is balanced by axial outflow at large angles from the equatorial plane---is mathematically attractive but requires a proper axisymmetric analysis beyond the present scope. The formal derivation of the macroscopic PG flow as a collective Bernoulli response of $N$ microscopic vortex-Gaussons to the mean-field gravitational potential---the gravitational analogue of the Feynman-Onsager relation in rotating superfluids---is left to future work.
+The apparent continuity constraint of the macroscopic PG inflow remains an open problem. The candidate mechanisms discussed in Sec.~\ref{sec:continuity}---the quasi-steady approximation, two-fluid counterflow, and vortex-core absorption---each remain to be developed into a full steady-state treatment, and a complete resolution may require revisiting the single-field assumption itself. The formal derivation of the macroscopic PG flow as a collective Bernoulli response of $N$ microscopic vortex-Gaussons to the mean-field gravitational potential---the gravitational analogue of the Feynman-Onsager relation in rotating superfluids---is left to future work.
 
 
 % ====================================================================
 \section*{Acknowledgments}
 
 The author thanks C.~Barcel\'{o}, S.~Liberati, and M.~Visser for the acoustic metric framework. The methodological stance of this paper---treating the order parameter as a real classical field whose hydrodynamic behavior underlies emergent gravitational phenomena---is indebted to the Madelung-de~Broglie-Bohm tradition, particularly as developed in P.~R.~Holland's exposition of the quantum theory of motion. Claude (Anthropic) and Gemini (Google) were used as editorial and computational tools during manuscript preparation. All scientific content, equations, and interpretations are the author's own.
+
+
+% ====================================================================
+\section*{Data and Code Availability}
+% ====================================================================
+
+The simulation code for the Painlev\'{e}-Gullstrand stability, attractor, and grid-convergence study (Sec.~\ref{sec:numerics}, Figure~\ref{fig:pg_numerical}) is available at \url{https://github.com/kulangiev/kulangiev.github.io/tree/main/papers/paper_2} under the Creative Commons Attribution 4.0 (CC BY 4.0) licence. The repository contains the one-dimensional spherical Euler solver with distributed sink and the convergence-test driver, together with all numerical parameters, initial conditions, boundary treatments, and post-processing routines used to generate the figure.
 
 
 \begin{thebibliography}{25}

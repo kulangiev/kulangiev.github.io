@@ -80,6 +80,13 @@ where $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$ is the field streng
 
 The term $-\frac{1}{4}F_{\mu\nu}F^{\mu\nu}$ is the unique Lorentz-invariant, gauge-invariant, parity-preserving kinetic term for $A_\mu$ with at most two derivatives~\cite{weinberg_1995}. Its inclusion is not optional: without it, $A_\mu$ would have no dynamics and could be gauged away.
 
+Two remarks fix the geometric setting of this term. First, the gauge field is an excitation of the same condensate whose density and flow define the acoustic metric $g_{\mu\nu}(\rho,u)$ (Sec.~\ref{sec:madelung}); it therefore propagates on that metric, not on a separate flat background. The kinetic term is understood in its covariant form
+\begin{equation}
+    -\tfrac{1}{4}\sqrt{-g}\,F_{\mu\nu}F_{\rho\sigma}\,g^{\mu\rho}g^{\nu\sigma},
+\label{eq:F2_curved}
+\end{equation}
+with $g_{\mu\nu} = g_{\mu\nu}(\rho,u)$ the acoustic metric; the flat expression is its local-inertial-frame form, valid at the background where $g_{\mu\nu}\to\eta_{\mu\nu}$. Second, the source-free Maxwell action~(\ref{eq:F2_curved}) is conformally invariant on the acoustic metric: under a rescaling $g_{\mu\nu}\to\Omega^2 g_{\mu\nu}$ the volume factor $\sqrt{-g}$ and the pair of inverse metrics contribute canceling powers of $\Omega$, leaving the action unchanged. (This cancellation is a property of the acoustic metric's Lorentzian $3+1$ structure, in which the emergent time direction enters with opposite signature to the three spatial directions; it is not an assumption that time is a fundamental dimension.) The acoustic metric's departure from flat is carried by an overall conformal factor $\rho/c_s$ together with the Painlev\'{e}-Gullstrand flow term; the conformal factor drops out of the photon dynamics entirely, so the gauge sector is sensitive only to the flow. This is the geometric reason the emergent photon remains exactly achromatic (Sec.~\ref{sec:em_waves}) while still being deflected by the gravitational flow (Sec.~\ref{sec:common_origin}).
+
 A scope qualification is required at the outset. As written, Eq.~(\ref{eq:L_gauged}) assigns charge $e$ to the entire field $\psi$, including the topologically trivial bulk condensate. Section~\ref{sec:london} shows that this assignment is untenable---a charged bulk generates a Planck-scale photon mass and a uniform vacuum charge density---and that consistency requires the covariant derivative to act only on the charged, topological sector: the vortex-Gausson defects. Equation~(\ref{eq:L_gauged}) is therefore to be read as the Lagrangian of the charged sector, with the neutral bulk governed by $\mathcal{L}_0$. The kinematic results of Secs.~\ref{sec:madelung}--\ref{sec:charge} concern the structure of the gauged equations and are unaffected by this restriction.
 
 % ====================================================================
@@ -138,18 +145,18 @@ The condensate contribution:
     \left[(D_\mu\psi)^*(D^\mu\psi)\right]
     = -\frac{e\,\meff}{\heff^2}\,\rho\,u^\nu\,.
 \end{equation}
-The gauge field contribution:
+The gauge field contribution, from the covariant kinetic term~(\ref{eq:F2_curved}):
 \begin{equation}
     \frac{\delta}{\delta A^\nu}
-    \left[-\frac{1}{4}F_{\alpha\beta}F^{\alpha\beta}\right]
-    = \partial_\mu F^{\mu\nu}\,.
+    \left[-\tfrac{1}{4}\sqrt{-g}\,F_{\alpha\beta}F_{\rho\sigma}g^{\alpha\rho}g^{\beta\sigma}\right]
+    = \sqrt{-g}\,\nabla_\mu F^{\mu\nu}\,.
 \end{equation}
-Setting the total variation to zero:
+Setting the total variation to zero gives Maxwell's equation on the acoustic metric,
 \begin{equation}
-    \boxed{\;\partial_\mu F^{\mu\nu} = J^\nu\;}
+    \boxed{\;\nabla_\mu F^{\mu\nu} = \frac{1}{\sqrt{-g}}\,\partial_\mu\!\left(\sqrt{-g}\,F^{\mu\nu}\right) = J^\nu\;}
 \label{eq:maxwell}
 \end{equation}
-where the four-current is:
+which at the background metric $g_{\mu\nu}\to\eta_{\mu\nu}$ reduces to the flat form $\partial_\mu F^{\mu\nu} = J^\nu$, while near a gravitating mass the metric factors encode the deflection, redshift, and time delay of electromagnetic waves by the Painlev\'{e}-Gullstrand flow (Sec.~\ref{sec:common_origin}). The four-current is:
 \begin{equation}
     J^\nu = \frac{e\,\meff}{\heff^2}\,\rho\,u^\nu\,.
 \label{eq:current}
@@ -158,7 +165,7 @@ Here $\rho$ and $u^\nu$ are the density and gauge-invariant velocity of the char
 
 Equation~(\ref{eq:maxwell}) is Maxwell's inhomogeneous equation. The homogeneous equations $\partial_{[\mu}F_{\nu\lambda]} = 0$ follow identically from the definition $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$ (the Bianchi identity).
 
-In three-vector notation:
+In three-vector notation, at the background metric (the flat reduction; curvature enters through the metric factors of Eq.~\ref{eq:maxwell}):
 \begin{align}
     \nabla\cdot\mathbf{E} &= \rho_{\mathrm{ch}}/\epsilon_0
     && \text{(Gauss)}\,,\label{eq:gauss}\\
@@ -273,7 +280,7 @@ The London response then reappears where it belongs. Wherever charged defects co
 
 The gauged logarithmic condensate produces two emergent interactions from a single Lagrangian:
 
-\emph{Gravity} arises from the acoustic metric $g_{\mu\nu}(\rho, u)$. Its source is the soliton energy density (mass). Its field equation is the Bernoulli relation and its consequence, the Painlev\'{e}-Gullstrand acoustic metric equivalent to Schwarzschild. Its coupling constant is $\Geff \sim c^2/(\xi^2\rho_0)$ with $\xi \sim \ell_P$ and $\rho_0$ at the Planck density~\cite{kulangiev_2026b,kulangiev_2026e}.
+\emph{Gravity} is the emergent geometry itself: the acoustic metric $g_{\mu\nu}(\rho, u)$ on which all condensate excitations propagate. The soliton energy density (mass) sets the scale of the metric perturbation, and self-consistency of the metric selects the Painlev\'{e}-Gullstrand form equivalent to Schwarzschild, with coupling $\Geff \sim c^2/(\xi^2\rho_0)$, $\xi \sim \ell_P$, $\rho_0$ at the Planck density~\cite{kulangiev_2026b,kulangiev_2026e}. The microscopic origin of the collective flow that realizes this metric remains an open problem~\cite{kulangiev_2026b}.
 
 \emph{Electromagnetism} arises from the gauge field $A_\mu$ required by local $U(1)$ invariance. Its source is the topological winding number (charge). Its field equation is Maxwell's $\partial_\mu F^{\mu\nu} = J^\nu$. Its coupling constant is $e$.
 
@@ -293,7 +300,7 @@ The two interactions are coupled through the condensate:
   deflection of light.
 \end{itemize}
 
-Despite this coupling, the two interactions have fundamentally different origins within the condensate. Gravity is universal (all solitons have energy, therefore mass), while electromagnetism is topological (only vortex solitons with $n \neq 0$ carry charge). This explains why gravity couples to all matter while electromagnetism couples only to charged matter---a distinction that is postulated in GR but derived here from the condensate structure.
+The two interactions are not symmetric in status. Electromagnetism is a genuine gauge field propagating \emph{on} the condensate: it is sourced by the topological winding charge, satisfies Maxwell's equations on the acoustic metric, and is mechanically well-defined. Gravity is not a field on the same footing but the emergent \emph{geometry} on which the photon and all other excitations propagate; the acoustic metric reproduces the weak-field observables ($\gamma = 1$, the Shapiro delay, deflection) but its collective flow is not derived from the microscopic dynamics in the present single-field treatment. What the framework does establish cleanly is the difference in coupling: electromagnetism is topological (only $n \neq 0$ defects carry charge, which cancels for neutral matter), whereas the geometric coupling is universal (every soliton carries energy). This is the condensate origin of the fact, postulated in general relativity, that electromagnetism couples to charge while gravity couples to all matter.
 
 % ====================================================================
 \section{Discussion}
@@ -347,6 +354,7 @@ The coupling constant $e$ (the fine structure constant) is not determined by the
 
 
 % ====================================================================
+\newpage
 \section*{Acknowledgments}
 % ====================================================================
 
