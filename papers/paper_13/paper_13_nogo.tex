@@ -1,0 +1,295 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+\usepackage{booktabs}
+
+% ---- program macros ----
+\newcommand{\Geff}{G_{\mathrm{eff}}}
+\newcommand{\meff}{m_{\mathrm{eff}}}
+\newcommand{\heff}{\hbar_{\mathrm{eff}}}
+\newcommand{\cs}{c_s}
+\newcommand{\rhob}{\bar\rho}
+\newcommand{\vb}{\bar v}
+\newcommand{\Phieff}{\Phi_{\mathrm{eff}}}
+\newcommand{\lP}{\ell_P}
+\newcommand{\mP}{m_P}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+
+\title{Electromagnetism but Not Gravity:\\
+A Helmholtz--Gap No-Go Theorem for Single-Component Superfluid Vacuum Models}
+\author{B.~B.~Kulangiev\\
+\small Independent researcher}
+\date{July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Superfluid-vacuum models of emergent gravity require a macroscopic radial inflow with the Painlev\'{e}-Gullstrand (PG) profile $v(r) = \sqrt{2\Geff M/r}$, whose moving-frame acoustic metric is exactly Schwarzschild. We prove that in a single-component logarithmic superfluid vacuum this flow cannot be mechanically sourced by matter in any steady state. Three independent arguments converge. First, a continuity/multipole theorem: a flow $v \sim r^{-1/2}$ carries enclosed flux growing as $r^{3/2}$, which lies outside the space of fields producible by any localized source, conservative or non-conservative; the required space-filling sink has divergent total rate. Second, the relativistic linearization about the background, already contained in the companion light-bending paper: the amplitude (density) branch is gapped at $\omega_{\mathrm{gap}} = c\sqrt{2b}$ --- the healing/Planck scale --- so the static density disturbance of any localized soliton heals as a Yukawa tail of Planckian range and cannot carry a long-range potential; the nonrelativistic reduction is modulationally unstable, making the relativistic treatment essential. Third, a Helmholtz decomposition crossed with the gap structure: the gapless sector of the condensate is the phase (Goldstone) mode, whose long-range content is divergence-free circulation $v_\theta \sim 1/r$ --- electromagnetism --- while the divergent (radial) flow gravity requires is tied by the Hamilton-Jacobi equation to a $1/r$ enthalpy profile, which the gapped density sector forbids. The mechanically natural flows of the condensate therefore produce $r^{-2}$, charge-like, cancellation-prone forces (electromagnetism, which the framework sources successfully), and not the $r^{-1/2}$ escape-velocity flow of gravity. The theorem applies to the entire class of single-field superfluid-vacuum theories. It comes with a concrete prescription: mechanically sourced long-range gravity requires a second, gapless, compressible field, unifying this weak-field obstruction with the known absence of a spin-2 sector in single-scalar models. Genuinely time-dependent collapse (an expanding infall front), which requires no sink, lies formally outside the theorem's steady-state scope; we close it numerically: the transient inflow never approaches the PG profile and quenches on a sound-crossing timescale into the hydrostatic configuration --- precisely the static channel the framework itself shows to be pathological.
+\end{abstract}
+
+% ====================================================================
+\section{Introduction}
+% ====================================================================
+
+Superfluid-vacuum and analogue-gravity programs model the vacuum as a condensate whose excitations propagate on an effective acoustic metric~\cite{unruh_1981,visser_1998,barcelo_liberati_visser_2005,volovik_2003}. In a companion series of papers we developed such a model based on the relativistic logarithmic Klein-Gordon equation~\cite{rosen_1969,bartkowski_gorka_2008,bialynicki_birula_1979}, analyzed via the Madelung decomposition in the de Broglie-Bohm tradition~\cite{holland_1993}: light bending with $\gamma = 1$ from a flowing acoustic metric~\cite{kulangiev_p1}, an emergent gravitational coupling $\Geff \sim c^2/(\xi^2\rho_0)$ from the collective effect of vortex-Gausson solitons~\cite{kulangiev_p2}, the Planck-scale closure $\xi \sim \lP$, $\rho_0 \sim \mP/\lP^3$~\cite{kulangiev_p5}, and Maxwell electrodynamics from gauging the condensate's $U(1)$ phase, with charge quantized by vortex winding~\cite{kulangiev_p8}.
+
+All gravitational results in this class of models share one load-bearing requirement. The weak-field acoustic metric reproduces Schwarzschild --- and hence the observed light bending, Shapiro delay, and Newtonian limit --- if and only if the condensate flows radially inward with the Painlev\'{e}-Gullstrand (PG) profile
+\begin{equation}
+    v(r) = \sqrt{\frac{2\Geff M}{r}} \;\propto\; r^{-1/2},
+\label{eq:pg}
+\end{equation}
+the escape-velocity field, whose moving-frame metric is identically Schwarzschild in rain coordinates~\cite{painleve_1921,gullstrand_1922,visser_1998}. The companion papers, and independent referees of them, identify the same open problem: the PG flow is postulated and shown self-consistent, but not derived from the microscopic dynamics. The natural expectation of the program --- shared by every mechanical-vacuum approach we are aware of --- is that this derivation is difficult but pending: that some sink, absorption, or elastic response of the medium to embedded matter will eventually be shown to produce Eq.~(\ref{eq:pg}).
+
+This paper proves the expectation false for the single-component case. The result is a no-go theorem: in a single-component logarithmic superfluid vacuum, no localized matter source --- conservative or non-conservative, fluid or elastic, single or in mixtures --- produces the flow (\ref{eq:pg}) in steady state, and neither of the condensate's two modes can carry it. The obstruction is structural, residing in the Helmholtz decomposition of the flow crossed with the gap structure of the condensate's excitations: the gapless sector is divergence-free and is electromagnetism; the divergent sector is gapped and short-ranged. We derive the theorem three independent ways (Secs.~\ref{sec:multipole}--\ref{sec:helmholtz}), state it precisely with its scope conditions (Sec.~\ref{sec:theorem}), delimit what survives it --- the electromagnetic sector, which the theorem in fact supports, and the metric-matching content of the gravitational results (Sec.~\ref{sec:survives}) --- and give the concrete prescription it forces: a second, gapless, compressible field (Sec.~\ref{sec:fix}).
+
+We emphasize at the outset what kind of result this is. It is a negative result about a class of theories, of the same character as degrees-of-freedom counting arguments: it tells the practitioner where not to search, and exactly what an extension must supply. We consider it the strongest structural statement our program has produced, precisely because it closes, with proof, the question that informal effort could have left open indefinitely.
+
+% ====================================================================
+\section{Why the profile must be \texorpdfstring{$r^{-1/2}$}{r	extasciicircum-1/2}: the target is forced}
+\label{sec:forced}
+% ====================================================================
+
+We first establish that the target (\ref{eq:pg}) is not a modeling choice that could be relaxed. The acoustic line element of a radially flowing barotropic condensate, in PG form, has temporal component $g_{tt} = -(\cs^2 - v^2)$~\cite{visser_1998,kulangiev_p1}. Matching to the weak-field form $g_{tt} = -(c^2 + 2\Phi)$ at the background ($\cs = c$) gives, exactly,
+\begin{equation}
+    \Phi = -\tfrac{1}{2}\,v^2.
+\label{eq:phiv}
+\end{equation}
+Imposing the Newtonian potential $\Phi = -\Geff M/r$ then forces $v = \sqrt{2\Geff M/r}$. The half-power is the inverse of the $v^2$ in the metric: the required velocity is $\sqrt{\mathrm{Newton}}$, i.e.\ the escape velocity, and the PG frame is the frame of observers who fell from rest at infinity.
+
+The quadratic relation (\ref{eq:phiv}) is itself forced, twice over. Kinematically, writing any flat metric in a frame moving with velocity $v(r)$ produces $g_{tt} = -(c^2 - v^2)$ together with the off-diagonal term $-2v\,dr\,dt$; this is the content of the coordinate change $dr \to dr - v\,dt$, and no flow-based metric can be linear in $v$. Energetically, Eq.~(\ref{eq:phiv}) is the free-fall condition $\tfrac{1}{2}v^2 = -\Phi$: the PG velocity is the escape velocity by definition. There is therefore no freedom in the flow-to-potential map, and any mechanical account of gravity in this class of models must produce, specifically, a long-range flow falling off as $r^{-1/2}$.
+
+We note the physical strangeness of this target before proving it unreachable: $r^{-1/2}$ falls off \emph{more slowly} than the Coulomb field of a point source. Whatever produces it must, in a precise sense established below, act throughout space rather than at a point.
+
+% ====================================================================
+\section{First obstruction: no localized source, by continuity}
+\label{sec:multipole}
+% ====================================================================
+
+\begin{lemma}[Multipole bound]
+Let $v(r)$ be the steady radial flow of a medium of asymptotic density $\rho_0$, driven by any localized source or sink distribution of finite total rate. Then $v \sim r^{-2}$ or steeper at large $r$. In particular $v \sim r^{-1/2}$ is not attainable.
+\end{lemma}
+
+\begin{proof}
+A radial flow $v \sim r^{a}$ carries enclosed mass flux $4\pi r^2 \rho_0 v \sim r^{2+a}$. A localized source of finite total rate has constant enclosed flux outside its support, forcing $2 + a = 0$, i.e.\ $a = -2$: the monopole. Higher multipoles of any localized distribution fall off faster ($r^{-3}, r^{-4}, \ldots$). The monopole is thus the slowest-falling field any localized distribution can produce, and $r^{-1/2}$, which falls off more slowly still, lies outside the producible space. Attaining $a = -1/2$ requires enclosed flux growing as $r^{3/2}$: a volumetric sink active at all radii with rate density $\sim r^{-3/2}$, whose total rate diverges as $R^{3/2}$ and therefore cannot be powered by any finite mass.
+\end{proof}
+
+The bound is kinematic --- continuity plus geometry --- and hence indifferent to the constitutive law of the medium. We verified it numerically across a deliberately broad zoo of mechanisms, with the exponent always an output and never tuned: an incompressible point sink; a compressible sink with the logarithmic equation of state (whose density feedback alters only the core, not the far field); a linear elastic medium responding to a center of dilatation (the elastic analogue of a point mass, displacement $u_r \sim r^{-2}$ by the Navier-Cauchy equilibrium equation); non-conservative media in which condensate is converted to matter rest energy, with conversion rate tied to the matter density (zero outside a localized source, hence $r^{-2}$ exterior flow) or self-sourced by the flow energy ($\Gamma \propto v^2$, giving $v \sim r^{-1}$); and superpositions of sinks and anti-sinks of both signs, for which a charged net gives the monopole $r^{-2}$ and an exactly neutral net cancels the monopole and leaves the steeper dipole residual $r^{-3}$. Every mechanism with a localized source of finite total rate lands at $r^{-2}$ or steeper. The two shallower entries in Table~\ref{tab:mechanisms} are the exceptions that prove the bound: the vortex $r^{-1}$ is azimuthal --- curl-sector circulation carrying no radial transport --- and the flow-energy conversion reaches a radial $r^{-1}$ only on its self-similar branch, whose total conversion rate diverges linearly with the enclosed radius, placing it outside the lemma's finite-rate premise from the start (its generic branch reverts to $r^{-2}$). Even that unbounded budget falls short: the PG profile $r^{-1/2}$ requires the enclosed rate to diverge as $R^{3/2}$. Changing the substance of the medium (fluid to elastic), its conservation properties, or the composition of its sources does not move the wall, because the wall is upstream of all three.
+
+Table~\ref{tab:mechanisms} summarizes.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+Mechanism & Far-field flow exponent \\
+\midrule
+Incompressible point sink & $r^{-2}$ \\
+Compressible sink, logarithmic EOS & $r^{-2}$ \\
+Elastic center of dilatation & $r^{-2}$ (displacement) \\
+Non-conservative sink $\propto$ matter density & $r^{-2}$ \\
+Non-conservative sink $\propto$ flow energy ($v^2$) & $r^{-1}$ \\
+Vortex circulation (topological) & $r^{-1}$ (azimuthal) \\
+Sink/anti-sink zoo, charged net & $r^{-2}$ \\
+Sink/anti-sink zoo, neutral net & $r^{-3}$ \\
+\midrule
+\textbf{PG target} & $\mathbf{r^{-1/2}}$ \\
+\bottomrule
+\end{tabular}
+\caption{Steady far-field exponents produced by localized mechanical sources in the condensate. The exponent is an output of each model; none reaches the PG value.}
+\label{tab:mechanisms}
+\end{table}
+
+% ====================================================================
+\section{Second obstruction: the density sector is gapped (exact)}
+\label{sec:gap}
+% ====================================================================
+
+The multipole bound leaves one apparent route: perhaps the soliton's own extended structure --- its density tail, rather than a point-like sink --- reaches far enough to accelerate the surrounding medium at long range. We close this route exactly.
+
+Linearize the relativistic logarithmic Klein-Gordon equation about the background ($\rho_0$, $S_0 = -\meff c^2 t$), with $\rho_c = e\,\rho_0$ (equivalently $V'(\rho_0) = 0$, the same extremum condition that fixes $\cs = c$, $\alpha = -1$, and $w = -1$~\cite{kulangiev_p1,kulangiev_p2}). As established in the companion light-bending paper~\cite{kulangiev_p1}, the spectrum contains two Bogoliubov branches: the gapless phase (Goldstone) branch $\omega^2 = c^2k^2$, and the amplitude branch
+\begin{equation}
+    \omega^2 = c^2k^2 + 2b\,c^2,
+    \qquad
+    \omega_{\mathrm{gap}} = c\sqrt{2b},
+\label{eq:gap}
+\end{equation}
+gapped at the healing scale. The static response of the amplitude sector to a localized source is governed by the gapped branch: setting $\omega = 0$ gives the screened (modified Helmholtz) equation with decaying solution $u \sim e^{-r/\xi_g}/r$, the Yukawa tail, with screening length $\xi_g = 1/\sqrt{2b} \sim \xi \sim \lP$ (units $\heff = c = 1$).
+
+The relativistic treatment is not optional here, and it is worth recording why. The nonrelativistic reduction of the logarithmic field is modulationally unstable: the Gross-Pitaevskii linearization coefficient about the background is $2\rho_0 V''(\rho_0) = -2b < 0$, and the nonrelativistic pressure is $P = \rho V' - V = -b\rho$ with $dP/d\rho = -b < 0$, so the uniform nonrelativistic log condensate is not a stable background and static-tail questions posed there are ill-posed. The relativistic theory is stable precisely because of its k-essence structure: $\cs^2/c^2 = \rho_0 V''/(\rho_0 V'' + 2V')$~\cite{kulangiev_p1} has both numerator and denominator negative for the logarithmic potential, giving $\cs^2 = c^2/[2\ln(\rhob/\rho_c)+3] > 0$ at the background. The finite positive relativistic compressibility is what screens the static density response, and the screening length is Planckian. Figure~\ref{fig:tail} shows both statements numerically: the static solution of the gapped branch tracks the exact Yukawa decay $e^{-\sqrt{2b}\,r}$ (fitted rate $1.4142$ against $\sqrt{2b} = 1.4142$ at $b=1$), while the nonrelativistic coefficient produces an oscillatory, unscreened profile.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{linearized_tail.png}
+\caption{The static amplitude equation $u'' + (2/r)u' = K u$ in the two treatments. \emph{Left:} the relativistic gapped branch ($K = +2b$, from $\omega^2 = c^2k^2 + 2bc^2$): the numerical solution (backward integration of the exact substitution $w = ur$) coincides with the Yukawa decay $e^{-\sqrt{2b}\,r}$ --- the density sector is screened at the healing scale. \emph{Right:} the nonrelativistic linearization coefficient ($K = 2\rho_0 V'' = -2b$): oscillatory, reflecting the modulational instability of the uniform nonrelativistic log condensate. The relativistic treatment is essential; produced by \texttt{linearized\_tail.py}.}
+\label{fig:tail}
+\end{figure}
+
+The density disturbance of any localized soliton therefore heals \emph{exponentially}, and the acceleration it exerts on the surrounding condensate, $a(r) = -(1/\rho)\,dP/dr - dQ/dr$ (pressure plus Bohm quantum potential), inherits the exponential decay. A single soliton's structure is short-ranged and cannot source a long-range $r^{-2}$ acceleration, let alone the space-filling configuration of Sec.~\ref{sec:multipole}. This is the standard superfluid dichotomy --- density disturbances heal over the healing length while phase gradients are long-ranged --- computed here exactly for the logarithmic equation of state. We stress that Eq.~(\ref{eq:gap}) is symbolic and closed-form, and that the relativistic setting is essential: nonrelativistic relaxation simulations of the logarithmic condensate do not merely struggle numerically with the stiff core --- they probe an unstable theory, and their runaway growth is the modulational instability itself, not a discretization artifact.
+
+The result deserves one emphasis. The excitation spectrum of the condensate is gapless --- the Bogoliubov dispersion is $\omega^2 = c^2k^2[1 + (k\xi)^2]$, with $\omega \to ck$ as $k \to 0$ --- and this gaplessness is what underlies the exact achromaticity of the emergent photon~\cite{kulangiev_p1,kulangiev_p8}. But the propagating gapless branch is the \emph{phase} (Goldstone) mode. The \emph{static tail of a localized defect} is governed by the \emph{amplitude} (Higgs) mode, and that mode is gapped by the self-interaction, Eq.~(\ref{eq:gap}). Gapless phonons and a gapped density tail coexist; conflating the two modes is precisely the error that makes mechanical gravity look perpetually ``almost derivable'' in this class of models.
+
+% ====================================================================
+\section{Third obstruction: Helmholtz crossed with the gap}
+\label{sec:helmholtz}
+% ====================================================================
+
+The two previous sections close the density channel. The remaining candidate is the gapless channel itself: the phase. Could a long-range \emph{radial} flow be carried by a phase gradient, $v_r = (\hbar/m)\,\sigma'(r)$, at essentially uniform density?
+
+Decompose any flow into its divergence-free (curl) and divergent (gradient) parts. The phase sector's long-range content, for topological defects, is the quantized circulation $v_\theta \sim 1/r$ --- divergence-free, carrying no radial transport. This is the sector our program has successfully identified with electromagnetism: vorticity maps to the magnetic field, winding number quantizes charge, and the resulting $r^{-2}$ forces cancel for neutral matter~\cite{kulangiev_p8}. What gravity needs is the orthogonal component: a divergent radial inflow.
+
+A steady, number-conserving radial phase flow at background density obeys $\nabla\cdot v = 0$, hence $v_r \sim r^{-2}$: the same monopole wall. Dropping the steady-density assumption, substitute the required profile into the stationary Hamilton-Jacobi equation of the Madelung system, $(\hbar^2/2m)\,\sigma'^2 + m\,h(\rhob) = \mu$ with $h$ the specific enthalpy. A radial flow $v_r \sim r^{-1/2}$ requires $\sigma' \sim r^{-1/2}$, i.e.
+\begin{equation}
+    \frac{\hbar^2 A^2}{2m}\,\frac{1}{r} + m\,h(\rhob(r)) = \mu
+    \quad\Longrightarrow\quad
+    h(r) = h_0 - \frac{C}{r},
+\end{equation}
+a $1/r$ enthalpy well. But enthalpy is set by density through the equation of state, $\delta h \simeq \cs^2\,\delta\rhob/\rhob_0$, so a $1/r$ enthalpy is a $1/r$ density perturbation --- exactly the long-range density tail that the gap (\ref{eq:gap}) forbids. The two requirements are mutually exclusive: the phase can carry the $r^{-1/2}$ flow only if fed by a density profile the density sector cannot supply.
+
+The structure of the obstruction is now fully visible:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Sector (Helmholtz) & Gap structure & Long-range physics \\
+\midrule
+Curl (divergence-free) & gapless (Goldstone/phase) & electromagnetism, $v_\theta \sim 1/r$ \\
+Gradient (divergent) & gapped (amplitude), $\omega_{\mathrm{gap}} = c\sqrt{2b}$ & none: Yukawa, $e^{-r/\xi}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Long-range gravity would require a flow that is simultaneously divergent and gapless. The single-component condensate has no such mode.
+
+% ====================================================================
+\section{The theorem}
+\label{sec:theorem}
+% ====================================================================
+
+\begin{theorem}[Helmholtz--gap no-go]
+In a single-component logarithmic superfluid vacuum (relativistic logarithmic Klein-Gordon field at its potential extremum, $\rho_c = e\rho_0$), no steady-state configuration mechanically sourced by localized matter --- through conservative or non-conservative sinks, elastic response, extended soliton structure, or any superposition thereof --- produces a long-range radial inflow $v \sim r^{-1/2}$. The gapless sector of the condensate carries only divergence-free circulation (electromagnetism); the divergent sector is gapped at $\omega_{\mathrm{gap}} = c\sqrt{2b}$ (the healing scale) and is short-ranged. Consequently the framework mechanically sources electromagnetism but not long-range gravity: the Painlev\'{e}-Gullstrand flow, where assumed, is selected by the metric-matching condition and is not the field of any source in the medium.
+\end{theorem}
+
+Stated compactly: electromagnetism is the curl of the vacuum and gravity is the divergence of the vacuum; in a single-component condensate only the curl is gapless, so gravity has no long-range carrier.
+
+Three scope conditions define the theorem's boundaries, and we state them as precisely as the theorem itself. First, \emph{steady state}: the theorem concerns time-independent configurations around a static mass. A genuinely time-dependent collapse --- the medium in Lagrangian free fall, for which $v = \sqrt{2\Geff M/r}$ is the velocity-versus-position profile of infalling parcels and requires no sink at all --- is not excluded. Such a configuration is necessarily transient: sustained inflow into a localized mass carries divergent integrated flux, so the free-fall region must be bounded by an outward-moving front, inside which the flow is PG and outside which the medium is undisturbed. We have tested this configuration numerically at the coarse-grained hydrodynamic level (spherical Euler dynamics with the logarithmic equation of state, no sink, medium initially at rest, inverse-square inward acceleration imposed at $t=0$). The transient inflow never approaches the PG profile (remaining below $\sim 8\%$ of the PG velocity at all radii and times sampled) and decays on a sound-crossing timescale, while the density settles into the hydrostatic profile $\delta\rho/\rho_0 \to -\Phi/\cs^2$: the dynamics select the \emph{static} configuration --- precisely the channel that is mathematically ill-defined at $\alpha = -1$ --- rather than sustaining free fall. A control run confirms that a causally switched-on central extraction establishes only the monopole $r^{-2}$ behind its front. Since an imposed everywhere-acting driver bounds the causal case from above, the quench conclusion is conservative, and the expanding-front loophole is closed at the hydrodynamic level, together with its finite-age-field signature. The theorem's steady-state wording is retained because the transient case, while formally outside it, fails independently. Second, \emph{single component}: the counting is specific to one complex scalar; the theorem is silent on multi-component condensates, and indeed points to them (Sec.~\ref{sec:fix}). Third, \emph{mean-field, weak-field level}: the arguments operate on the classical coarse-grained equations in the weak-field regime, which is where the sourcing question is posed.
+
+% ====================================================================
+\section{What survives the theorem}
+\label{sec:survives}
+% ====================================================================
+
+The theorem is selective, and it is worth being exact about what it does not touch.
+
+The electromagnetic sector is not merely untouched but \emph{corroborated}. The mechanically natural objects of the condensate --- localized sinks and topological vortices --- produce $r^{-2}$ and $r^{-1}$ flows whose forces are charge-like: they obey the monopole bound, cancel for neutral aggregates (the neutral sink zoo yields the dipole residual $r^{-3}$), and couple to a topological quantum number rather than to energy. This is the structure of electromagnetism, not of gravity, and it is exactly the sector the gauged-condensate treatment derives~\cite{kulangiev_p8}: Maxwell's equations on the acoustic metric, charge quantization $Q = ne$ by winding, and the Anderson-Higgs argument confining the coupling to the topological sector. The present theorem explains \emph{why} that program succeeds where the gravitational sourcing fails: it operates entirely in the gapless curl sector, the one place long-range physics lives.
+
+The gravitational results survive as metric-matching statements. Given the PG flow, the acoustic metric is exactly Schwarzschild in rain coordinates, $\gamma = 1$ follows for any barotropic equation of state, the deflection is advective and hence exactly achromatic, and the first-order density response decouples at $\alpha = -1$~\cite{kulangiev_p1,kulangiev_p2}. None of that is diminished. What the theorem removes is one specific reading of those results: that the flow they presuppose is, or will eventually be shown to be, mechanically produced by matter in the single-field medium. The single-soliton potential of the collective treatment~\cite{kulangiev_p2} is correctly labeled there as an ansatz; this paper establishes that within the single-field theory it cannot be promoted to a mechanical derivation, because the mechanical derivation yields the wrong exponent. The honest status of the gravitational sector is therefore: reproduced, not sourced.
+
+Determinism, finally, is not implicated. The obstruction is the field content, not the interpretation: a deterministic two-field theory with a gapless compressible sector could source gravity mechanically, and the single-field theory cannot, deterministic or otherwise.
+
+% ====================================================================
+\section{The prescription: a second gapless compressible field}
+\label{sec:fix}
+% ====================================================================
+
+Unlike most no-go results, this one carries its remedy in its proof. Long-range gravity requires a gapless \emph{divergent} mode: a field whose compressible sector has $M^2 = 0$, so that its radial disturbance obeys a Laplace rather than a screened equation and does not heal. The logarithmic self-interaction gaps the compressible mode of the existing scalar (Eq.~\ref{eq:gap}); no tuning within the single field removes this without destroying the background. The minimal extension is therefore a second, gapless, density-like field carrying the gravitational (divergent) sector, alongside the existing complex scalar carrying matter and the electromagnetic (curl) sector.
+
+This prescription unifies the program's two principal structural gaps. At weak field, the present theorem: no mechanical long-range gravity from one scalar. At strong field, the degrees-of-freedom counting recorded in the program roadmap: a single scalar supplies no spin-2 sector, and the conformally flat acoustic metric carries zero Weyl curvature --- no binary-pulsar decay, no ringdown, no merger waveforms. Both are the same deficiency at different orders: \emph{one field cannot carry both forces}. Electromagnetism occupies the gapless sector the scalar has; gravity needs a gapless sector of its own --- divergent at weak field, spin-2 at strong field --- which only an enlarged field content can supply. The construction of that two-field theory, with the constraint that the new field's compressible mode be exactly massless and its coupling to matter universal (energy, not winding), is the concrete continuation this theorem defines.
+
+% ====================================================================
+\section{Discussion}
+% ====================================================================
+
+The theorem's reach extends beyond our own program. Any single-field superfluid-vacuum theory in which gravity is to emerge mechanically from the medium's response to embedded matter --- including the logarithmic superfluid vacuum program of Zloshchastiev~\cite{zloshchastiev_2023}, which derives emergent metrics from a non-relativistic logarithmic condensate, and mechanical readings of analogue gravity generally~\cite{barcelo_liberati_visser_2005} --- faces the same wall wherever the target is the PG (escape-velocity) flow and the medium is a single component with a gapped amplitude mode. The theorem is indifferent to the constitutive details because its three pillars are, respectively, kinematic (continuity), exact (the linearized gap), and structural (Helmholtz plus Hamilton-Jacobi). Analogue-gravity experiments are unaffected: they engineer effective metrics for excitations and make no claim that the background flow is sourced by embedded matter.
+
+One might respond by taking the metric relation as primary --- gravity as geometry that the medium's excitations propagate on, with no mechanical sourcing, in the spirit of thermodynamic and entropic approaches. That stance is internally consistent, and our companion papers are compatible with it as a reading of their metric-matching content. We do not adopt it here, because the motivating ambition of a mechanical vacuum is precisely a mechanical account of gravity, and the theorem shows that ambition is not lost --- it is relocated, from a hunt for cleverer sinks within one field to the construction of the second gapless compressible field. The distinction matters practically: the first search is now provably futile; the second is well-posed.
+
+One further route deserves explicit closure. The companion paper's conclusion suggested a gravitational analogue of the Feynman-Onsager relation --- the coarse-graining of quantized microscopic carriers into a smooth macroscopic flow --- as a possible origin of the PG inflow. The analogy fails structurally, and its failure is this theorem in microcosm: Feynman-Onsager operates in the \emph{curl} sector, where circulation is topologically quantized and gapless, which is precisely why its legitimate counterpart in this framework is electromagnetism (vortex lattices, quantized charge). Divergence admits no topological quantization and no gapless carrier in a single component; coarse-graining the available quantized objects reproduces the exponents of Table~\ref{tab:mechanisms}, never $r^{-1/2}$.
+
+We close by recording why we regard a negative result as the strongest product of the program to date. Referees of the companion papers independently converged on the sourcing gap as the central weakness, and were right to. The alternatives were to leave the question open indefinitely --- accumulating the small unresolved tensions that quietly kill research programs --- or to close it with proof. The proof closes it in the only honest direction the mathematics allows, supports the sector of the program that genuinely works, and converts the weakness into a theorem with a constructive prescription. A framework that can prove what it cannot do has, at minimum, earned the right to be taken seriously about what it can.
+
+% ====================================================================
+\section*{Data and code availability}
+% ====================================================================
+All numerical results are produced by self-contained scripts available with the program repository at \url{https://github.com/kulangiev/kulangiev.github.io/tree/main/papers/paper_13}:
+\newline
+\file{mechanism_exponent_test.py}, \file{sink_zoo_test.py}, and \file{nonconservative_sink_test.py} (the mechanism zoo of Sec.~3, Table~\ref{tab:mechanisms}); \file{linearized_tail.py} (symbolic and numerical verification of Sec.~4, including the nonrelativistic instability and the relativistic Yukawa screening); \file{phase_sector_gravity.py} (the Hamilton-Jacobi analysis of Sec.~5); and \file{pg_transient_front_test.py} (the expanding-front and control experiments of Sec.~6).
+
+% ====================================================================
+\section*{Acknowledgments}
+% ====================================================================
+
+The author thanks C.~Barcel\'{o}, S.~Liberati, and M.~Visser for the acoustic-metric framework, W.~G.~Unruh and G.~E.~Volovik for the foundations of analogue and emergent gravity, and K.~G.~Zloshchastiev for the independent logarithmic superfluid vacuum program from which the present relativistic treatment is differentiated. The methodological stance of this paper --- treating the order parameter as a real classical field whose hydrodynamic behavior underlies emergent phenomena --- is indebted to the Madelung-de Broglie-Bohm tradition, particularly as developed in P.~R.~Holland's exposition of the quantum theory of motion. Anthropic's Claude and Fable were used as editorial and computational tools during manuscript preparation. All scientific content, equations, and interpretations are the author's own.
+
+% ====================================================================
+\begin{thebibliography}{20}
+% ====================================================================
+
+\bibitem{unruh_1981}
+W.~G.~Unruh, Experimental black-hole evaporation?,
+Phys.\ Rev.\ Lett.\ \textbf{46}, 1351 (1981).
+
+\bibitem{visser_1998}
+M.~Visser, Acoustic black holes: horizons, ergospheres and Hawking radiation,
+Class.\ Quantum Grav.\ \textbf{15}, 1767 (1998).
+
+\bibitem{barcelo_liberati_visser_2005}
+C.~Barcel\'{o}, S.~Liberati, M.~Visser, Analogue gravity,
+Living Rev.\ Rel.\ \textbf{8}, 12 (2005); updated \textbf{14}, 3 (2011).
+
+\bibitem{volovik_2003}
+G.~E.~Volovik, \emph{The Universe in a Helium Droplet}, Oxford (2003).
+
+\bibitem{rosen_1969}
+G.~Rosen, Dilatation covariance and exact solutions in local relativistic field theories,
+Phys.\ Rev.\ \textbf{183}, 1186 (1969).
+
+\bibitem{bartkowski_gorka_2008}
+K.~Bartkowski, P.~G\'{o}rka, One-dimensional Klein-Gordon equation with logarithmic nonlinearities,
+J.\ Phys.\ A \textbf{41}, 355201 (2008).
+
+\bibitem{bialynicki_birula_1979}
+I.~Bia{\l}ynicki-Birula, J.~Mycielski, Gaussons: solitons of the logarithmic Schr\"{o}dinger equation,
+Phys.\ Scr.\ \textbf{20}, 539 (1979).
+
+\bibitem{holland_1993}
+P.~R.~Holland, \emph{The Quantum Theory of Motion}, Cambridge (1993).
+
+\bibitem{painleve_1921}
+P.~Painlev\'{e}, La m\'{e}canique classique et la th\'{e}orie de la relativit\'{e},
+C.\ R.\ Acad.\ Sci.\ (Paris) \textbf{173}, 677 (1921).
+
+\bibitem{gullstrand_1922}
+A.~Gullstrand, Allgemeine L\"{o}sung des statischen Eink\"{o}rperproblems in der Einsteinschen Gravitationstheorie,
+Ark.\ Mat.\ Astron.\ Fys.\ \textbf{16}, 1 (1922).
+
+\bibitem{zloshchastiev_2023}
+K.~G.~Zloshchastiev, Derivation of emergent spacetime metric, gravitational potential and speed of light in superfluid vacuum theory,
+Universe \textbf{9}, 234 (2023).
+
+\bibitem{kulangiev_p1}
+B.~B.~Kulangiev, Conditions for emergent gravitational light bending from a logarithmic superfluid vacuum,
+Preprint (2026). \url{https://kulangiev.github.io/#paper1}
+
+\bibitem{kulangiev_p2}
+B.~B.~Kulangiev, Emergent Newtonian gravity from the collective acoustic metric of a logarithmic superfluid vacuum,
+Preprint (2026). \url{https://kulangiev.github.io/#paper2}
+
+\bibitem{kulangiev_p5}
+B.~B.~Kulangiev, Singularity regularization and the emergent Planck scale in the logarithmic superfluid vacuum,
+Preprint (2026). \url{https://kulangiev.github.io/#paper5}
+
+\bibitem{kulangiev_p8}
+B.~B.~Kulangiev, Emergent electromagnetism from the gauged logarithmic superfluid vacuum,
+Preprint (2026). \url{https://kulangiev.github.io/#paper8}
+
+\end{thebibliography}
+
+\end{document}
