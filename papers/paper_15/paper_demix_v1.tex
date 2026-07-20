@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{booktabs}
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+
+\newcommand{\Geff}{G_{\mathrm{eff}}}
+\newcommand{\heff}{\hbar_{\mathrm{eff}}}
+\newcommand{\meff}{m_{\mathrm{eff}}}
+\newcommand{\lP}{\ell_P}
+\newtheorem{theorem}{Theorem}
+
+\title{Critical Demixing as a False Gravity:\\
+the Relative Sector of a Two-Component Logarithmic Superfluid Vacuum}
+\author{B.~B.~Kulangiev\\ \small Independent researcher}
+\date{July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Two companion theorems established that a single-component logarithmic superfluid vacuum cannot mechanically source long-range gravity, and that no linearly coupled scalar companion field repairs this. Here we examine the remaining minimal structure: an internal doublet. A $U(2)$ two-component condensate with the logarithmic potential on the total density contains, at the $SU(2)$-symmetric point, exactly the object the first theorem's prescription demanded --- a gapless, divergence-capable channel, the relative density, with unscreened $1/r$ static response. We show that this channel mediates a genuine, mechanically generated, universal long-range attraction between like-polarized matter: the first such attraction in this class of theories. The interaction is exactly solvable. Because the conserved relative number $\Delta N = \int(\rho_1 - \rho_2)$ is the integral of the mediating field itself, polarized sources impose mean-value constraints, not flux constraints; a general ensemble-inversion theorem ($E = \tfrac12 Q^{\!\top}\! M^{-1} Q$ for fixed values versus $\tfrac12 s^{\!\top}\! M s$ for fixed sources) then fixes the signs --- like attracts, opposite repels --- opposite to the Coulomb expectation. The closed form, $E_{\mathrm{int}} = \mp\, 75 A Q^2 / [8\pi a^4 (6d \pm 5a)]$ for spheres, is confirmed by three-dimensional GPU minimization of the full doublet: eleven of eleven signs, the $1/d$ law to $0.6\%$ after grid and boundary systematics are divided out by a linear reference on the identical lattice, a measured finite-amplitude source renormalization $Z(a)$ obeying per-blob factorization, and the saturation regime ($|\rho_1 - \rho_2| \to \rho_{\mathrm{tot}}$) quantified. The attraction is then identified physically: the $SU(2)$ point is the immiscibility threshold of the binary condensate, and the force is the critical precursor of phase separation --- a thermodynamic interaction of constrained composition transmitted by diverging relative compressibility, consistent with the Adler decoupling of the Goldstone sector. As gravity it is excluded twice over: the coupling is $s \propto \Delta N/a^2$, a number-and-size charge whose ratio to inertial mass runs with the logarithmic scale anomaly, and the MICROSCOPE bound on equivalence-principle violation ($\sim 10^{-15}$) excludes any such force at gravitational strength by roughly fourteen orders of magnitude. What survives is a falsifiable window: a sub-gravitational fifth force with specific composition structure, and a structural warning --- at the symmetric point the mixed vacuum is compositionally marginal, and the same attraction seeds macroscopic demixing. Gravity-shaped is not gravity; the exclusion map extends into doublet territory.
+\end{abstract}
+
+% ====================================================================
+\section{Introduction}
+% ====================================================================
+
+The Helmholtz--gap theorem~\cite{kulangiev_nogo} showed that the single-component logarithmic superfluid vacuum~\cite{rosen_1969,bartkowski_gorka_2008,kulangiev_p1}, built on the acoustic-metric formalism of analogue gravity~\cite{unruh_1981,visser_1998,barcelo_liberati_visser_2005,volovik_2003}, mechanically sources electromagnetism but not gravity: its gapless sector is divergence-free circulation~\cite{kulangiev_p8}, its divergent sector is gapped at the healing (Planck) scale, and the theorem's constructive prescription called for a second, gapless, compressible field. The companion exclusion~\cite{kulangiev_nogo2} closed the obvious rescue: no linear coupling of a scalar companion survives the Planck-dense background~\cite{kulangiev_p5}.
+
+This paper takes the next minimal step inward rather than outward: an internal doublet. A two-component condensate $\psi_a$, $a = 1,2$, with $U(2)$-symmetric logarithmic interaction $V(\rho_{\mathrm{tot}})$, contains at the $SU(2)$ point precisely the prescribed object --- a gapless channel carrying density (the relative density $\phi \equiv \rho_1 - \rho_2$), protected by symmetry rather than tuning, with unscreened $1/r$ static response --- while the total sector retains the logarithmic background of the companion papers. We ask the sharp question: what force does this channel mediate between matter, and is it gravity?
+
+The answer is unexpected in both directions. The channel mediates a genuine, universal, long-range \emph{attraction} between like-polarized matter --- the first mechanically generated long-range attraction in this entire class of theories, exactly solvable and numerically confirmed at the percent level (Secs.~3--4). And it is not gravity: the force is the critical precursor of \emph{phase separation} --- the $SU(2)$ point is the immiscibility threshold of the binary condensate~\cite{timmermans_1998} --- its charge is a number-and-size quantity rather than energy, and the MICROSCOPE bound~\cite{microscope_2022} excludes it at gravitational strength by some fourteen orders of magnitude (Secs.~5--6). Gravity-shaped is not gravity. The result extends the exclusion map into doublet territory while contributing, for once, a constructive object: an exactly solvable interaction, an ensemble-inversion theorem of general applicability, and a falsifiable sub-gravitational fifth-force window.
+
+Throughout, the treatment is mean-field, in the Madelung--de Broglie--Bohm representation~\cite{holland_1993}; units $\hbar = m = 1$, background $\rho_{\mathrm{tot}} = \rho_0$ with $\rho_1 = \rho_2 = \rho_0/2$.
+
+% ====================================================================
+\section{The Doublet and Its Spectrum}
+% ====================================================================
+
+With intraspecies coupling $g$ and interspecies $g_{12}$, the interaction energy splits as $\tfrac{g+g_{12}}{4}\rho_{\mathrm{tot}}^2 + \tfrac{\kappa}{2}\phi^2$ with $\kappa = (g - g_{12})/2$ (the symmetric part absorbed into the logarithmic total-sector potential). Linearizing about the background gives three branches: the total phase (gapless, speed $c$ --- the Goldstone already spoken for by electromagnetism~\cite{kulangiev_p8}); the total amplitude (gapped at $\omega_{\mathrm{gap}} = c\sqrt{2b}$, the Planck-range branch of~\cite{kulangiev_p1,kulangiev_nogo}); and the relative branch,
+\begin{equation}
+    \omega^2_{\mathrm{rel}} = \frac{k^2\left(\hbar^2 k^2 + 2\kappa m \rho_0\right)}{4m^2}.
+\label{eq:relbranch}
+\end{equation}
+At the $SU(2)$ point $\kappa = 0$ this is gapless and quadratic, $\omega = \hbar k^2/2m$, and the static susceptibility diverges as $k \to 0$: the static response of the relative density to a localized source is unscreened, $\phi \sim 1/r$. For $\kappa > 0$ the response is screened at
+\begin{equation}
+    \xi_{\mathrm{rel}} = \frac{\hbar}{2\sqrt{m\rho_0\kappa}},
+\label{eq:xirel}
+\end{equation}
+the internal appearance of the gap--sound-speed identity of the companion papers: any relative stiffness converts range into a dial, and only the symmetry-protected point is truly long-ranged. The effective quadratic theory of the relative density, at fixed total density, is $E[\phi] = \int \left[\tfrac{A}{2}(\nabla\phi)^2 + \tfrac{\kappa}{2}\phi^2\right]$ with stiffness $A = \hbar^2/(4m\rho_0)$; Eq.~(\ref{eq:xirel}) is $\sqrt{A/\kappa}$, verified numerically below to $0.3\%$.
+
+% ====================================================================
+\section{Sources and the Exact Interaction}
+% ====================================================================
+
+Matter in this framework is polarized structure: a component-1 soliton carries conserved relative number $\Delta N = \int_{V}(\rho_1 - \rho_2)$. The decisive observation is that $\Delta N$ is the integral \emph{of the mediating field itself}: the relative density is not the potential sourced by a charge --- it \emph{is} the mediator's amplitude, and a source of fixed $\Delta N$ over its support $V$ imposes a \emph{mean-value} constraint $\int_V \phi = Q$, not a flux constraint. This distinction fixes the signs of the interaction, and getting it wrong produces the Coulomb expectation with inverted conclusions; we state the general result as a theorem because it is the transferable content.
+
+\begin{theorem}[Ensemble inversion]
+For a quadratic field energy and linear functionals $C\phi = Q$ (fixed values) with overlap matrix $M = C K^{-1} C^{\!\top}$, the constrained minimum energy is $E = \tfrac12 Q^{\!\top} M^{-1} Q$; for fixed sources $s$ it is $E = \tfrac12 s^{\!\top} M s$. The off-diagonal (cross) element of $M$ enters inverted in the first ensemble and directly in the second: interactions that are repulsive between like fixed sources are attractive between like fixed values, and conversely.
+\end{theorem}
+
+For two spherical supports of radius $a$ at separation $d > 2a$ in the gapless ($\kappa = 0$) sector, the constrained problem is exactly solvable: the Euler--Lagrange equations force piecewise-\emph{constant} Lagrange sources, so the unique convex minimizer is a pair of uniform balls, whose exterior potentials are exact monopoles and whose cross-averages follow from the mean-value property. The result, exact for all $d > 2a$:
+\begin{equation}
+\boxed{\;
+E_{\mathrm{int}}^{\mathrm{like}}(d) = -\,\frac{75\,A\,Q^2}{8\pi a^4\,(6d + 5a)},
+\qquad
+E_{\mathrm{int}}^{\mathrm{opp}}(d) = +\,\frac{75\,A\,Q^2}{8\pi a^4\,(6d - 5a)}
+\;}
+\label{eq:exact}
+\end{equation}
+with the leading form $E_{\mathrm{int}} = \mp\, s_1 s_2/(4\pi A d)$, $s = 5AQ/(2a^2)$: minus the Coulomb energy of the induced monopoles. \emph{Like-polarized matter universally attracts}, with a $1/d$ potential --- gravity-shaped --- and the far-field charge is $s \propto \Delta N / a^2$, a number-and-size quantity. For unequal radii the exact two-sphere solution follows from the same $2\times2$ linear system; all values quoted below use it.
+
+% ====================================================================
+\section{Numerical Verification}
+% ====================================================================
+
+The full nonlinear doublet was minimized on $128^3$ and $160^3$ lattices (energy descent on $\sqrt{\rho_i}$ with per-source projection of $\Delta N$ at fixed total density; the total sector modeled by its stable relativistic compressibility, the nonrelativistic logarithmic background being modulationally unstable~\cite{kulangiev_nogo}; sources implemented as fixed-$\Delta N$ regions, not external potentials, which would smuggle in a linear coupling). Three verification stages, all predictions registered before the runs:
+
+\emph{Signs.} Eleven of eleven configurations (two lattices, two signs, three sizes, four separations) reproduce the sign structure of Eq.~(\ref{eq:exact}); an independent pure constrained-Laplace solver reproduces it with no doublet physics present. We record for methodological honesty that the sign structure was twice mispredicted under a charge--flux mapping before the ensemble-inversion theorem was identified; the pre-registration discipline is what converted the surprise into the theorem.
+
+\emph{Law.} Dividing the doublet interaction by a linear reference computed on the \emph{identical} lattice, masks, boundary, and optimizer --- which cancels discretization and grounded-box systematics exactly --- yields
+\begin{equation}
+    \frac{E^{\mathrm{doublet}}_{\mathrm{int}}}{E^{\mathrm{linear}}_{\mathrm{int}}}
+    = 1.058 \pm 0.006
+\end{equation}
+flat across a factor of three in $d$ (10 to 30 healing lengths) and both signs: the $1/d$ law and sign structure hold to $0.6\%$, with the entire deviation a $d$-independent multiplicative factor. The grid-plus-box systematic, isolated in the linear-to-exact comparison, shows precisely the expected pattern (self-energies $+15$--$22\%$ from mask discretization of the $a^{-5}$-sensitive spheres; interaction suppression growing with $d/L$ from boundary images).
+
+\emph{Source renormalization and saturation.} The $d$-independent factor factorizes per source: with single-blob ratios $Z(3) = 1.030$ and $Z(4) = 0.958$, the pair ratios are reproduced by $Z(a_1)Z(a_2)$ ($1.030^2 = 1.061$ vs.\ $1.058$ measured; $0.958^2 = 0.918$ vs.\ $0.925$). The doublet thus realizes the constrained-Laplace theory exactly in form, with finite-amplitude renormalized sources $s \to Z(a)\, s$; the second-order derivation of $Z$, whose measured size-dependence is non-monotonic, is left open. At $a = 2$ the imposed $\Delta N$ drives the relative density to its ceiling $|\phi| \to \rho_{\mathrm{tot}}$ (component 2 locally exhausted) and the linear calibration fails by design --- the pre-registered saturation caveat, quantified: the $(2,2)$ interaction exceeds the linear value by a factor $21.5$, and an apparent $(2,4)$ agreement is exposed as accidental by the factorization test. The physical point is worth stating: real solitons have interior densities of order $\rho_0$, i.e.\ they sit \emph{at} the saturation bound generically, so Eq.~(\ref{eq:exact}) calibrates the dilute-source regime; the sign and law survive saturation, the prefactor for physical matter requires the nonlinear treatment.
+
+% ====================================================================
+\section{Physical Identification: Critical Demixing}
+% ====================================================================
+
+The attraction has a name. The $SU(2)$ point $\kappa = 0$, equivalently $g_{12} = g$, is the \emph{immiscibility threshold} of a binary condensate~\cite{timmermans_1998}: for $g_{12} > g$ the mixture phase-separates, and at the threshold the relative compressibility diverges. The universal like-attraction found here is the critical precursor of demixing --- same-species regions lowering the mixture's energy by merging --- transmitted to arbitrary range by the diverging static susceptibility of the relative sector. The Lagrange multiplier of the constrained problem is the local relative chemical potential a polarized source imposes on its interior; the force is a \emph{thermodynamic} interaction of constrained composition, not an exchange of Goldstone quanta, which is why it coexists without contradiction with the Adler decoupling of the relative-phase sector~\cite{adler_1965}: the Adler zero protects the S-matrix of phase excitations, not the constrained statics of their conjugate density.
+
+The identification carries a structural warning. At the symmetric point the mixed background is compositionally \emph{marginal} --- composition fluctuations cost only quantum pressure --- and the same universal attraction among all polarized matter is the seed of macroscopic demixing: domain formation, with the attendant domain-wall cosmology. Any model that leans on this sector for long-range physics must first survive its own separation instability; we flag this as a required stability analysis, not perform it here.
+
+% ====================================================================
+\section{Exclusion as Gravity}
+% ====================================================================
+
+Two independent walls, both quantitative, separate this force from gravitation.
+
+\emph{The charge is not energy.} The far-field coupling is $s \propto \Delta N / a^2$: it counts number and geometry. The inertial mass of the framework's solitons obeys the exact scale anomaly $E/N = e_n - b\ln(N/N_0)$, with measured species spread $e_3 - e_0 = 2.22\,b$~\cite{kulangiev_nogo2}, and the $a^{-2}$ factor compounds the composition dependence with size. The ratio of this force's charge to inertial mass varies at order unity between species: the equivalence principle is violated structurally, not by a small parameter.
+
+\emph{MICROSCOPE.} The E\"{o}tv\"{o}s parameter is bounded at $\eta \sim 10^{-15}$~\cite{microscope_2022}. A long-range force with order-unity composition dependence coupling at gravitational strength is excluded by roughly fourteen orders of magnitude. Whatever holds planets, it is not critical demixing.
+
+What survives is stated as the falsifiable residue rather than buried: the relative sector may exist as a \emph{sub-gravitational fifth force} with the specific structure derived here --- $1/d$ potential at the symmetry point, Yukawa of range $\xi_{\mathrm{rel}}$ under any breaking, charge $\propto \Delta N/a^2$, universal attraction within a polarization class and repulsion across classes --- a window bounded above by fifth-force and equivalence-principle searches and closed below only by improved bounds.
+
+% ====================================================================
+\section{Discussion}
+% ====================================================================
+
+The exclusion map of this program now reads: one field --- electromagnetism but not gravity~\cite{kulangiev_nogo}; two fields at linear scalar coupling --- nothing survives the Planck background~\cite{kulangiev_nogo2}; an internal doublet --- a genuine mechanical long-range attraction exists, exactly solvable and numerically confirmed, and it is critical demixing, not gravity. Each exclusion has sharpened the residue: the demanded companion sector must be gapless, divergence-capable, energy-coupled, and Planck-compatible, and the doublet delivers the first two while failing the third structurally. The natural next candidate is not another scalar arrangement but a \emph{tensor} internal structure --- a spin-1 (nematic) condensate, whose order parameter supports tensor Goldstones, the first place a spin-2-like sector can live --- consistent with the independent demand of the strong-field analysis. That analysis begins, as this one did, with the mode spectrum.
+
+Beyond the map, the paper's constructive residue stands on its own: the ensemble-inversion theorem (mean-value versus source constraints) is general linear-response physics applicable wherever a conserved quantity is the integral of its own mediating field; the exact two-sphere solution and its lattice verification protocol (linear-reference division, per-source factorization) are reusable; and the saturation bound locates where dilute-source calibrations of composition-mediated forces must fail.
+
+% ====================================================================
+\section*{Data and code availability}
+% ====================================================================
+All numerical results are produced by self-contained scripts available with the program repository at \url{https://kulangiev.github.io}: \texttt{doublet\_charge\_sector\_test.py} (signs and tails, both ensembles), \texttt{doublet\_charge\_scan.py} (the $d$- and size-scan against the exact theory), and \texttt{doublet\_linear\_reference.py} (the identical-lattice linear reference and three-way comparison), together with the symbolic derivations of Eqs.~(\ref{eq:relbranch})--(\ref{eq:exact}).
+
+% ====================================================================
+\section*{Acknowledgments}
+% ====================================================================
+The author thanks C.~Barcel\'{o}, S.~Liberati, and M.~Visser for the acoustic-metric framework, W.~G.~Unruh and G.~E.~Volovik for the foundations of analogue and emergent gravity, and P.~R.~Holland for the exposition of the quantum theory of motion in the Madelung-de Broglie-Bohm tradition. Claude (Anthropic) was used as an editorial and computational tool during manuscript preparation. All scientific content, equations, and interpretations are the author's own.
+
+% ====================================================================
+\begin{thebibliography}{15}
+% ====================================================================
+
+\bibitem{kulangiev_nogo}
+B.~B.~Kulangiev, Electromagnetism but not gravity: a Helmholtz--gap no-go theorem for single-component superfluid vacuum models,
+Preprint (2026). \url{https://kulangiev.github.io/#paper13}
+
+\bibitem{kulangiev_nogo2}
+B.~B.~Kulangiev, No scalar companion: a second no-go theorem for mechanically sourced gravity in logarithmic superfluid vacua,
+Preprint (2026). \url{https://kulangiev.github.io/#paper13}
+
+\bibitem{kulangiev_p1}
+B.~B.~Kulangiev, Conditions for emergent gravitational light bending from a logarithmic superfluid vacuum,
+Preprint (2026). \url{https://kulangiev.github.io/#paper1}
+
+\bibitem{kulangiev_p5}
+B.~B.~Kulangiev, Singularity regularization and the emergent Planck scale in the logarithmic superfluid vacuum,
+Preprint (2026). \url{https://kulangiev.github.io/#paper5}
+
+\bibitem{kulangiev_p8}
+B.~B.~Kulangiev, Emergent electromagnetism from the gauged logarithmic superfluid vacuum,
+Preprint (2026). \url{https://kulangiev.github.io/#paper8}
+
+\bibitem{rosen_1969}
+G.~Rosen, Dilatation covariance and exact solutions in local relativistic field theories,
+Phys.\ Rev.\ \textbf{183}, 1186 (1969).
+
+\bibitem{bartkowski_gorka_2008}
+K.~Bartkowski, P.~G\'{o}rka, One-dimensional Klein-Gordon equation with logarithmic nonlinearities,
+J.\ Phys.\ A \textbf{41}, 355201 (2008).
+
+\bibitem{holland_1993}
+P.~R.~Holland, \emph{The Quantum Theory of Motion}, Cambridge (1993).
+
+\bibitem{timmermans_1998}
+E.~Timmermans, Phase separation of Bose-Einstein condensates,
+Phys.\ Rev.\ Lett.\ \textbf{81}, 5718 (1998).
+
+\bibitem{adler_1965}
+S.~L.~Adler, Consistency conditions on the strong interactions implied by a partially conserved axial-vector current,
+Phys.\ Rev.\ \textbf{137}, B1022 (1965).
+
+\bibitem{microscope_2022}
+P.~Touboul \emph{et al.}\ (MICROSCOPE Collaboration), MICROSCOPE mission: final results of the test of the equivalence principle,
+Phys.\ Rev.\ Lett.\ \textbf{129}, 121102 (2022).
+
+\bibitem{unruh_1981}
+W.~G.~Unruh, Experimental black-hole evaporation?,
+Phys.\ Rev.\ Lett.\ \textbf{46}, 1351 (1981).
+
+\bibitem{visser_1998}
+M.~Visser, Acoustic black holes: horizons, ergospheres and Hawking radiation,
+Class.\ Quantum Grav.\ \textbf{15}, 1767 (1998).
+
+\bibitem{barcelo_liberati_visser_2005}
+C.~Barcel\'{o}, S.~Liberati, M.~Visser, Analogue gravity,
+Living Rev.\ Rel.\ \textbf{8}, 12 (2005); updated \textbf{14}, 3 (2011).
+
+\bibitem{volovik_2003}
+G.~E.~Volovik, \emph{The Universe in a Helium Droplet}, Oxford (2003).
+
+\end{thebibliography}
+
+\end{document}
