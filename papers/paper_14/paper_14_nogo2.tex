@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+\usepackage{booktabs}
+
+% ---- program macros ----
+\newcommand{\Geff}{G_{\mathrm{eff}}}
+\newcommand{\meff}{m_{\mathrm{eff}}}
+\newcommand{\heff}{\hbar_{\mathrm{eff}}}
+\newcommand{\cs}{c_s}
+\newcommand{\rhob}{\bar\rho}
+\newcommand{\lP}{\ell_P}
+\newcommand{\mP}{m_P}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{No Scalar Companion:\\
+A Second No-Go Theorem for Mechanically Sourced Gravity\\
+in Logarithmic Superfluid Vacuum}
+\author{B.~B.~Kulangiev\\
+\small Independent researcher}
+\date{July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A companion paper established that a single-component logarithmic superfluid vacuum mechanically sources electromagnetism but not long-range gravity, and prescribed the minimal remedy: a second field carrying a gapless compressible sector. Here we audit that remedy and close it at linear order. A scalar companion field $B$ can couple linearly to the logarithmic condensate $A$ in exactly four ways at lowest operator dimension --- through the density, the energy-momentum, the current (derivative coupling), and bilinear conversion --- and each fails for a derived, quantitative reason. Density coupling violates the equivalence principle exactly: the logarithmic nonlinearity has a scale anomaly, $E/N = e_n - b\ln(N/N_0)$, so inertial mass and density charge cannot be proportional; we verify the anomaly numerically to $3\times10^{-7}$ and measure the species spread $e_3 - e_0 = 2.22\,b$ across vortex-Gausson windings, cross-validating the collective-gravity paper's soliton spectrum in passing. Energy coupling delivers the correct light bending --- we derive $\gamma = -\alpha$, equal to $+1$ precisely at the logarithmic background exponent $\alpha = -1$ --- but polarization of the Planck-dense background induces a self-attraction of $B$ with $|c_B^2|/c^2 = \pi(\mP/m_B)^2$ once the coupling is normalized to Newton's constant: a parameter-free self-destabilization. Derivative (shift-symmetric) coupling evades the Planck poison and, by a total-derivative identity, decouples from static matter: no source, no gravity. Conversion coupling is a Josephson vertex; it gaps the relative sector it was meant to keep gapless, and locks the Bernoulli enthalpy it can supply to the square of the conversion rate it must supply, giving the universal, $n_B$-independent bound $r_{\max} = 9\hbar^2/(32 G M m^2) \sim 10^{-74}\,$m for solar masses. One mechanism unifies the four failures: the Planck-dense background turns every linear coupling against its own purpose. Whatever mechanically sources gravity in this class of theories, it is not a linearly coupled scalar.
+\end{abstract}
+
+% ====================================================================
+\section{Introduction}
+% ====================================================================
+
+The Helmholtz--gap no-go theorem~\cite{kulangiev_nogo} established that a single-component logarithmic superfluid vacuum~\cite{rosen_1969,bartkowski_gorka_2008,kulangiev_p1} cannot mechanically source the Painlev\'{e}-Gullstrand (PG) inflow $v = \sqrt{2\Geff M/r}$ whose acoustic metric~\cite{unruh_1981,visser_1998,barcelo_liberati_visser_2005} is Schwarzschild: the gapless sector of the condensate is divergence-free and is electromagnetism~\cite{kulangiev_p8}, while the divergent sector is gapped at the healing (Planck) scale. The theorem carried a constructive prescription: mechanically sourced long-range gravity requires a second field whose compressible sector is gapless.
+
+The treatment is Madelung-hydrodynamic throughout, with $\psi$ a real classical order parameter in the de Broglie-Bohm tradition~\cite{holland_1993}, and is distinct from the non-relativistic superfluid-vacuum program of Zloshchastiev~\cite{zloshchastiev_2023}, from which it differs in the relativistic equation of state and the background condition $\alpha = -1$. This paper takes the prescription seriously and closes it at linear order. We couple a scalar companion $B$ to the logarithmic condensate $A$ and ask whether any linear coupling can source gravity around matter (vortex-Gausson solitons of $A$~\cite{bialynicki_birula_1979,kulangiev_p2}) while respecting the equivalence principle, the stability of the vacuum, and the observed reach of gravitation. At lowest operator dimension, a term linear in $B$ (or $\partial B$) can couple only to the local $A$-operators available by symmetry: the density $\rho_A$, the stress-energy $T^A_{\mu\nu}$, the current $j^A_\mu$, and the field $\psi_A$ itself. This yields exactly four coupling classes:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+class & vertex & fate (this paper) \\
+\midrule
+density & $g\,\rho_A\rho_B$ & equivalence principle broken exactly (Sec.~\ref{sec:density}) \\
+energy & $\lambda\,\rho_B V^\mu V^\nu T^A_{\mu\nu}$ & $\gamma = 1$, but self-destabilizing (Sec.~\ref{sec:energy}) \\
+derivative & $g\,\partial_\mu\chi\, j_A^\mu$ & static matter decouples (Sec.~\ref{sec:derivative}) \\
+conversion & $\lambda(\psi_A^\dagger\psi_B + \mathrm{h.c.})$ & Josephson lock, $r_{\max}\sim\lP^2/r_s$ (Sec.~\ref{sec:conversion}) \\
+\bottomrule
+\end{tabular}
+\end{center}
+Each failure is derived, not estimated, and three of the four are verified numerically or symbolically. The unifying mechanism is stated in Sec.~\ref{sec:theorem}: the Planck-dense background ($\rho_0 \sim \mP/\lP^3$~\cite{kulangiev_p5}) weaponizes every linear coupling against its own purpose. Section~\ref{sec:discussion} records what survives, including one structural result of independent value: under any healthy energy-type vertex, the weak-field light-bending parameter of this framework is $\gamma = -\alpha$, so the logarithmic equation of state's background exponent $\alpha = -1$~\cite{kulangiev_p1} is precisely the value that delivers Einstein's $\gamma = 1$.
+
+Throughout, $A$ denotes the relativistic logarithmic condensate at its background ($\rho_c = e\rho_0$, $V'(\rho_0) = 0$, $\cs = c$, $\alpha \equiv d\ln\cs/d\ln\rho = -1$), and units and density conventions follow the companion papers: the Lagrangian variable $\rho = |\psi|^2$ is distinct from the physical mass density $\rho_{\mathrm{mass}} = T_{00}/c^2$~\cite{kulangiev_p2,kulangiev_p5}. The analysis is mean-field and linear in the $A$--$B$ coupling; the scope is stated precisely in Sec.~\ref{sec:theorem}.
+
+% ====================================================================
+\section{Density coupling: the scale anomaly breaks the equivalence principle}
+\label{sec:density}
+% ====================================================================
+
+Under $g\,\rho_A\rho_B$, the gravitational charge of a soliton is its norm $N = \int\rho_A\,d^3x$, while its inertial mass is its energy $E$. The logarithmic nonlinearity makes these exactly non-proportional. If $\psi$ is a stationary state of the logarithmic Gross-Pitaevskii equation with chemical potential $\mu$, then $\lambda\psi$ is a stationary state with the same profile and $\mu - 2b\ln\lambda$:
+\begin{equation}
+-\tfrac{\hbar^2}{2m}\nabla^2(\lambda\psi) - b\ln\!\frac{\lambda^2|\psi|^2}{\rho_0}(\lambda\psi)
+= \bigl(\mu - 2b\ln\lambda\bigr)(\lambda\psi).
+\end{equation}
+Hence, exactly, at fixed winding $n$:
+\begin{equation}
+\mu_n(N) = \mu_n(N_0) - b\ln\frac{N}{N_0},
+\qquad
+\frac{E_n(N)}{N} = e_n - b\ln\frac{N}{N_0},
+\qquad
+E = N(\mu + b).
+\label{eq:anomaly}
+\end{equation}
+The ratio of inertial mass to density charge runs logarithmically with slope $-b$ and shifts between species through $e_n$. The equivalence principle is violated at order unity, by the scale anomaly of the potential itself; no parameter choice repairs it.
+
+We verified Eq.~(\ref{eq:anomaly}) numerically with a batched radial solver (azimuthal symmetry enforced structurally; the exact centrifugal term $n^2/2r^2$; imaginary time with norm projection), relaxing vortex-Gausson ground states for $n = 0\ldots3$ across a factor-16 norm span. The identities hold to $3\times10^{-7}$ (anomaly flatness) and machine precision ($E = N(\mu+b)$), and the measured energies per norm are
+\begin{equation}
+e_0 = 1.1487,\quad e_1 = 2.3807,\quad e_2 = 2.9860,\quad e_3 = 3.3736,
+\qquad e_3 - e_0 = 2.22,
+\label{eq:en}
+\end{equation}
+in units of $b$ at $N_0 = 10$. Pushed through the anomaly map, the collective-gravity paper's published soliton table~\cite{kulangiev_p2} is reproduced to $\lesssim 7\times10^{-4}$ for $n = 0,1,2$ --- an independent cross-validation of that spectrum by a solver of different geometry and normalization --- while its $n = 3$ row deviates by $3.7\times10^{-3}$ with monotone-in-$n$ trend across all observables, indicating grid under-resolution of the widest state in the original Cartesian computation; the values~(\ref{eq:en}) supersede it at the $10^{-3}$ level.
+
+The positive residue of this exclusion: any viable coupling must trace the \emph{energy}, which is what the collective-gravity paper's single-soliton ansatz (sourcing by $E_v = mc^2$) had assumed. That assumption is hereby upgraded from natural choice to the only equivalence-principle-consistent choice.
+
+% ====================================================================
+\section{Energy coupling: \texorpdfstring{$\gamma = -\alpha$}{gamma = -alpha}, then self-destruction}
+\label{sec:energy}
+% ====================================================================
+
+The equivalence-principle-consistent vertex is the covariant energy coupling $\lambda\,\rho_B V^\mu V^\nu T^A_{\mu\nu}$, with $V^\mu$ the four-velocity of $B$ (reducing to the $T_{00}$ coupling in $B$'s rest frame). Matter (a localized $T^A$ excess, screened at $\xi$~\cite{kulangiev_nogo}) polarizes the gapless $B$; the static cloud is unscreened, $\delta\rho_B \propto 1/r$, and a second mass couples to it: masses attract with
+\begin{equation}
+\Geff \sim \frac{g^2\, m_B\, n_B\, c^4}{\hbar^2}
+\label{eq:Geff2}
+\end{equation}
+(dimensionally exact; the $O(1)$ prefactor depends on the response-function normalization), universal in the source masses. This is genuine long-range, equivalence-principle-consistent Newtonian gravity --- the first mechanical realization in this program --- and it fixes the combination $g^2 n_B$ once matched to Newton's constant.
+
+\subsection{Light bending: \texorpdfstring{$\gamma = -\alpha$}{gamma = -alpha}}
+The phonons of $A$ (the photons of the framework~\cite{kulangiev_p8}) respond to the $B$-cloud twice. First, the coupling contracts with the phonon stress tensor, $V^\mu V^\nu T_{\mu\nu}[\phi] = \tfrac12 A_t\dot\phi^2 + \tfrac12 A_x(\nabla\phi)^2$, multiplying the temporal and spatial parts of the phonon action by $(1 \mp \Phi/c^2)$ respectively, where $\Phi$ is the potential per unit energy defined by the cloud. Second, $A$'s background responds hydrostatically, $\delta\rho_A/\rho_A = -\Phi/\cs^2$, shifting the sound speed by $\delta\cs^2/\cs^2 = 2\alpha\,(\delta\rho_A/\rho_A)$. The effective phonon speed is then, to first order,
+\begin{equation}
+\frac{c_{\mathrm{eff}}^2}{c^2} = 1 + \frac{2(1-\alpha)\Phi}{c^2},
+\qquad
+n - 1 = -\frac{(1-\alpha)\Phi}{c^2} \equiv -\frac{(1+\gamma)\Phi}{c^2}
+\quad\Longrightarrow\quad
+\boxed{\;\gamma = -\alpha\;}
+\label{eq:gamma}
+\end{equation}
+(verified symbolically). The coupling alone gives $\gamma = 0$ (a Nordstr\"{o}m-like scalar mediator); the medium response alone gives $\gamma = 0$ at $\alpha = -1$; together they give $\gamma = -\alpha = +1$ at the logarithmic background exponent, with no tuning. The value $\alpha = -1$, pathological for the single-field static metric~\cite{kulangiev_p1}, is here the selection mechanism for Einstein's bending, and the deflection is exactly achromatic. We record Eq.~(\ref{eq:gamma}) as a structural result independent of what follows.
+
+\subsection{The Planck background destroys the mediator}
+The same vertex, at second order, induces a self-interaction of $B$ through the polarization of $A$. The background responds to a $B$-fluctuation with $\delta e_A = -g\,e_{A0}\,\delta n_B$ (Thomas-Fermi, $\cs = c$), giving
+\begin{equation}
+\Delta E = -\tfrac12\, g^2 e_{A0}\, \delta n_B^2,
+\qquad
+c_B^2 = -\frac{g^2 e_{A0}\, n_B}{m_B} \;<\; 0 .
+\end{equation}
+This is a contact attraction (range $\xi \sim \lP$, since $A$ screens), and it is hierarchy-enhanced: $e_{A0}$ is the Planck energy density. Eliminating $g^2 n_B$ via Eq.~(\ref{eq:Geff2}) matched to Newton's $G$ removes every free parameter:
+\begin{equation}
+\boxed{\;\frac{|c_B^2|}{c^2} = \frac{\pi\hbar c}{G\, m_B^2} = \pi\left(\frac{\mP}{m_B}\right)^{\!2}\;}
+\label{eq:poison}
+\end{equation}
+(verified symbolically and dimensionally). For any sub-Planckian $m_B$ the induced instability speed is superluminal by the hierarchy $\mP/m_B$; the uniform $n_B$ background --- required for the constancy of $G$ --- is destroyed at or above the cutoff scale. We state the conclusion at the level the effective theory permits: the instability rate exceeds the theory's validity, which is itself fatal, since no healthy regime exists in which the mediator background survives. The energy coupling delivers gravity and $\gamma = 1$, and then destroys its own medium, with no parameter room whatsoever.
+
+% ====================================================================
+\section{Derivative coupling: static matter decouples}
+\label{sec:derivative}
+% ====================================================================
+
+The Planck poison of Sec.~\ref{sec:energy} is fed by the density channel; a shift-symmetric coupling, $B$ entering only through $\partial_\mu\chi$, starves it. But shift symmetry starves the source as well. The current coupling $g\,\partial_\mu\chi\, j_A^\mu$ evaluated on a static soliton ($j_A = (n_A + \delta n_A(\mathbf{x}), \mathbf{0})$) is
+\begin{equation}
+g\,\delta n_A(\mathbf{x})\,\partial_t\chi = \partial_t\!\left[g\,\delta n_A\,\chi\right],
+\end{equation}
+a total derivative: no bulk source. The alternative vector, $\partial_\mu\chi\,\partial^\mu\rho_A$, ties $\chi$ to the soliton's own density profile, which is screened at $\xi \sim \lP$: a Planck-range dimple, not a $1/r$ field. Under any shift-symmetric linear coupling, static matter produces no long-range $B$-field. The symmetry that protects $B$ from the background is the symmetry that hides matter from $B$; they were always the same protection. (Currents do couple when matter \emph{flows}, $n_A\mathbf{v}_A\!\cdot\!\nabla\chi \neq 0$ --- a fact that points back toward flow-based mechanisms, but supplies no static source.)
+
+% ====================================================================
+\section{Conversion coupling: the Josephson lock}
+\label{sec:conversion}
+% ====================================================================
+
+The remaining linear vertex is bilinear conversion, $\lambda(\psi_A^\dagger\psi_B + \mathrm{h.c.})$, the ingredient of the counterflow architecture (a two-fluid structure in the sense of~\cite{volovik_2003}): $A$ inflows at PG, $B$ outflows, and local conversion $\Gamma \sim r^{-3/2}$ closes both continuity equations with zero net flux. Structurally, this vertex is a Josephson coupling~\cite{josephson_1962}: it breaks $U(1)_A\times U(1)_B \to U(1)_{\mathrm{tot}}$, so of the two gapless phases one survives (the total phase, essentially $A$'s, already spoken for by electromagnetism) and the \emph{relative} sector --- which for dilute $B$ is $B$'s sector, the new gapless channel the companion was hired to provide --- acquires the Josephson gap. The vertex that enables conversion eats the gaplessness conversion was meant to exploit; $\lambda \to 0$ restores the gapless channel and the single-field no-go~\cite{kulangiev_nogo}.
+
+Quantitatively, the steady state is governed by one angle, the relative phase $\varphi(r)$: the conversion rate and the Josephson enthalpy available to $A$'s Bernoulli equation are
+\begin{equation}
+\Gamma = \frac{2\lambda}{\hbar}\sqrt{n_A n_B}\,\sin\varphi,
+\qquad
+\delta h_A = \frac{\lambda}{2m}\sqrt{\frac{n_B}{n_A}}\,\sin^2\varphi + O(\sin^4\varphi),
+\end{equation}
+so the enthalpy is locked to the \emph{square} of the conversion: $\delta h_A \propto \Gamma^2/\lambda$. Continuity of the PG flow demands $\Gamma = \tfrac32 n_A v_{\mathrm{PG}}/r$, bounding $\lambda$ from below ($\sin\varphi \le 1$); the Bernoulli equation demands $\delta h_A = GM/r$, bounding $\lambda$ from above. The window closes when (verified symbolically; $n_B$ cancels)
+\begin{equation}
+\frac{\lambda_{\max}}{\lambda_{\min}} = \frac{3\sqrt2}{8}\,\frac{\hbar}{m\, v_{\mathrm{PG}}\, r} \ge 1
+\quad\Longrightarrow\quad
+\boxed{\; r \;\le\; r_{\max} = \frac{9\hbar^2}{32\, G M m^2} \;}
+\label{eq:rmax}
+\end{equation}
+--- the PG ``circulation'' $\sqrt{2GMr}$ must not exceed the quantum of circulation $\hbar/m$. With $m \sim \meff \sim \mP$, $r_{\max} = \tfrac{9}{16}\lP^2/r_s \approx 5\times10^{-74}\,$m for a solar mass: eighty-five orders of magnitude short of one astronomical unit. The bound is independent of $n_B$ (dilute or Planck-dense $B$ alike), of the branch of $\varphi$, and of any profile freedom, because $1-\cos\varphi$ is an analytic function of $\sin\varphi$: the driven steady state cannot decouple the enthalpy it supplies from the conversion it must perform. A consistency check on the dilute branch is independently fatal: the vertex fixes the enthalpy ratio $\delta h_B/\delta h_A = n_A/n_B$ identically, so any Bernoulli support delivered to $A$ is delivered to $B$ amplified by the hierarchy, demanding superluminal $B$-outflow.
+
+% ====================================================================
+\section{The theorem and its mechanism}
+\label{sec:theorem}
+% ====================================================================
+
+\begin{theorem}[No linear scalar companion]
+Let the vacuum be the relativistic logarithmic condensate at its background, with matter its vortex-Gausson solitons, and let $B$ be a scalar field coupled linearly (in $B$ or $\partial B$) to the condensate at lowest operator dimension, in the mean-field regime. Then no such coupling mechanically sources long-range gravity consistent with the equivalence principle, vacuum stability, and the observed reach of gravitation: density coupling violates the equivalence principle exactly (scale anomaly, Eq.~\ref{eq:anomaly}); energy coupling produces $\gamma = 1$ but a parameter-free background instability (Eq.~\ref{eq:poison}); derivative coupling decouples from static matter; conversion coupling is bounded by Eq.~(\ref{eq:rmax}).
+\end{theorem}
+
+The four failures are one mechanism. The background density is Planckian~\cite{kulangiev_p5}, and every linear channel routes through it: the scale anomaly is the potential's response to amplitude (density coupling); the polarization energy is proportional to $e_{A0}$ (energy coupling); the screened density is the only static handle a shift-symmetric field can grasp (derivative coupling); the conversion capacity and the gap it inflicts are both set by $\lambda\sqrt{n_A n_B}$ with $n_A$ Planckian (conversion coupling). \emph{The Planck-dense background turns every linear coupling against its own purpose.} Together with the single-field theorem~\cite{kulangiev_nogo}, the exclusion map now reads: not one field, and not two fields at linear scalar coupling.
+
+Scope, stated exactly: mean-field level; couplings linear in $B$ or $\partial B$ at lowest operator dimension; scalar $B$. Not excluded: nonlinear couplings (e.g.\ $\rho_B^2 T_A$, whose audit must confront the same background), non-scalar companions --- notably a tensor sector, which the strong-field analysis independently demands for spin-2 radiation --- and readings in which the metric relation is primary rather than mechanically sourced.
+
+% ====================================================================
+\section{Discussion}
+\label{sec:discussion}
+% ====================================================================
+
+Three results of independent value survive the wreckage they were found in. First, $\gamma = -\alpha$ (Eq.~\ref{eq:gamma}): in this framework, any healthy energy-type vertex would deliver light bending governed by the equation-of-state exponent alone, and the logarithmic value $\alpha = -1$ --- forced at the background by $V'(\rho_0) = 0$, the same condition that gives $w = -1$ and $\cs = c$~\cite{kulangiev_p1,kulangiev_p2} --- is precisely Einstein's $\gamma = 1$, the value confirmed at the $10^{-5}$ level by Cassini~\cite{bertotti_2003}. If a cured vertex ever exists, the bending is already right. Second, the derivation of $\Geff$ in closed form (Eq.~\ref{eq:Geff2}): the mediator route does produce universal, equivalence-principle-consistent Newtonian attraction before it self-destructs; the failure is the medium's stability, not the force law. Third, the equivalence-principle lemma of Sec.~\ref{sec:density}: sourcing must trace energy, which retroactively selects the single-soliton ansatz of~\cite{kulangiev_p2} as the unique consistent choice.
+
+For the program, the honest position after this paper is the one the companion theorem already recommended, now with the obvious rescue closed: the framework's weak-field gravity is metric-matched ($\gamma = 1$ given the PG flow, whose origin is open), its electromagnetism is mechanically sourced and thriving in the gapless curl sector, and its theorems --- five independent exclusions at this point --- constitute the sharpest structural knowledge in the superfluid-vacuum literature of where mechanical gravity cannot come from. Negative results of this kind are cumulative and referee-proof; they convert an open problem from an indefinite promise into a charted map. The uncharted territory is now precise: nonlinear couplings, tensor companions, or the acceptance that in this class of theories gravity is geometry, not mechanism.
+
+% ====================================================================
+\section*{Data and code availability}
+% ====================================================================
+The numerical verifications of Sec.~\ref{sec:density} (batched radial vortex-Gausson solver; anomaly and cross-validation tables) and the symbolic verifications of Eqs.~(\ref{eq:gamma}), (\ref{eq:poison}), and (\ref{eq:rmax}) are performed by self-contained scripts (\texttt{gausson\_vortex\_pinned\_test.py}, \texttt{gausson\_ep\_coupling\_test.py}, and accompanying SymPy worksheets) available with the program repository at \url{https://kulangiev.github.io}.
+
+% ====================================================================
+\section*{Acknowledgments}
+% ====================================================================
+The author thanks C.~Barcel\'{o}, S.~Liberati, and M.~Visser for the acoustic-metric framework, W.~G.~Unruh and G.~E.~Volovik for the foundations of analogue and emergent gravity, and K.~G.~Zloshchastiev for the independent logarithmic superfluid vacuum program from which the present relativistic treatment is differentiated. The methodological stance --- the order parameter as a real classical field in the Madelung-de Broglie-Bohm tradition --- is indebted to P.~R.~Holland's exposition of the quantum theory of motion. Claude (Anthropic) and Gemini (Google) were used as editorial and computational tools during manuscript preparation. All scientific content, equations, and interpretations are the author's own.
+
+% ====================================================================
+\begin{thebibliography}{20}
+% ====================================================================
+
+\bibitem{kulangiev_nogo}
+B.~B.~Kulangiev, Electromagnetism but not gravity: a Helmholtz--gap no-go theorem for single-component superfluid vacuum models,
+Preprint (2026). \url{https://kulangiev.github.io/#paper13}
+
+\bibitem{kulangiev_p1}
+B.~B.~Kulangiev, Conditions for emergent gravitational light bending from a logarithmic superfluid vacuum,
+Preprint (2026). \url{https://kulangiev.github.io/#paper1}
+
+\bibitem{kulangiev_p2}
+B.~B.~Kulangiev, Emergent Newtonian gravity from the collective acoustic metric of a logarithmic superfluid vacuum,
+Preprint (2026). \url{https://kulangiev.github.io/#paper2}
+
+\bibitem{kulangiev_p5}
+B.~B.~Kulangiev, Singularity regularization and the emergent Planck scale in the logarithmic superfluid vacuum,
+Preprint (2026). \url{https://kulangiev.github.io/#paper5}
+
+\bibitem{kulangiev_p8}
+B.~B.~Kulangiev, Emergent electromagnetism from the gauged logarithmic superfluid vacuum,
+Preprint (2026). \url{https://kulangiev.github.io/#paper8}
+
+\bibitem{rosen_1969}
+G.~Rosen, Dilatation covariance and exact solutions in local relativistic field theories,
+Phys.\ Rev.\ \textbf{183}, 1186 (1969).
+
+\bibitem{bartkowski_gorka_2008}
+K.~Bartkowski, P.~G\'{o}rka, One-dimensional Klein-Gordon equation with logarithmic nonlinearities,
+J.\ Phys.\ A \textbf{41}, 355201 (2008).
+
+\bibitem{bialynicki_birula_1979}
+I.~Bia{\l}ynicki-Birula, J.~Mycielski, Gaussons: solitons of the logarithmic Schr\"{o}dinger equation,
+Phys.\ Scr.\ \textbf{20}, 539 (1979).
+
+\bibitem{holland_1993}
+P.~R.~Holland, \emph{The Quantum Theory of Motion}, Cambridge (1993).
+
+\bibitem{unruh_1981}
+W.~G.~Unruh, Experimental black-hole evaporation?,
+Phys.\ Rev.\ Lett.\ \textbf{46}, 1351 (1981).
+
+\bibitem{visser_1998}
+M.~Visser, Acoustic black holes: horizons, ergospheres and Hawking radiation,
+Class.\ Quantum Grav.\ \textbf{15}, 1767 (1998).
+
+\bibitem{barcelo_liberati_visser_2005}
+C.~Barcel\'{o}, S.~Liberati, M.~Visser, Analogue gravity,
+Living Rev.\ Rel.\ \textbf{8}, 12 (2005); updated \textbf{14}, 3 (2011).
+
+\bibitem{volovik_2003}
+G.~E.~Volovik, \emph{The Universe in a Helium Droplet}, Oxford (2003).
+
+\bibitem{zloshchastiev_2023}
+K.~G.~Zloshchastiev, Derivation of emergent spacetime metric, gravitational potential and speed of light in superfluid vacuum theory,
+Universe \textbf{9}, 234 (2023).
+
+\bibitem{josephson_1962}
+B.~D.~Josephson, Possible new effects in superconductive tunnelling,
+Phys.\ Lett.\ \textbf{1}, 251 (1962).
+
+\bibitem{bertotti_2003}
+B.~Bertotti, L.~Iess, P.~Tortora, A test of general relativity using radio links with the Cassini spacecraft,
+Nature \textbf{425}, 374 (2003).
+
+\end{thebibliography}
+
+\end{document}
