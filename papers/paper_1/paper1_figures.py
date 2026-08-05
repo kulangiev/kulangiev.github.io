@@ -24,6 +24,29 @@ CHANGES FROM paper_v2_figures.py:
   * Bondi-vs-PG ratio at solar limb reported consistently from the
     actual numerical integration.
 
+CHANGES IN THIS REVISION:
+  * Fig 3 SIGN CORRECTION. gamma_static is (alpha-1)/(alpha+1), not
+    (1-alpha)/(1+alpha). gamma is not the ratio of fractional metric
+    changes (dg_rr/g_rr)/(dg_tt/g_tt); that holds only when both
+    components share a sign, and here g_tt < 0 while g_rr > 0. Correctly
+        2*U       = -(dg_tt/g_tt) = -(1+alpha)*eps
+        2*gamma*U = +(dg_rr/g_rr) =  (1-alpha)*eps.
+    Consequences: gamma_static = 1 has NO solution for any alpha, so the
+    static density channel cannot reproduce GR deflection under any
+    barotropic EOS; at alpha = 0 the metric is conformally flat and
+    gamma = -1 (Nordstrom), where the old form wrongly gave +1; the
+    deflection factor 1 + gamma = 2*alpha/(alpha+1) vanishes at alpha = 0,
+    consistent with n - 1 = -alpha*eps, where the old form gave 2. The
+    pole at alpha = -1 is unchanged, so Paper 1's central conclusion --
+    the static channel is pathological, the deflection is carried by the
+    PG flow -- is unaffected.
+  * Fig 2 verification made meaningful. The background checks were read
+    off the nearest grid point of the plotting array rather than
+    evaluated at rho = 1, printing 0.985550 / -0.985550 against a stated
+    expectation of 1 / -1. They now use the closed form at exactly
+    rho = rho_infty, additionally check the identity alpha = -c_s^2/c^2
+    across the whole array, and raise on failure. Plots unchanged.
+
 All figures saved to current directory as PDF + PNG.
 """
 
@@ -193,37 +216,79 @@ def figure_2():
     plt.tight_layout()
     save_fig('fig2_sound_speed')
     plt.close()
-    # Print key numbers for verification
-    idx_inf = np.argmin(np.abs(rho - 1.0))
-    print(f"  At rho = rho_infty = 1:")
-    print(f"    c_s^2 = {cs2_rel[idx_inf]:.6f}   (should be 1)")
-    print(f"    alpha = {alpha_rel[idx_inf]:.6f}  (should be -1)")
+    # --- verification: evaluate the closed forms at EXACTLY rho = rho_infty ---
+    # These were previously read off the nearest grid point of the plotting
+    # array `rho = linspace(0.3, 5.0, 300)`, which sits about half a grid
+    # spacing away from rho = 1 and printed 0.985550 / -0.985550 against a
+    # stated expectation of 1 / -1.  Nothing was wrong with the physics or the
+    # plot, but the check could not fail and so verified nothing.  The closed
+    # form is exact at the background:  rho_c = e  =>  ln(1/rho_c) = -1
+    # =>  2(-1) + 3 = 1  =>  c_s^2 = 1  and  alpha = -1.
+    def cs2_closed(r):
+        """c_s^2/c^2 = 1/(2 ln(r/rho_c) + 3), exact."""
+        return 1.0/(2*np.log(r/rho_c) + 3.0)
+
+    cs2_at_inf = cs2_closed(1.0)
+    alpha_at_inf = -cs2_closed(1.0)          # identity: alpha = -c_s^2/c^2
+    checks = {
+        'c_s^2(rho_infty) = 1': np.isclose(cs2_at_inf, 1.0, rtol=0, atol=1e-12),
+        'alpha(rho_infty) = -1': np.isclose(alpha_at_inf, -1.0, rtol=0, atol=1e-12),
+        'alpha = -c_s^2/c^2 identity': np.allclose(alpha_rel, -cs2_rel,
+                                                   rtol=0, atol=1e-12),
+    }
+    print(f"  At rho = rho_infty = 1 (closed form, exact):")
+    print(f"    c_s^2 = {cs2_at_inf:.12f}   (expect  1)")
+    print(f"    alpha = {alpha_at_inf:.12f}  (expect -1)")
+    for name, passed in checks.items():
+        print(f"    [{'PASS' if passed else 'FAIL'}] {name}")
+    if not all(checks.values()):
+        raise AssertionError("figure_2 verification failed; see [FAIL] above")
     print(f"  rho_critical (c_s -> inf) at rho/rho_inf = {rho_div:.4f}")
     print("  Done.\n")
 
 
 # ====================================================================
-# FIGURE 3: STATIC gamma vs alpha (CORRECTED)
+# FIGURE 3: STATIC gamma vs alpha (SIGN CORRECTED)
 # ====================================================================
-# gamma_static = (1 - alpha)/(1 + alpha)
-# At alpha = -1 (log fluid), denominator vanishes -> gamma DIVERGES.
-# This signals pathology of the static acoustic metric: it is not just
-# the wrong value, but ill-defined. PG flow regularizes this.
+# gamma_static = (alpha - 1)/(alpha + 1)
+#
+# SIGN CORRECTION (supersedes the earlier (1-alpha)/(1+alpha) form):
+#   gamma is NOT the ratio of fractional metric changes
+#   (dg_rr/g_rr)/(dg_tt/g_tt).  That identification is valid only when
+#   both components share a sign.  Here g_tt < 0 while g_rr > 0, so:
+#         2*U       = -(dg_tt/g_tt) = -(1+alpha)*eps
+#         2*gamma*U = +(dg_rr/g_rr) =  (1-alpha)*eps
+#   giving gamma_static = (alpha-1)/(alpha+1).
+#
+# Consequences:
+#   * gamma_static = 1 has NO solution (alpha-1 = alpha+1 => -1 = 1).
+#     The static density channel cannot reproduce GR deflection under
+#     ANY barotropic EOS.  gamma -> 1 only as alpha -> +-infinity.
+#   * At alpha = 0 the sound speed is constant, the acoustic metric is
+#     genuinely conformally flat, and gamma = -1: the Nordstrom value.
+#     (The old formula wrongly gave +1 here.)
+#   * Deflection factor 1 + gamma = 2*alpha/(alpha+1) vanishes at
+#     alpha = 0, consistent with n - 1 = -alpha*eps: constant c_s gives
+#     no refractive bending.  The old formula gave 2 there, i.e. full GR
+#     deflection, contradicting the paper's own text.
+#   * The pole at alpha = -1 (the log fluid at background density) is
+#     UNCHANGED.  Paper 1's central conclusion is unaffected.
 # ====================================================================
 
 def figure_3():
-    print("Fig 3: Static gamma vs alpha (CORRECTED: log fluid diverges) ...")
+    print("Fig 3: Static gamma vs alpha (SIGN CORRECTED: gamma=(a-1)/(a+1)) ...")
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.5))
 
     alpha = np.linspace(-2, 3, 1000)
 
-    # gamma_static formula (unchanged)
+    # SIGN-CORRECTED formula: gamma_static = (alpha - 1)/(alpha + 1)
     mask_finite = np.abs(1 + alpha) > 0.02
-    gamma_static = np.where(mask_finite, (1 - alpha)/(1 + alpha), np.nan)
+    gamma_static = np.where(mask_finite, (alpha - 1)/(alpha + 1), np.nan)
 
     ax = axes[0]
     ax.plot(alpha, gamma_static, 'b-', lw=2.5, label=r'$\gamma_{\mathrm{static}}(\alpha)$')
-    ax.axhline(y=1.0, color='green', ls='--', lw=2, label=r'GR: $\gamma = 1$')
+    ax.axhline(y=1.0, color='green', ls='--', lw=2,
+               label=r'GR: $\gamma = 1$ (never attained)')
     ax.axhline(y=0.0, color='red', ls='--', lw=1.5, label=r'Scalar: $\gamma = 0$')
     ax.axhline(y=-1.0, color='gray', ls=':', lw=1,
                label=r'Nordström: $\gamma = -1$')
@@ -232,25 +297,24 @@ def figure_3():
             fontsize=9, color='purple', ha='right')
 
     # Log fluid at alpha = -1: DIVERGES
-    # Show the arrow indicating divergence (LOWERED to y=3.2 to avoid title)
     ax.annotate('Log fluid\n(static)\n' + r'$\alpha = -1$',
                 xy=(-1, 3.2), xytext=(-0.4, 3.2),
                 fontsize=10, color='red', zorder=10,
                 bbox=dict(facecolor='white', edgecolor='none', alpha=0.8, pad=1),
                 arrowprops=dict(arrowstyle='->', color='red', lw=2))
 
-    # GR reference point
-    ax.plot(0, 1.0, 'gs', ms=10, zorder=5,
-            label=r'$\alpha=0$: $\gamma=1$ (but $c_s=$const)')
+    # alpha = 0: constant c_s => conformally flat => Nordstrom, gamma = -1
+    ax.plot(0, -1.0, 'gs', ms=10, zorder=5,
+            label=r'$\alpha=0$: $\gamma=-1$ (conformally flat)')
 
     ax.set_xlabel(r'EOS exponent $\alpha = d\ln c_s / d\ln\rho$')
     ax.set_ylabel(r'Static PPN parameter $\gamma$')
-    ax.set_title(r'(a) $\gamma$ from static acoustic metric')
-    ax.legend(fontsize=10, loc='upper right')
+    ax.set_title(r'(a) $\gamma_{\mathrm{static}} = (\alpha-1)/(\alpha+1)$')
+    ax.legend(fontsize=9, loc='lower right')
     ax.grid(True, alpha=0.2)
     ax.set_xlim(-2, 3); ax.set_ylim(-4, 5)
 
-    # Panel b: deflection factor (1+gamma)
+    # Panel b: deflection factor (1+gamma) = 2*alpha/(alpha+1)
     ax = axes[1]
     deflect_factor = np.where(mask_finite, 1 + gamma_static, np.nan)
     ax.plot(alpha, deflect_factor, 'b-', lw=2.5)
@@ -258,22 +322,39 @@ def figure_3():
                label=r'GR: $(1+\gamma)=2$')
     ax.axhline(y=1.0, color='red', ls='--', lw=1.5,
                label=r'$\gamma=0$: half GR')
+    ax.axhline(y=0.0, color='gray', ls=':', lw=1)
     ax.axvline(x=-1, color='purple', ls='-', lw=1.5, alpha=0.5)
     ax.text(-1.02, 4.5, r'$\alpha=-1$' + '\n(pole)',
             fontsize=9, color='purple', ha='right')
 
+    # alpha = 0: no refractive bending
+    ax.plot(0, 0.0, 'gs', ms=10, zorder=5,
+            label=r'$\alpha=0$: no deflection')
+    ax.annotate(r'$c_s$ const $\Rightarrow$ $n-1=0$',
+                xy=(0, 0.0), xytext=(0.6, -2.0),
+                fontsize=9, color='green', zorder=10,
+                bbox=dict(facecolor='white', edgecolor='none', alpha=0.8, pad=1),
+                arrowprops=dict(arrowstyle='->', color='green', lw=1.2))
+
     ax.set_xlabel(r'EOS exponent $\alpha$')
     ax.set_ylabel(r'Deflection factor $(1+\gamma)$')
-    ax.set_title(r'(b) Light deflection: $\delta\theta = (1+\gamma) \times 2GM/bc^2$')
-    ax.legend(fontsize=10, loc='upper right')
+    ax.set_title(r'(b) $1+\gamma_{\mathrm{static}} = 2\alpha/(\alpha+1)$')
+    ax.legend(fontsize=9, loc='upper right')
     ax.grid(True, alpha=0.2)
     ax.set_xlim(-2, 3); ax.set_ylim(-3, 6)
 
     plt.tight_layout()
     save_fig('fig3_static_gamma')
     plt.close()
-    print(f"  Log fluid at alpha = -1: gamma_static DIVERGES")
-    print(f"  GR reference (alpha=0): gamma = 1")
+
+    # verification against the closed forms
+    def g(a):
+        return (a - 1.0)/(a + 1.0)
+    print(f"  gamma(alpha=0)     = {g(0.0):+.4f}   (expect -1, Nordstrom)")
+    print(f"  1+gamma(alpha=0)   = {1+g(0.0):+.4f}   (expect 0, no deflection)")
+    print(f"  gamma(alpha=1e6)   = {g(1e6):+.6f}  (expect -> +1, never attained)")
+    print(f"  gamma(alpha=-1+e)  -> pole: log fluid at background density")
+    print(f"  gamma_static = 1 has NO solution: alpha-1 = alpha+1 => -1 = 1")
     print("  Done.\n")
 
 

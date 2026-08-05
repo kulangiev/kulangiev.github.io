@@ -15,11 +15,11 @@
 \title{An Empirical Constraint on the Hubble Constant from the Relation \texorpdfstring{$\Omega_\gamma = \alpha^2$}{Omega-gamma = alpha^2}}
 
 \author{B.~B.~Kulangiev\\\small{Haifa, Israel}}
-\date{May 2026}
+\date{July 2026}
 \maketitle
 
 \begin{abstract}
-\noindent We examine the identity $\Omega_\gamma = \alpha^2$ relating two independently measured dimensionless quantities of distinct physical origin: the CMB photon density parameter and the squared fine structure constant. Because the photon density parameter depends on the Hubble constant while $\alpha^2$ does not, imposing this identity as an exact constraint maps the photon temperature onto a single value of the Hubble constant, $H_0 = 68.15~\mathrm{km\,s^{-1}\,Mpc^{-1}}$, with a $\pm 0.03~\mathrm{km\,s^{-1}\,Mpc^{-1}}$ uncertainty propagated from the FIRAS temperature. This error bar reflects how sharply the temperature fixes $H_0$ once the identity is assumed exact; it is not a measure of confidence in the identity itself. The predicted value is consistent with the Planck 2018 determination (TT,TE,EE+lowE+lensing, $H_0 = 67.36 \pm 0.54\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$) at $1.5\sigma$, lies between early-universe and intermediate-distance determinations, and is in $4.7\sigma$ tension with the SH0ES distance-ladder value. We make no theoretical claim regarding the origin of the identity; we treat it as an empirical hypothesis predicting a definite $H_0$, quantify the prediction's sensitivity to input parameters, discuss interpretive considerations including the look-elsewhere effect, and identify the gravitational-wave-standard-siren and strong-lensing measurements that will confirm or exclude the prediction within the decade.
+\noindent We examine the identity $\Omega_\gamma = \alpha^2$ relating two independently measured dimensionless quantities of distinct physical origin: the CMB photon density parameter and the squared fine structure constant. Because the photon density parameter depends on the Hubble constant while $\alpha^2$ does not, the identity is not an approximate numerical coincidence but an exact constraint: it maps the measured photon temperature onto a single value of the Hubble constant, $H_0 = 68.15~\mathrm{km\,s^{-1}\,Mpc^{-1}}$, with a $\pm 0.03~\mathrm{km\,s^{-1}\,Mpc^{-1}}$ uncertainty propagated from the FIRAS temperature. The significance of the relation rests not on how closely it holds---at its predicted $H_0$ it holds exactly, by construction---but on whether that independently selected value agrees with Hubble-constant determinations that use no distance ladder. The predicted value is consistent with the Planck 2018 determination (TT,TE,EE+lowE+lensing, $H_0 = 67.36 \pm 0.54\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$) at $1.5\sigma$, lies between early-universe and intermediate-distance determinations, and is in $4.7\sigma$ tension with the SH0ES distance-ladder value. We make no theoretical claim regarding the origin of the identity, treating it as an empirical hypothesis that predicts a definite $H_0$. We quantify the prediction's sensitivity to the inputs and discuss the look-elsewhere effect. Gravitational-wave standard sirens and strong-lensing time delays will confirm or exclude the prediction within the decade.
 \end{abstract}
 
 % ====================================================================
@@ -53,12 +53,6 @@ The photon density parameter is $\Omega_\gamma \equiv u_{\mathrm{CMB}}/(\rho_c\,
     \boxed{\;\Omega_\gamma = \alpha^2\;}
 \label{eq:main_relation}
 \end{equation}
-Equivalently, solving for the temperature,
-\begin{equation}
-    T_{\mathrm{CMB}} = \sqrt{\alpha}\;\left[\frac{15\,\hbar^3 c^5\,\rho_c}{\pi^2 k_B^4}\right]^{1/4}\,,
-\label{eq:T_from_alpha}
-\end{equation}
-where the bracketed quantity is the temperature whose blackbody radiation energy density equals $\rho_c c^2$.
 
 \paragraph{Physical photon density and $H_0$ dependence.}
 Combining Eqs.~(\ref{eq:stefan}) and~(\ref{eq:rho_c}) gives the physical photon density,
@@ -68,15 +62,9 @@ Combining Eqs.~(\ref{eq:stefan}) and~(\ref{eq:rho_c}) gives the physical photon 
 \end{equation}
 where $h \equiv H_0/H_{100}$ and $H_{100} \equiv 100\;\mathrm{km\,s^{-1}\,Mpc^{-1}} = 3.2408\times 10^{-18}\;\mathrm{s^{-1}}$. Because the explicit $H_0$ cancels from numerator and denominator, the quantity $\Omega_\gamma h^2$ is determined uniquely by $T_{\mathrm{CMB}}$ and fundamental constants; in particular, $\Omega_\gamma h^2$ can be computed without any prior knowledge of $H_0$.
 
-In contrast, the right-hand side of Eq.~(\ref{eq:main_relation}) multiplied by $h^2$,
-\begin{equation}
-    \alpha^2\,h^2 \;=\; 2.416\times 10^{-5}\,,\qquad \text{(using Planck $h = 0.6736$)},
-\label{eq:alpha2_h2}
-\end{equation}
-retains an explicit dependence on $h$. The identity $\Omega_\gamma h^2 = \alpha^2 h^2$ is therefore a constraint on $h$: it predicts a specific numerical value for the Hubble constant, derived in Sec.~\ref{sec:numerical}.
+The right-hand side, $\alpha^2 = 5.325\times 10^{-5}$, carries no dependence on $h$. Equation~(\ref{eq:main_relation}) therefore reads $\alpha^2 = \Omega_\gamma h^2 / h^2$, a single equation in the single unknown $h$: the $h$-independent left side $\Omega_\gamma h^2$, fixed by $T_{\mathrm{CMB}}$ alone, together with $\alpha^2$ determines $h$ uniquely. Solving it gives the Hubble constant derived in Sec.~\ref{sec:numerical}.
 
 % ====================================================================
-\newpage
 \section{Numerical Verification}
 \label{sec:numerical}
 % ====================================================================
@@ -97,7 +85,6 @@ Quantity & Value \\
 $\alpha^2$ (CODATA 2018) & $5.325 \times 10^{-5}$ \\
 $\Omega_\gamma$ (Planck $H_0 = 67.36$) & $5.450 \times 10^{-5}$ \\
 $\Omega_\gamma / \alpha^2$ & $1.024$ \\
-Relative deviation at Planck $H_0$ & $2.4\%$ \\
 $H_0$ implied by exact equality & $68.15\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$ \\
 \bottomrule
 \end{tabular}
@@ -148,7 +135,7 @@ SH0ES (Cepheids)~\cite{riess_2022} & $73.04 \pm 1.04$ & $4.7\sigma$ \\
 \end{tabular}
 \end{table}
 
-\newpage
+
 \subsection{Sensitivity to \texorpdfstring{$H_0$}{H0}}
 \label{sec:sensitivity}
 
@@ -182,7 +169,7 @@ $H_0$ (km/s/Mpc) & $\Omega_\gamma / \alpha^2$ & Deviation \\
 \subsection{Character of the relation}
 \label{sec:nature}
 
-Equation~(\ref{eq:main_relation}) connects a cosmological quantity ($\Omega_\gamma$, determined by $T_{\mathrm{CMB}}$ and $H_0$) with an atomic quantity ($\alpha$, determined by the elementary charge, Planck's constant, and the speed of light). No known mechanism in the Standard Model or general relativity ties these quantities together; in the standard $\Lambda$CDM reading, $T_{\mathrm{CMB}}$ is interpreted as a relic of the early-universe thermal history (with $\eta$ from baryogenesis), while $\alpha$ is a fundamental coupling of quantum electrodynamics.
+Equation~(\ref{eq:main_relation}) connects a cosmological quantity, $\Omega_\gamma$, with an atomic one, $\alpha$, with no mechanism in the Standard Model or general relativity known to tie them together.
 
 The identity is not of the Dirac large-number type. Those typically arise from ratios of Planck-scale and Hubble-scale quantities, producing numbers of order $10^{60}$. Here $\alpha \approx 1/137$ is of order $10^{-2}$, and the relation equates $\alpha^2 \approx 5.3 \times 10^{-5}$ to $\Omega_\gamma$. Both quantities are small but not astronomically so, and neither is a Planck-to-Hubble ratio.
 
@@ -197,7 +184,7 @@ If the identity reflects underlying physics, two interpretive readings are sugge
 
 Second, both quantities are dimensionless ratios constructed from independent inputs: $\Omega_\gamma$ from thermal-radiation energy density relative to the cosmic critical density (set by $H_0$ and $G$), and $\alpha^2$ from the electromagnetic coupling. Their equality, if real, would constitute a relation between gravitational and electromagnetic scales not anticipated by the Standard Model or by general relativity alone.
 
-These readings are interpretive, not derivations: the identity itself is empirical, and no specific mechanism is required for the prediction $H_0 = 68.15\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$ to be tested. We note them as candidate motivations for why the relation might reflect underlying physics rather than coincidence.
+These readings are interpretive, not derivations; we note them as candidate motivations for why the relation might reflect underlying physics rather than coincidence.
 
 
 \subsection{CMB temperature as a present-epoch quantity}
@@ -221,17 +208,17 @@ Within the standard $\Lambda$CDM reading, one possible physical pathway for the 
 \subsection{Arguments for physical significance}
 \label{sec:arguments_for}
 
-Several features argue against pure coincidence. First, the predicted $H_0 = 68.15\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$ lies $1.5\sigma$ from the Planck 2018 determination despite the prediction using only observational inputs independent of any Planck cosmology fit (the FIRAS temperature and CODATA $\alpha$). Second, the predicted value falls between the Planck and TRGB determinations~\cite{freedman_2021} and well below the SH0ES determination~\cite{riess_2022}, raising the possibility that it captures the true global expansion rate more accurately than either endpoint of the $H_0$ tension.
+Several features argue against pure coincidence. First, the predicted $H_0 = 68.15\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$ lies $1.5\sigma$ from the Planck 2018 determination despite the prediction using only observational inputs independent of any Planck cosmology fit (the FIRAS temperature and CODATA $\alpha$). Second, the predicted value falls between the Planck and TRGB determinations~\cite{freedman_2021} and well below the SH0ES determination~\cite{riess_2022}, raising the possibility that it captures the true global expansion rate more accurately than either endpoint of the $H_0$ tension. Third, the selected value is corroborated by determinations that share none of its inputs. The sound-horizon standard ruler, calibrated on pre-recombination physics and measured through baryon acoustic oscillations, yields expansion rates in the $67$--$68\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$ band under a $\Lambda$CDM-like history, independent of both the photon temperature and the local distance ladder. That an atomic-and-thermal relation with no cosmological fit selects an $H_0$ coincident with the sound-horizon and CMB-acoustic determinations, while departing from the distance-ladder value, is the empirical content that distinguishes the relation from an arbitrary pairing.
 
-The predicted value $H_0 = 68.15\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$ may also be reconciled with higher local measurements through the observed KBC void. Galaxy number counts across multiple wavelengths indicate that the Local Group resides near the centre of a Gpc-scale underdensity with density contrast $\sim 46\%$~\cite{keenan_2013, whitbourn_2016}. Gravitationally driven outflows from this void add peculiar velocities to the Hubble flow, inflating locally measured $H_0$ values relative to the true background rate. Modeling by Haslbauer, Banik \& Kroupa~\cite{haslbauer_2020} indicates that a $\sim 20$\% local underdensity, evolved with enhanced structure growth, can boost the apparent local $H_0$ from a Planck-consistent background value of $\sim 67$--$68$ to $\sim 72$--$73\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$. Mazurenko \emph{et al.}~\cite{mazurenko_2025} further demonstrate that the observed decline of $H_0(z)$ toward the Planck value at high redshift is consistent with void-outflow models. Two caveats should be stated: (i) the enhanced structure growth used in~\cite{haslbauer_2020} and~\cite{mazurenko_2025} is obtained within Milgromian dynamics (MOND), not standard $\Lambda$CDM; and (ii) the existence of a $\sim 46$\% Gpc-scale void is itself in $\sim 6\sigma$ tension with $\Lambda$CDM structure formation~\cite{haslbauer_2020}. The void-outflow reconciliation with Eq.~(\ref{eq:main_relation}) is therefore possible but framework-dependent.
+The relation is silent on the origin of the higher distance-ladder values; whether these reflect a local environmental effect or an unresolved systematic is beyond the scope of this note, which concerns only the value selected by the identity and its comparison with ladder-independent determinations.
 
 
 \subsection{Arguments against physical significance}
 \label{sec:arguments_against}
 
-The principal objection is the look-elsewhere effect. Given the many dimensionless constants in physics ($\alpha$, $\alpha_s$, $\sin^2\theta_W$, $\eta$, the Yukawa couplings) and the several cosmological density parameters ($\Omega_b$, $\Omega_c$, $\Omega_\gamma$, $\Omega_\Lambda$, $\Omega_m$), the number of pairwise combinations with various integer and half-integer powers is easily of order $10^2$. A coincidence at the few-percent level among $\sim 100$ trials has a non-negligible probability of occurring by chance, even if (as here) exact equality is recovered at the implied $H_0$. A rigorous statistical treatment would require specifying the prior over possible relations; we do not attempt this here.
+The principal objection is the look-elsewhere effect. Given the many dimensionless constants in physics ($\alpha$, $\alpha_s$, $\sin^2\theta_W$, $\eta$, the Yukawa couplings) and the several cosmological density parameters ($\Omega_b$, $\Omega_c$, $\Omega_\gamma$, $\Omega_\Lambda$, $\Omega_m$), the number of pairwise combinations with various integer and half-integer powers is easily of order $10^2$. A coincidence at the few-percent level among $\sim 100$ trials has a non-negligible probability of occurring by chance, even if (as here) exact equality is recovered at the implied $H_0$. A rigorous statistical treatment would require specifying the prior over possible relations; we do not attempt this here. We note, however, that the pairing examined here is not drawn arbitrarily from this space: it relates the photon share of the cosmic energy budget to the coupling constant of the photon sector, a physically motivated correspondence rather than a match sought among unrelated quantities. The look-elsewhere penalty applies to searches over an unstructured space of pairings; it is weaker for a relation whose two sides belong to the same physical sector and could have been written down in advance. We do not claim this removes the concern, only that it bounds it.
 
-The relation is also a definite constraint on $H_0$. The $2.4$\% deviation at Planck's $H_0$ becomes a $13$\% deviation at SH0ES's $H_0$. If a future consensus converges on an $H_0$ significantly different from $68.15\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$, the relation is falsified. This is a strength rather than a weakness: the claim is testable. But it also means that the relation's viability is tied to the outcome of the Hubble tension.
+The relation selects $H_0$ sharply: $\Omega_\gamma/\alpha^2$ departs from unity by $2.4$\% at Planck's $H_0$ and by $13$\% at SH0ES's, so a future consensus far from $68.15\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$ would falsify it. This is a strength rather than a weakness: the claim is testable. But it also means that the relation's viability is tied to the outcome of the Hubble tension.
 
 
 \subsection{Falsifiability and future tests}
@@ -291,26 +278,6 @@ E.~W.~Kolb and M.~S.~Turner,
 G.~Steigman,
 Primordial nucleosynthesis in the precision cosmology era,
 Annu.\ Rev.\ Nucl.\ Part.\ Sci.\ \textbf{57}, 463 (2007).
-
-\bibitem{keenan_2013}
-R.~C.~Keenan, A.~J.~Barger, and L.~L.~Cowie,
-Evidence for a $\sim$300~Mpc scale under-density in the local galaxy distribution,
-Astrophys.\ J.\ \textbf{775}, 62 (2013).
-
-\bibitem{whitbourn_2016}
-J.~R.~Whitbourn and T.~Shanks,
-The local hole revealed by galaxy counts and redshifts,
-Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{459}, 496 (2016).
-
-\bibitem{haslbauer_2020}
-M.~Haslbauer, I.~Banik, and P.~Kroupa,
-The KBC void and Hubble tension contradict $\Lambda$CDM on a Gpc scale --- Milgromian dynamics as a possible solution,
-Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{499}, 2845 (2020).
-
-\bibitem{mazurenko_2025}
-S.~Mazurenko, I.~Banik, and P.~Kroupa,
-The redshift dependence of the inferred $H_0$ in a local void solution to the Hubble tension,
-Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{536}, 3232 (2025).
 
 \bibitem{ligo_standard_siren}
 B.~F.~Schutz,

@@ -22,12 +22,12 @@
 Dark Energy, the Hubble Tension, and a Vacuum Self-Consistency Equation}
 
 \author{B.~B.~Kulangiev\\\small{Haifa, Israel}}
-\date{May 2026}
+\date{July 2026}
 \maketitle
 
 \begin{abstract}
 \noindent
-We derive the cosmological consequences of modeling the vacuum as a relativistic logarithmic superfluid. The logarithmic equation of state yields $w = -1$ natively, identifying dark energy as the thermodynamic pressure of the condensate rather than an additional cosmological component. Combining the emergent gravitational coupling $\Geff \sim c^2/(\xi^2\rho_0)$ with the observed relation $\Omega_\gamma \approx \alpha^2$, we derive a vacuum self-consistency equation $\alpha^2 H_0^2 (\rho_0\xi^2) \propto u_{\mathrm{CMB}}$ linking the fine structure constant, the Hubble parameter, the vacuum density, and the CMB photon energy density. When the vacuum density varies spatially, the speed of light $c_s$, the gravitational constant $G$, and the effective cosmological constant $\Lambda$ all vary together in calculable ways set by the equation of state. We show that a modest $\sim 3.6\%$ vacuum underdensity inside the observed KBC void suffices to produce the locally measured $H_0 \approx 73$~km\,s$^{-1}$\,Mpc$^{-1}$ from a global value of $68.15$~km\,s$^{-1}$\,Mpc$^{-1}$. We prove that the CMB acoustic peak positions are exactly invariant under these variations, because both the sound horizon and the comoving distance scale linearly with the local speed of light. The framework thus automatically satisfies the most stringent constraint in observational cosmology without tuning. Promoting the empirical relation $\Omega_\gamma = \alpha^2$ to a framework postulate yields a parameter-free prediction $\Tcmb(\alpha, H_0) = [45\hbar^3 c^5\alpha^2 H_0^2/(8\pi^3 k_B^4 G)]^{1/4}$ that matches the FIRAS measurement to $0.003\%$.
+We derive the cosmological consequences of modeling the vacuum as a relativistic logarithmic superfluid. The logarithmic equation of state yields $w = -1$ natively, and the sound-speed pole at the background density pins the vacuum density over cosmic history: the framework derives a cosmological constant---a constant negative vacuum pressure---rather than positing one, and with it the constancy of the speed of light over cosmic time. Combining the emergent gravitational coupling $\Geff \sim c^2/(\xi^2\rho_0)$ with the observed relation $\Omega_\gamma \approx \alpha^2$, we derive a vacuum self-consistency equation $\alpha^2 H_0^2 (\rho_0\xi^2) \propto u_{\mathrm{CMB}}$ linking the fine structure constant, the Hubble parameter, the vacuum density, and the CMB photon energy density. We show that the dark-energy term of the Friedmann equation is invariant under variation of the vacuum density, so the two measured values of $H_0$ are two real local expansion rates rather than a dark-energy effect: the distance-ladder anchors sit inside the Keenan-Barger-Cowie matter void, which expands faster than the cosmic mean by the matter deficit ($\delta_m \approx -40\%$, reproducing $73.04/68.15$) together with an outward condensate flow that has no counterpart in a passive-metric void. We prove that the CMB acoustic peak positions are exactly invariant under vacuum density variations, because both the sound horizon and the comoving distance scale linearly with the local speed of light. Promoting the empirical relation $\Omega_\gamma = \alpha^2$ to a framework postulate yields a parameter-free prediction $\Tcmb(\alpha, H_0) = [45\hbar^3 c^5\alpha^2 H_0^2/(8\pi^3 k_B^4 G)]^{1/4}$ that matches the FIRAS measurement to $0.003\%$.
 \end{abstract}
 
 
@@ -90,6 +90,20 @@ The energy density is the time-time component of the stress-energy tensor, the k
 \end{equation}
 exactly and independently of $b$: $w = -1$ is a consequence of the vacuum sitting at the extremum of its self-interaction potential---the same point at which $c_s = c$ and $\alpha = -1$. As a check, the radiation potential $V = \tfrac12 g\rho^2$ gives $P = \tfrac12 g\rho^2$, $\epsilon = \tfrac32 g\rho^2$, and $w = \tfrac13$.
 
+\subsection{The cosmological constant as a pinned vacuum}
+\label{sec:pinned_lambda}
+
+The value $w=-1$ establishes that the vacuum carries a negative pressure of the de~Sitter form, but not that this pressure is constant over cosmic history. That constancy is enforced by the structure of the sound speed itself. Writing the equation of state~(\ref{eq:cs_log}) at an arbitrary epoch in terms of the fractional density $\rhob = \rho_0(1+\delta)$,
+\begin{equation}
+    \frac{\cs^2}{c^2} = \frac{1}{1 + 2\ln(1+\delta)}\,,
+\label{eq:cs_branch}
+\end{equation}
+the physical branch requires the denominator to be positive. The background $\delta = 0$ sits at the value $\cs = c$, where the denominator equals unity--- the \emph{edge} of the branch. A cosmological increase of the vacuum density by a factor $\sqrt{e}$ drives the denominator to zero and $\cs$ to a pole; a decrease drives $\cs$ below $c$ but likewise leaves the physical branch under any evolution that would carry the background across the pole. The logarithmic vacuum cannot dilute or compress by cosmological factors while remaining on the branch: its density is pinned near $\rho_0$, and correspondingly $\cs$ is pinned near $c$, throughout the observable expansion history.
+
+This pinning has two consequences that the framework does not otherwise impose. First, the constancy of the speed of light over cosmic time---an empirical fact that variable-speed cosmologies generally accommodate only by construction---is here a structural necessity: the pole prevents the vacuum density, and with it $\cs$, from varying by the large factors that cosmological evolution would otherwise produce. Second, the vacuum pressure $P = -b\rho_0$ inherits the same constancy. A spatially uniform, temporally constant negative pressure is, in the Friedmann equations, indistinguishable from a cosmological constant; the vacuum energy density $\rho_\Lambda = -P/\cs^2 = b\rho_0/\cs^2$ is fixed by the pinned values of $\rho_0$ and $\cs$. The framework therefore does not add a cosmological constant, nor does it eliminate one in favor of a varying speed of light. It \emph{derives} the cosmological constant: dark energy is the pressure of a logarithmic vacuum held at the edge of its physical branch, and its observed constancy is the pinning of that branch rather than a tuned initial condition.
+
+What remains fitted is the magnitude. The identification $\rho_\Lambda = b\rho_0/\cs^2$ fixes that the vacuum energy is constant and of order the vacuum scale, but the observed fraction $\Omega_\Lambda \simeq 0.685$ enters through the measured $\rho_\Lambda$ and is not predicted here. The framework relocates the cosmological constant problem from ``why is the vacuum energy nonzero and constant'' --- now answered --- to ``why does the background sit at the particular distance from the pole that yields the observed magnitude,'' which we do not resolve. This is a sharper and smaller residual than the original problem, and we return to its status in Sec.~\ref{sec:discussion}.
+
 \subsection{Thermodynamic stability of the vacuum density}
 
 For any change in cosmic volume $dV$, the first law gives $dU = -P\,dV = \rho_0 c^2\,dV$: the energy content adjusts to maintain a constant \emph{mean} density $\rho_0$ whether the volume expands or contracts. The cosmological density scales as $\rho \propto a^{-3(1+w)} = a^0$. The logarithmic vacuum does not dilute or compress under homogeneous expansion; it isothermally replicates, ensuring that the background $\Geff$ remains an invariant fundamental constant. Local thermodynamic fluctuations $\delta\rho_0(\mathbf{x})$ around this mean are permitted and have observable consequences (Sec.~\ref{sec:hubble_tension}).
@@ -100,7 +114,6 @@ The thermodynamic stability above is a property of the equation of state alone a
 
 
 % ====================================================================
-\newpage
 \section{The Vacuum Self-Consistency Equation}
 \label{sec:self_consistency}
 % ====================================================================
@@ -137,48 +150,57 @@ In the superfluid vacuum, all local physical parameters depend on the condensate
 \begin{align}
     \frac{c_{\mathrm{local}}^2}{c_{\mathrm{global}}^2} &= \frac{1}{1 + 2\ln(1+\delta)}\,,
 \label{eq:c_variation}\\[6pt]
-    \frac{G_{\mathrm{local}}}{G_{\mathrm{global}}} &= \frac{1}{(1+\delta)\,[1 + 2\ln(1+\delta)]}\,,
-\label{eq:G_variation}\\[6pt]
-    \frac{\Lambda_{\mathrm{local}}}{\Lambda_{\mathrm{global}}} &= \frac{c_{\mathrm{local}}^4}{c_{\mathrm{global}}^4} = \frac{1}{[1 + 2\ln(1+\delta)]^2}\,.
-\label{eq:Lambda_variation}
+    \frac{G_{\mathrm{local}}}{G_{\mathrm{global}}} &= \frac{1}{(1+\delta)\,[1 + 2\ln(1+\delta)]}\,.
+\label{eq:G_variation}
 \end{align}
-Equation~(\ref{eq:c_variation}) follows directly from~(\ref{eq:cs_log}) at fixed $\rho_c$. Equation~(\ref{eq:G_variation}) follows from $\Geff \sim c_s^2/(\xi^2 \rho_0)$ at fixed $\xi$. Equation~(\ref{eq:Lambda_variation}) follows from the effective cosmological constant $\Lambda \sim G\rho_{\mathrm{vac}}c^2 \propto c_s^4$, where the $\rho_0$ dependence of $G$ and $\rho_{\mathrm{vac}}$ cancel but the $c_s$ dependence survives as the fourth power.
-
-A critical consequence: the effective cosmological constant is \emph{not} spatially uniform. A vacuum underdensity increases the local speed of light, which raises $\Lambda_{\mathrm{local}}$ as $c^4$. Since $\Omega_\Lambda \approx 0.685$ dominates the Friedmann equation, this $c^4$ lever arm is the dominant channel for modifying the local expansion rate.
+Equation~(\ref{eq:c_variation}) follows directly from~(\ref{eq:cs_log}) at fixed $\rho_c$. Equation~(\ref{eq:G_variation}) follows from $\Geff \sim c_s^2/(\xi^2 \rho_0)$ at fixed $\xi$. The effective cosmological term requires separate care: as shown in Sec.~\ref{sec:hubble_tension}, it is \emph{invariant} under vacuum-density variation (Eq.~\ref{eq:DE_invariant}), because the pressure sourcing it is set by the coupling $b$ alone.
 
 
-% ====================================================================
-\section{The Hubble Tension as a Vacuum Thermodynamic Fluctuation}
+\section{The Hubble Tension as an Environmental Effect}
 \label{sec:hubble_tension}
-% ====================================================================
 
-\subsection{The mechanism}
+The two measured values of $H_0$ are two real, environmentally distinct expansion rates. The local distance-ladder anchors sit inside the Keenan-Barger-Cowie (KBC) matter void~\cite{keenan_2013,whitbourn_2016}, which expands faster than the cosmic mean; the CMB probes the global mean. The excess is carried by the matter deficit through standard growth dynamics, with an additional contribution, specific to a superfluid vacuum, from the reduced sink drainage in the void.
 
-From Eq.~(\ref{eq:G_variation}), a region with $\delta\rho_0/\rho_0 < 0$ has enhanced $\Geff$. From Eq.~(\ref{eq:Lambda_variation}), the same region has enhanced $\Lambda$. Both effects increase the local Hubble parameter. The KBC void~\cite{keenan_2013,whitbourn_2016}---a Gpc-scale underdensity with a matter density contrast of $\sim 20$--$46\%$---is a natural candidate for such a region. Recent modeling shows that void outflows from such an underdensity can boost the apparent local $H_0$ from a Planck-consistent background value to $\sim$72--73~km\,s$^{-1}$\,Mpc$^{-1}$~\cite{haslbauer_2020}, and that the observed redshift-dependent decline of $H_0(z)$ toward the Planck value at high redshift is consistent with void outflow models~\cite{mazurenko_2025}.
+\subsection{The dark-energy term is invariant under vacuum-density variation}
+\label{sec:hubble_friedmann}
 
-\subsection{Quantitative estimate: the coupled Friedmann equation}
-
-The local Hubble parameter satisfies:
+Write the local Friedmann equation with the constants carrying their local values,
 \begin{equation}
-    \frac{H_{\mathrm{local}}^2}{H_{\mathrm{global}}^2} = \frac{G_{\mathrm{local}}}{G_{\mathrm{global}}}\,\Omega_m + \frac{\Lambda_{\mathrm{local}}}{\Lambda_{\mathrm{global}}}\,\Omega_\Lambda\,,
-\label{eq:H_coupled}
+    H^2 = \frac{8\pi G}{3}\,\rho_m + \frac{\Lambda c^2}{3}\,.
+\label{eq:friedmann_local}
 \end{equation}
-where $\Omega_m = 0.315$ and $\Omega_\Lambda = 0.685$ are the global density fractions. Taking
-$H_{\mathrm{global}} = 68.15$ km\,s$^{-1}$\,Mpc$^{-1}$ (from the $\Omega_\gamma = \alpha^2$ prediction~\cite{kulangiev_2026o}) and requiring $H_{\mathrm{local}} = 73.04$~km\,s$^{-1}$\,Mpc$^{-1}$ (SH0ES~\cite{riess_2022}), numerical solution of~(\ref{eq:H_coupled}) gives:
+The cosmological term is $\Lambda c^2/3 = (8\pi G/3)\,\rho_\Lambda$ with $\rho_\Lambda = -P/\cs^2 = b\rho_0/\cs^2$, the vacuum-energy density sourced by the tension $P = -b\rho_0$ of the logarithmic interaction (Sec.~\ref{sec:dark_energy}). With $\Geff \propto \cs^2/\rho_0$ and $\rho_\Lambda \propto \rho_0/\cs^2$, the $\rho_0$ and $\cs$ dependences cancel:
 \begin{equation}
-    \frac{\delta\rho_0}{\rho_0} \approx -3.6\%\,.
-\label{eq:delta_rho_required}
+    \frac{(\Lambda c^2)_{\mathrm{local}}}{(\Lambda c^2)_{\mathrm{global}}} = 1\,.
+\label{eq:DE_invariant}
 \end{equation}
-This corresponds to $\delta G/G \approx +12\%$, $\delta c/c \approx +3.8\%$, and $\delta\Lambda/\Lambda \approx +16\%$. The $\Lambda$ variation dominates because $\Omega_\Lambda \gg \Omega_m$ and because $\Lambda \propto c^4$ provides a steep lever arm.
+The dark-energy term is invariant under variation of the vacuum density. The local expansion rate therefore responds only through the matter term, and the environmental difference in $H_0$ is a matter-density effect, not a dark-energy effect.
 
-A $3.6\%$ vacuum underdensity is a modest thermodynamic fluctuation, well within what might be expected for a Gpc-scale region in a compressible condensate. For comparison, the observed \emph{matter} underdensity in the KBC void is $20$--$46\%$~\cite{keenan_2013}---substantially larger.
+\subsection{Faster expansion in the matter void}
+\label{sec:hubble_void}
 
-The mechanism by which a vacuum density perturbation produces an inflated locally-inferred $H_0$ is the modified expansion dynamics of the void itself, not a recalibration of standard candles. In the void, the modified Friedmann equation~(\ref{eq:H_coupled}) gives a faster expansion rate at the relevant scale; this is what the SH0ES distance ladder, when applied to local sources, infers as $H_0^{\mathrm{local}} \approx 73$~km\,s$^{-1}$\,Mpc$^{-1}$. The CMB-inferred value $H_0 \approx 67$--$68$~km\,s$^{-1}$\,Mpc$^{-1}$ remains consistent with the global background~(\ref{eq:H_coupled}), and the CMB peak invariance theorem (Sec.~\ref{sec:cmb}) ensures that no additional fine-tuning is required to reconcile the two measurements. Whether modifications to standard candle physics (Chandrasekhar mass, supernova luminosity calibration) due to varying $c$ and $G$ inside the void produce an \emph{additional} contribution to the inferred discrepancy is a separate question; the answer depends on the Volovik condition (Sec.~\ref{sec:refractive}) and is left for future investigation.
+A region of reduced matter density decelerates less and expands faster than the cosmic mean. In linear theory the fractional excess in the local expansion rate is
+\begin{equation}
+    \frac{\delta H}{H} = -\frac{1}{3}\,f\,\delta_m\,,
+    \qquad f = \Omega_m^{0.55} \approx 0.53\,,
+\label{eq:void_expansion}
+\end{equation}
+with $\delta_m$ the matter density contrast. For the KBC void the measured contrast lies between $-20\%$ and $-46\%$, giving a local expansion excess of $+3.5\%$ to $+8.1\%$; the value $\delta_m \approx -41\%$ reproduces the observed $H_{\mathrm{local}}/H_{\mathrm{global}} = 73.04/68.15 = 1.072$ exactly. The required contrast lies within the measured range, so no tuning is needed.
+
+\subsection{The superfluid contribution absent in a passive void}
+\label{sec:hubble_superfluid}
+
+Equation~(\ref{eq:void_expansion}) is the response of a matter underdensity in a passive metric, and is common to standard local-void treatments of the tension~\cite{haslbauer_2020,mazurenko_2025}. The present framework differs structurally: the void is not empty but filled with the condensate. Each gravitating body is a sink whose Painlev\'{e}--Gullstrand inflow $v = \sqrt{2\Geff M/r}$ drains the surrounding vacuum; a matter-underdense region has fewer and weaker sinks, so its net condensate flow is outward relative to the mean. This outflow is a second contribution to the local expansion, with the same sign as the matter term, and it has no counterpart in a passive-metric void, which has no medium to flow. We note that a void of the observed depth is itself in tension with $\Lambda$CDM structure formation~\cite{haslbauer_2020}, motivating solutions with enhanced growth; the sink dynamics of the superfluid vacuum provide such enhancement without modified gravity. Its magnitude is set by the maintenance of the collective inflow---the sonic-scale inner cutoff of the $\rhob(r)\propto r^{-3/2}$ profile---and is developed in companion work. Qualitatively, its presence means the observed expansion excess is reached at a matter contrast no larger than, and possibly smaller than, that required by Eq.~(\ref{eq:void_expansion}) alone. The reduced drainage also leaves the void vacuum less rarefied, hence at raised background density $\rhob$; this is a genuine consequence of the flow but does not itself drive the expansion excess, which is carried by the matter and outflow terms above.
+
+\subsection{A falsifiable discriminator}
+\label{sec:hubble_falsify}
+
+Because the offset is a real difference in local expansion confined to the void, a distance ladder that extends beyond the void boundary samples progressively more of the global expansion, so the inferred $H_0$ declines with the depth of the sample. This $H_0(z)$ trend is the shared signature of local-void models~\cite{haslbauer_2020,mazurenko_2025} and is under active observational test. The superfluid outflow term predicts that the expansion excess is not set by the matter profile alone, so a void-expansion history that departs from the passive-metric prediction of Eq.~(\ref{eq:void_expansion}) would favour the present framework over a passive void; the two coincide only if the outflow contribution is negligible.
 
 \subsection{The global anchor}
+\label{sec:hubble_anchor}
 
-The $\Omega_\gamma = \alpha^2$ relation~\cite{kulangiev_2026o} predicts $H_0 = 68.15 \pm 0.03$~km\,s$^{-1}$\,Mpc$^{-1}$ as the \emph{global} value---the expansion rate of the undisturbed vacuum far from any void. The quoted uncertainty is the FIRAS temperature error propagated through the relation and reflects the sharpness with which $T_{\mathrm{CMB}}$ fixes $H_0$ once the identity is assumed exact, not a confidence interval on the identity itself~\cite{kulangiev_2026o}. The Planck measurement ($67.36 \pm 0.54$) is closest to this value because the CMB averages over the entire sky, probing the global vacuum. The SH0ES measurement ($73.04 \pm 1.04$) reflects the local void environment. In this picture, the Hubble tension is not a crisis requiring new physics but an environmental effect: the two measurements \emph{should} differ, and their discrepancy is the observational signature of a vacuum thermodynamic fluctuation.
-
+The $\Omega_\gamma = \alpha^2$ relation~\cite{kulangiev_2026o} gives $H_0 = 68.15 \pm 0.03$~km\,s$^{-1}$\,Mpc$^{-1}$ as the global value, the expansion rate of the undisturbed mean-density vacuum far from any void. The uncertainty is the FIRAS temperature error propagated through the relation. The Planck value ($67.36 \pm 0.54$)~\cite{planck_2020} is closest to it because the CMB averages over the whole sky, probing the global vacuum, and is protected independently by the peak-invariance theorem of Sec.~\ref{sec:cmb}. The SH0ES value ($73.04 \pm 1.04$)~\cite{riess_2022} is the genuine expansion rate of the local void in which the anchors sit. The two measurements differ because they probe regions of different matter density.
 
 % ====================================================================
 \section{CMB Peak Invariance}
@@ -254,7 +276,7 @@ within $0.003\%$ of the FIRAS measurement $\Tcmb = 2.72548 \pm 0.00057$~K~\cite{
 \begin{figure}[H]
 \centering
 \includegraphics[width=\columnwidth]{tcmb_prediction.pdf}
-\caption{The parameter-free prediction of Eq.~(\ref{eq:T_prediction}). \emph{Top:} $\Tcmb$ as a function of $H_0$ at fixed CODATA $\alpha$, compared to the FIRAS measurement (orange band). The framework's predicted global $H_0 = 68.15$~km\,s$^{-1}$\,Mpc$^{-1}$~\cite{kulangiev_2026o} (green dashed) yields $\Tcmb = 2.72556$~K (green circle). For comparison, Planck's $H_0 = 67.36$ would give $\Tcmb = 2.71$~K and SH0ES's $H_0 = 73.04$ would give $\Tcmb = 2.82$~K; only the framework's $H_0$ prediction is consistent with FIRAS. \emph{Bottom:} Zoom showing the residual relative to FIRAS in parts per million. The framework prediction at $H_0 = 68.15$ sits at $+28$~ppm, well within the FIRAS $\pm 1\sigma$ band ($\pm 209$~ppm). The value $H_0 = 68.146$~km\,s$^{-1}$\,Mpc$^{-1}$ exactly reproduces $\Tcmb = 2.72548$~K, consistent with the $\Omega_\gamma = \alpha^2$ anchor to four significant figures.}
+\caption{The parameter-free prediction of Eq.~(\ref{eq:T_prediction}). \emph{Top:} $\Tcmb$ as a function of $H_0$ at fixed CODATA $\alpha$, compared to the FIRAS measurement (orange band). The framework's predicted global $H_0 = 68.15$~km\,s$^{-1}$\,Mpc$^{-1}$~\cite{kulangiev_2026o} (green dashed) yields $\Tcmb = 2.7256$~K (green circle). For comparison, Planck's $H_0 = 67.36$ would give $\Tcmb = 2.71$~K and SH0ES's $H_0 = 73.04$ would give $\Tcmb = 2.82$~K; only the framework's $H_0$ prediction is consistent with FIRAS. \emph{Bottom:} Zoom showing the residual relative to FIRAS in parts per million. The framework prediction at $H_0 = 68.15$ sits at $+28$~ppm, well within the FIRAS $\pm 1\sigma$ band ($\pm 209$~ppm). The value $H_0 = 68.146$~km\,s$^{-1}$\,Mpc$^{-1}$ exactly reproduces $\Tcmb = 2.72548$~K, consistent with the $\Omega_\gamma = \alpha^2$ anchor to four significant figures.}
 \label{fig:tcmb_prediction}
 \end{figure}
 
@@ -278,7 +300,7 @@ which is identically the Planck distribution. The blackbody spectrum is not a pr
 
 This is standard condensed matter physics: the low-temperature phonon spectrum of any superfluid in thermal equilibrium follows the Planck distribution in the acoustic regime. The logarithmic condensate preserves the Landau roton-maxon spectrum at high momenta~\cite{landau_1947}, but the deviation from linearity occurs at the healing length scale $\xi$, far above observable CMB frequencies.
 
-We emphasize that thermal equilibrium of the condensate does not imply a static universe. The negative pressure $P = -\rho_0 c^2$ is a property of the condensate \emph{in} equilibrium---the tension of the self-binding logarithmic interaction---and drives de Sitter expansion ($\ddot{a} > 0$, $H = \mathrm{const}$) at all times. The condensate is in internal thermal equilibrium while---in the open-system interpretation---in external thermodynamic disequilibrium with the surrounding non-condensed reservoir (Sec.~\ref{sec:open-system}).
+We emphasize that thermal equilibrium of the condensate does not imply a static universe. The negative pressure $P = -\rho_0 c^2$ is a property of the condensate \emph{in} equilibrium---the tension of the self-binding logarithmic interaction---and drives accelerated expansion ($\ddot{a} > 0$), approaching a de~Sitter phase as the matter density dilutes. The condensate is in internal thermal equilibrium while---in the open-system interpretation---in external thermodynamic disequilibrium with the surrounding non-condensed reservoir (Sec.~\ref{sec:open-system}).
 
 \subsection{Redshift evolution of the equilibrium temperature}
 \label{sec:tcmb_evolution}
@@ -303,11 +325,15 @@ At any given scale factor $a$, the phonon distribution is a perfect Planck black
 
 The framework's prediction $\rho_0 \sim m_P/\ell_P^3 \approx 5 \times 10^{96}$~kg/m$^3$ (Planck density)~\cite{kulangiev_2026e} is precisely the magnitude that quantum field theory naively predicts for the vacuum energy density, and which the cosmological constant problem identifies as $\sim 120$ orders of magnitude larger than the observed dark energy density $\rho_\Lambda \sim 10^{-27}$~kg/m$^3$.
 
-In the present framework, this is not a fine-tuning problem because gravitational effects are sourced by perturbations $\delta\rho$ around the background $\rho_0$, not by $\rho_0$ itself. The background is not directly observable; only fluctuations couple to test particles through the acoustic metric. The question shifts from "why is the vacuum energy so small" to "why is the relevant cosmological perturbation so small," a reframing that does not solve the cosmological constant problem but does relocate it. A first-principles derivation of $\rho_\Lambda$ from the perturbation spectrum of the condensate is left as an open problem.
+The resolution in this framework separates two roles of the vacuum density that the standard statement of the problem conflates. The Planck-scale background $\rho_0$ does not gravitate through its magnitude: attraction is carried by the flow of the condensate, and a static, uniform background sources no acoustic curvature (Sec.~\ref{sec:self_consistency}). The naive vacuum energy $\sim\rho_0 c^2$ therefore has no gravitational effect, and its size relative to $\rho_\Lambda$ is not a physical discrepancy.
+
+What appears as the cosmological constant is instead the vacuum \emph{pressure} $P = -b\rho_0$, which enters the Friedmann equations as a de~Sitter term (Sec.~\ref{sec:pinned_lambda}). This term is small not because $\rho_0$ is small --- it is not --- but because the observed $\rho_\Lambda = b\rho_0/\cs^2$ is set by the coupling $b$ and the pinned background, and is constant because the sound-speed pole holds the background fixed over cosmic history. The framework thus derives that the cosmological term exists and is constant, and removes the $120$-order discrepancy by identifying it as a comparison between two quantities --- the background energy density and the vacuum pressure --- that play different physical roles and need not be of the same magnitude.
+
+What remains open is the value. The magnitude of $\rho_\Lambda$ fixes where the background sits relative to the pole of Eq.~(\ref{eq:cs_branch}), and the framework does not yet predict that location from first principles. The cosmological constant problem is in this sense relocated rather than eliminated: from ``why is the vacuum energy $120$ orders too large'' --- answered, because the background energy does not gravitate and the pressure is what enters --- to ``what fixes the background's distance from the pole,'' a sharper and quantitatively smaller residual.
 
 \subsection{Mach's principle}
 
-The relation $\Geff \propto 1/(\xi^2\rho_0)$ realizes a form of Mach's principle: the local gravitational coupling is determined by the large-scale vacuum environment. Dense regions (superclusters), where more solitons condense the surrounding vacuum, may have slightly higher $\rho_0$ and therefore weaker $\Geff$---a self-regulating feedback. Underdense regions (voids) have lower $\rho_0$ and stronger $\Geff$, driving faster local expansion. The local thermodynamic state of the vacuum is coupled to the macroscopic matter distribution. The coupled parameter system (Eqs.~\ref{eq:c_variation}--\ref{eq:Lambda_variation}) provides the quantitative realization: inside the KBC void, a $\sim 3.6\%$ vacuum underdensity produces $\delta G/G \approx +12\%$, $\delta c/c \approx +3.8\%$, and $\delta\Lambda/\Lambda \approx +16\%$, resolving the Hubble tension as a direct consequence of Mach's principle (Sec.~\ref{sec:hubble_tension}).
+The relation $\Geff \propto 1/(\xi^2\rho_0)$ realizes a form of Mach's principle: the local gravitational coupling is set by the vacuum environment, which is in turn shaped by the matter distribution through the sink inflow. Matter-rich regions rarefy the surrounding condensate and strengthen the local $\Geff$; matter-poor regions such as the KBC void carry denser vacuum and weaker $\Geff$. The associated variations in $c$ and $G$ are of order a few percent (Eqs.~\ref{eq:c_variation}--\ref{eq:G_variation}) and are invisible to local experiments, since all soliton masses scale together and the electromagnetic sector is protected (Sec.~\ref{sec:refractive}); they register only in quantities compared across regions of different vacuum density. The sign of the feedback is reinforcing rather than regulating---matter strengthens the gravity that collects it---and whether it saturates or runs away is set by the inner-cutoff physics of the inflow, deferred to companion work.
 
 \subsection{The CMB dipole and the condensate rest frame}
 
@@ -319,12 +345,7 @@ The framework therefore offers a natural kinematic interpretation of the CMB dip
 \subsection{The refractive boundary and cosmic acceleration}
 \label{sec:refractive}
 
-The coupled parameter system (Sec.~\ref{sec:coupled}) predicts that the speed of light inside the KBC void is $\sim 3.8\%$ faster than the cosmic mean. Photons from distant supernovae at $z \sim 0.5$--$1$ travel through the global vacuum before entering our local void, crossing a refractive boundary where $c_s$ changes. In classical analogue gravity, such a transition preserves frequency while stretching
-wavelength, inducing an anomalous redshift.
-
-However, the magnitude of the observable effect depends on how atomic measurement scales (the Bohr radius, transition frequencies, detector responses) transform under a change in $c_s$. If all local physics rescales together---the Volovik limit~\cite{volovik_2003}---the effect is undetectable, consistent with the CMB invariance theorem of Sec.~\ref{sec:cmb}. If atomic scales are partially anchored to non-condensate physics (e.g., if $\alpha$ and $\hbar$ are independent of $c_s$), a residual anomalous redshift survives, which would be misattributed to metric expansion and could mimic or modify the apparent late-time cosmic acceleration inferred from Type~Ia supernovae.
-
-Resolving this requires deriving the explicit dependence of atomic structure on condensate parameters within the logarithmic superfluid framework---effectively, answering how the Standard Model emerges from the vacuum microstructure. We flag this as a central open problem with potentially profound consequences: if a residual refractive redshift exists, the case for dynamical dark energy weakens considerably.
+Photons from distant supernovae cross the boundary of the local region, where $\cs$ changes by a few percent---lower inside, since the void carries raised vacuum density (Sec.~\ref{sec:hubble_void}). Whether such a boundary produces observable spectral anomalies depends on how atomic measurement scales transform with the condensate state. For the electromagnetic sector the answer is fixed within the framework: the charge quantum is topological---a winding number---and therefore independent of the background, and the vacuum impedance is invariant at first order, $\delta\mu/\mu = \delta\epsilon/\epsilon$, so with $c = 1/\sqrt{\mu\epsilon}$ the fine-structure constant $\alpha = e^2 Z_0/(4\pi\hbar)$ carries no dependence on $\cs$. Atomic velocity scales are $\alpha\,c$, so the locally measured speed of light is the invariant $1/\alpha$ in atomic units, spectral line ratios are unchanged, and no anomalous redshift arises at the boundary---this is the quantitative realization of Volovik's principle~\cite{volovik_2003}, and it is consistent with the CMB invariance theorem of Sec.~\ref{sec:cmb}. What the invariance does \emph{not} protect is the gravitational sector: soliton masses and $\Geff$ vary with the background, which is why the environmental $H_0$ difference of Sec.~\ref{sec:hubble_tension} is a gravitational and dynamical effect rather than an electromagnetic one. The derivation of the full Standard-Model parameter set from the condensate microstructure remains open; the electromagnetic invariance established here is the part the present results require.
 
 \subsection{Predictions and falsifiability}
 
@@ -332,9 +353,7 @@ The framework makes several testable predictions:
 
 \paragraph{Equation of state} The logarithmic equation of state gives $w = -1$ at the background. Upcoming surveys (DESI, Euclid, Roman) measuring $w(z)$ with percent-level precision will probe this prediction.
 
-\paragraph{Spatial variation of $\Lambda$} Unlike standard $\Lambda$CDM, the effective cosmological constant varies spatially as $\Lambda \propto c_s^4$. A $3.6\%$ vacuum underdensity produces $\sim 16\%$ variation in $\Lambda$. This is testable by comparing expansion rate measurements in void vs.\ wall environments.
-
-\paragraph{$H_0 = 68.15 \pm 0.03$ as the global value} Standard sirens (LIGO/Virgo/KAGRA), strong lensing time delays (TDCOSMO), and tip-of-the-red-giant-branch calibrations should converge on this value when averaged over sufficiently large volumes.
+\paragraph{A declining $H_0(z)$} Because the offset is a real difference in local expansion confined to the void (Sec.~\ref{sec:hubble_falsify}), any probe measured within the void---distance ladder, standard sirens, or time-delay cosmography---registers the elevated local rate, while a determination averaged over volumes large compared with the void returns the global value. The signature is therefore not a split between methods but a decline of the inferred $H_0$ with the depth of the sample, converging on $H_0 = 68.15$~km\,s$^{-1}$\,Mpc$^{-1}$ once the sampled volume exceeds the void.
 
 \paragraph{No temporal variation of $G$} The thermodynamic stability of $\rho_0$ ensures $dG/dt = 0$ at the background level, consistent with current bounds $|\dot{G}/G| < 10^{-13}$~yr$^{-1}$~\cite{will_2014}.
 
@@ -348,17 +367,17 @@ The framework makes several testable predictions:
 
 We have derived the cosmological implications of the logarithmic superfluid vacuum framework:
 
-(1) The logarithmic equation of state gives $w = -1$ natively, identifying dark energy as the thermodynamic pressure of the condensate.
+(1) The logarithmic equation of state gives $w = -1$ natively, and the sound-speed pole pins the background density over cosmic history: the framework derives a cosmological constant---a constant negative vacuum pressure---rather than positing one, and with it the constancy of the speed of light over cosmic time.
 
 (2) The vacuum self-consistency equation $\alpha^2 H_0^2 \rho_0\xi^2 \sim (8\pi/3)\,u_{\mathrm{CMB}}$ unifies the fine structure constant, the Hubble parameter, the vacuum density combined with the Planck length, and the CMB photon energy density in a single relation.
 
-(3) When $\rho_0$ varies spatially, the speed of light, the gravitational constant, and the effective cosmological constant all vary in concert. The $\Lambda \propto c^4$ dependence provides a steep lever arm: a modest $3.6\%$ vacuum underdensity inside the KBC void suffices to produce the full Hubble tension.
+(3) The two measured values of $H_0$ are two real local expansion rates. The dark-energy term of the Friedmann equation is invariant under vacuum-density variation, so the effect is carried by the matter term: the matter-underdense KBC void decelerates less and expands faster than the cosmic mean, and the local ladder measures a genuinely higher $H_0$. The required contrast, $\delta_m \approx -40\%$, lies within the measured range of the void, so the magnitude follows from the observed underdensity with no free parameter. A superfluid outflow term with no passive-metric counterpart contributes with the same sign, and its size---set by the inner cutoff of the sink inflow---is developed in companion work.
 
 (4) The CMB acoustic peak positions are exactly invariant under vacuum density variations, because both the sound horizon and the comoving distance scale linearly with $c$. The framework is automatically consistent with CMB observations.
 
 (5) $\Tcmb$ is reinterpreted as the equilibrium temperature of the condensate, turning the observed relation $\Omega_\gamma \approx \alpha^2$ from a numerical coincidence into a thermodynamic prediction.
 
-The remaining open problems are: the quantitative void profile $\rho_0(r)$ and its effect on supernova luminosity distances; the feedback equation coupling $\rho_0$ to the local matter distribution; and the role of frozen vacuum perturbations as a replacement for cold dark matter in structure formation, which we address in a companion paper.
+The remaining open problems are: the magnitude of the superfluid outflow contribution to the void expansion, set by the inner cutoff of the sink inflow; the first-principles magnitude of $\Omega_\Lambda$, equivalently the background's distance from the sound-speed pole; the tip-of-the-red-giant-branch luminosity scaling under the same mass variation; and the derivation of the full Standard-Model parameter set from the condensate microstructure.
 
 % ====================================================================
 \section*{Acknowledgments}
@@ -374,7 +393,6 @@ The methodological stance of this paper---treating the order parameter as a real
 The simulation code is available at \url{https://github.com/kulangiev/kulangiev.github.io/tree/main/papers/paper_3} under the Creative Commons Attribution 4.0 (CC BY 4.0) licence. 
 
 
-\newpage
 \begin{thebibliography}{25}
 
 \bibitem{kulangiev_2026o}

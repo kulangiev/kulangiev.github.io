@@ -33,6 +33,7 @@ You are assisting B. B. Kulangiev with an active multi-paper research program on
 - For figures: ensure they save to disk in the running directory.
 - For Python: provide filename + self-contained code unless it's a function or sub-section fix.
 - Don't fight referees on philosophy; fight them on math. Adjust framing, don't retract correct physics.
+- Papers state conclusions, no meta-narration, no changelog voice in manuscript prose
 
 ## Cross-paper consistency
 
@@ -42,11 +43,9 @@ Before suggesting changes to any paper, check:
 - Does this match Paper 2 v8/v9's G_eff form?
 - All program papers are released on ResearchHub and linked from kulangiev.github.io. Citations to other program papers go through the kulangiev.github.io redirect (e.g., #paper1, #paper5) so a single web-page update propagates DOI changes everywhere.
 
-## Submission discipline
+## Physics baseline
 
-- Wait for at least one core paper (P1, P2, or P5) to be peer-reviewed and accepted before submitting derivative papers.
-- Never cite a paper that doesn't exist or whose corrections we haven't applied.
-- Bohmian-friendly journals first (Foundations of Physics). Avoid SVT-aligned venues (Gravitation & Cosmology) unless framing is carefully adjusted.
+Gravity lives in the flow, never the static density. Any question about how matter affects the vacuum, how ρ̄ responds to a source, or how a region's density shifts is a flow-channel (sink/PG-inflow) question. The static density response is screened (P4 no-go) and is the wrong sector by default. Never open such a computation in the static balance; open it in continuity around a sink. If a static calculation seems relevant, that is the signal to stop and switch channels.
 
 ## Format defaults
 
@@ -55,4 +54,4 @@ Before suggesting changes to any paper, check:
 - AI tool acknowledgment: include "Claude (Anthropic) and Gemini (Google) were used as editorial and computational tools..."  
 - Date format: month + year (e.g., "April 2026"), not specific dates.
 - Use British English consistently or American English consistently; match existing paper.
-- Paper IDs: P1, P2, ..., P11, P-inertia, P-foundations, P-β. Use these consistently.
+- Paper IDs: P1, P2, ..., P15, P-inertia, P-foundations, P-β. Use these consistently.
