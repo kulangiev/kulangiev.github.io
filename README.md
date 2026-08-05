@@ -9,7 +9,6 @@ Develop hydrodynamic deterministic foundations of physics, deriving all of quant
 - `index.html`: Main portfolio website
 - `README.md`: Project overview and repository guide
 - `AGENTS.md`: Instructions for AI coding assistants and contributor conventions
-- `ai_instructions.md`: AI behavior and task guidance for automated agents
 - `program_roadmap.md`: Research plan and development roadmap
 - `papers/`: LaTeX papers and Python simulation scripts
 
