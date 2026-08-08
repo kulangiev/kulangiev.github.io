@@ -21,12 +21,12 @@
 Logarithmic Superfluid Vacuum}
 
 \author{B. B. Kulangiev\\\small{Haifa, Israel}}
-\date{April 2026}
+\date{August 2026}
 \maketitle
 
 \begin{abstract}
 \noindent
-The relativistic logarithmic Klein-Gordon equation for the vacuum condensate possesses a global $U(1)$ phase symmetry. We show that promoting this to a local gauge symmetry---the minimal coupling $\partial_\mu S \to \partial_\mu S - eA_\mu$---produces Maxwell's equations as the Euler-Lagrange equations for the gauge field $A_\mu$, with the condensate current $J^\nu = (e\meff/\heff^2)\,\rho\,u^\nu$ as source. The Madelung decomposition of the gauged equation yields the acoustic metric equations (emergent gravity) and Maxwell's equations (emergent electromagnetism) simultaneously from a single Lagrangian. Gravity is sourced by the soliton energy density (mass); electromagnetism is sourced by the topological winding number of vortex-Gausson defects, which quantizes electric charge as $Q = ne$ with $n \in \mathbb{Z}$. Both fields propagate at the sound speed $c$ on the same acoustic metric, automatically ensuring $c_{\mathrm{grav}} = c_{\mathrm{EM}} = c$ as observed. Minimal coupling of the bulk order parameter is shown to be untenable: a charged vacuum condensate would acquire a Planck-scale photon mass through the Anderson-Higgs mechanism and a uniform vacuum charge density, both excluded by observation. Consistency forces the gauge coupling onto the topological sector alone: the neutral bulk supports free, massless electromagnetic waves, while London screening and the Meissner effect arise only where a charged condensate of defects forms---recovering superconductivity as a prediction for matter rather than a pathology of the vacuum. The Coulomb field of a charged particle is sourced by its quantized winding charge in the standard way. Gravity and electromagnetism thereby emerge from a common origin in the same condensate Lagrangian---the acoustic metric and the gauge connection---while preserving their distinct physical sources: mass versus topological charge.
+The relativistic logarithmic Klein-Gordon equation for the vacuum condensate possesses a global $U(1)$ phase symmetry. We show that promoting this to a local gauge symmetry---the minimal coupling $\partial_\mu S \to \partial_\mu S - eA_\mu$---produces Maxwell's equations as the Euler-Lagrange equations for the gauge field $A_\mu$, with the condensate current $J^\nu = (e\meff/\heff^2)\,\rho\,u^\nu$ as source, on the same acoustic metric that carries the framework's emergent gravity. The photon that results is exactly massless and achromatic: the gapless branch of the condensate is linear to all orders, so $c_{\mathrm{EM}} = c_{\mathrm{grav}} = c$ identically rather than by numerical suppression, and the source-free gauge action is conformally invariant on the acoustic metric, so the photon couples only to the gravitational flow and not to the conformal factor. The central result concerns \emph{where} the gauge field may couple. We prove that the coupling cannot act on the bulk condensate: a gauged bulk would acquire a Planck-scale photon mass through the Anderson-Higgs mechanism and a uniform vacuum charge density for which Gauss's law has no solution, both excluded by many orders of magnitude, and the two obvious escapes---bulk neutrality and phase inhomogeneity---are shown to fail. The coupling is therefore confined to the topological defect sector, the bulk remaining neutral. This yields an asymmetry between the two emergent interactions that general relativity postulates rather than explains: gravity couples universally, to the energy of every soliton, while electromagnetism couples selectively, only to the charged defects. London screening and the Meissner effect are correspondingly recovered not as a pathology of the vacuum but as the electrodynamics of charged matter. A microscopic account of why the bulk phase decouples from $A_\mu$ is identified as the principal open problem.
 \end{abstract}
 
 
@@ -35,10 +35,9 @@ The relativistic logarithmic Klein-Gordon equation for the vacuum condensate pos
 \label{sec:intro}
 % ====================================================================
 
-The logarithmic nonlinearity was introduced in nonlinear quantum theory~\cite{bialynicki_birula_1979}; its relativistic Klein-Gordon form, on which this work is built, originates with Rosen~\cite{rosen_1969} and was analyzed by Bartkowski and G\'{o}rka~\cite{bartkowski_gorka_2008}. Emergent spacetime metrics from a logarithmic condensate have also been obtained in the separate superfluid-vacuum-theory programme~\cite{zloshchastiev_2023}; that programme and the present logarithmic-superfluid-vacuum framework share the logarithmic nonlinearity but differ in their field ontology, rest-frame structure, and relativistic formulation, and the topological-charge construction developed here has no counterpart there. The acoustic-metric formalism through which long-wavelength excitations of a condensate experience an emergent Lorentzian geometry was established in the analogue-gravity programme~\cite{unruh_1981,visser_1998,volovik_2003}.
+The logarithmic nonlinearity was introduced in nonlinear quantum theory~\cite{bialynicki_birula_1979}; its relativistic Klein-Gordon form, on which this work is built, originates with Rosen~\cite{rosen_1969} and was analyzed by Bartkowski and G\'{o}rka~\cite{bartkowski_gorka_2008}. Emergent spacetime metrics from a logarithmic condensate have also been obtained in the separate superfluid-vacuum-theory programme~\cite{zloshchastiev_2023}; that programme and the present logarithmic-superfluid-vacuum framework share the logarithmic nonlinearity but differ in their field ontology, rest-frame structure, and relativistic formulation. The acoustic-metric formalism through which long-wavelength excitations of a condensate experience an emergent Lorentzian geometry was established in the analogue-gravity programme~\cite{unruh_1981,visser_1998,volovik_2003}.
 
-In previous work, we showed that the Madelung decomposition of the relativistic logarithmic Klein-Gordon equation produces an acoustic metric equivalent to the Schwarzschild geometry in the weak-field limit, yielding the PPN parameter $\gamma = 1$~\cite{kulangiev_2026a,unruh_1981,visser_1998} and an emergent gravitational constant $\Geff \sim c^2/(\xi^2\rho_0)$~\cite{kulangiev_2026b,kulangiev_2026e}, with $\xi$ the condensate healing length identified with the Planck length and $\rho_0$ at the Planck density. The vacuum condensate's density $\rho$ and flow velocity $u_\mu = \partial_\mu S/\meff$ generate the gravitational field; topological defects
-(vortex-Gaussons) play the role of massive particles.
+In previous work, we showed that the Madelung decomposition of the relativistic logarithmic Klein-Gordon equation produces an acoustic metric equivalent to the Schwarzschild geometry in the weak-field limit, yielding the PPN parameter $\gamma = 1$~\cite{kulangiev_2026a,unruh_1981,visser_1998} and an emergent gravitational constant $\Geff \sim c^2/(\xi^2\rho_0)$~\cite{kulangiev_2026b,kulangiev_2026e}, with $\xi$ the condensate healing length identified with the Planck length and $\rho_0$ at the Planck density. The vacuum condensate's density $\rho$ and flow velocity $u_\mu = \partial_\mu S/\meff$ generate the gravitational field; topological defects (vortex-Gaussons) play the role of massive particles.
 
 This framework has a conspicuous unused structure. The logarithmic wave equation
 \begin{equation}
@@ -51,7 +50,7 @@ is invariant under the global phase rotation $\psi \to \psi\,e^{i\alpha}$ for co
 
 In the Standard Model, the fundamental interactions arise from \emph{gauging} internal symmetries: promoting global invariances to local ones and introducing gauge fields to maintain covariance. Electromagnetism itself originates from gauging the $U(1)$ phase symmetry of the electron field~\cite{weinberg_1995}.
 
-In this paper, we apply the same principle to the vacuum condensate. Promoting the global $U(1)$ of Eq.~(\ref{eq:log_kg}) to a local symmetry requires the introduction of a gauge field $A_\mu$ and the minimal coupling $\partial_\mu \to D_\mu = \partial_\mu - i(e/\hbar)A_\mu$. We show that the Euler-Lagrange equations for $A_\mu$ are precisely Maxwell's equations, with the condensate current as source. Together with the acoustic metric (gravity), this exhibits two fundamental interactions emerging from a single condensate Lagrangian through distinct mechanisms. A central structural result (Sec.~\ref{sec:london}) is that the gauge coupling cannot act on the bulk condensate: a charged vacuum would acquire a Planck-scale photon mass by the Anderson-Higgs mechanism and a uniform background charge density. The coupling must instead reside in the topological sector---precisely where the charge quantization $Q = ne$ of Sec.~\ref{sec:charge} places it---leaving the bulk neutral and the photon massless.
+In this paper, we apply the same principle to the vacuum condensate and follow its consequences. Promoting the global $U(1)$ of Eq.~(\ref{eq:log_kg}) to a local symmetry introduces a gauge field $A_\mu$ through the minimal coupling $\partial_\mu \to D_\mu = \partial_\mu - i(e/\hbar)A_\mu$; the Euler-Lagrange equations for $A_\mu$ are Maxwell's equations, with the condensate current as source, propagating on the same acoustic metric as the gravitational sector. Two features then follow. First, the emergent photon is exactly massless and achromatic, and $c_{\mathrm{EM}} = c_{\mathrm{grav}}$ is structural rather than tuned. Second---the central result---the gauge coupling cannot act on the bulk condensate: a charged bulk would acquire a Planck-scale photon mass and a uniform vacuum charge density, both excluded, so the coupling is confined to the topological defect sector and the bulk is necessarily neutral. This forced restriction is the condensate origin of an asymmetry that general relativity postulates: gravity couples to all energy, electromagnetism only to charge.
 
 
 % ====================================================================
@@ -87,7 +86,7 @@ Two remarks fix the geometric setting of this term. First, the gauge field is an
 \end{equation}
 with $g_{\mu\nu} = g_{\mu\nu}(\rho,u)$ the acoustic metric; the flat expression is its local-inertial-frame form, valid at the background where $g_{\mu\nu}\to\eta_{\mu\nu}$. Second, the source-free Maxwell action~(\ref{eq:F2_curved}) is conformally invariant on the acoustic metric: under a rescaling $g_{\mu\nu}\to\Omega^2 g_{\mu\nu}$ the volume factor $\sqrt{-g}$ and the pair of inverse metrics contribute canceling powers of $\Omega$, leaving the action unchanged. (This cancellation is a property of the acoustic metric's Lorentzian $3+1$ structure, in which the emergent time direction enters with opposite signature to the three spatial directions; it is not an assumption that time is a fundamental dimension.) The acoustic metric's departure from flat is carried by an overall conformal factor $\rho/c_s$ together with the Painlev\'{e}-Gullstrand flow term; the conformal factor drops out of the photon dynamics entirely, so the gauge sector is sensitive only to the flow. This is the geometric reason the emergent photon remains exactly achromatic (Sec.~\ref{sec:em_waves}) while still being deflected by the gravitational flow (Sec.~\ref{sec:common_origin}).
 
-A scope qualification is required at the outset. As written, Eq.~(\ref{eq:L_gauged}) assigns charge $e$ to the entire field $\psi$, including the topologically trivial bulk condensate. Section~\ref{sec:london} shows that this assignment is untenable---a charged bulk generates a Planck-scale photon mass and a uniform vacuum charge density---and that consistency requires the covariant derivative to act only on the charged, topological sector: the vortex-Gausson defects. Equation~(\ref{eq:L_gauged}) is therefore to be read as the Lagrangian of the charged sector, with the neutral bulk governed by $\mathcal{L}_0$. The kinematic results of Secs.~\ref{sec:madelung}--\ref{sec:charge} concern the structure of the gauged equations and are unaffected by this restriction.
+A scope qualification is required at the outset. As written, Eq.~(\ref{eq:L_gauged}) assigns charge $e$ to the entire field $\psi$, including the topologically trivial bulk condensate. Section~\ref{sec:london} shows that this assignment is untenable---a charged bulk generates a Planck-scale photon mass and a uniform vacuum charge density---and that consistency requires the covariant derivative to act only on the charged, topological sector: the vortex-Gausson defects. Equation~(\ref{eq:L_gauged}) is therefore to be read as the Lagrangian of the charged sector, with the neutral bulk governed by $\mathcal{L}_0$. The kinematic results of Secs.~\ref{sec:madelung}--\ref{sec:maxwell} concern the structure of the gauged equations and are unaffected by this restriction.
 
 % ====================================================================
 \section{Madelung Decomposition of the Gauged Equation}
@@ -161,7 +160,7 @@ which at the background metric $g_{\mu\nu}\to\eta_{\mu\nu}$ reduces to the flat 
     J^\nu = \frac{e\,\meff}{\heff^2}\,\rho\,u^\nu\,.
 \label{eq:current}
 \end{equation}
-Here $\rho$ and $u^\nu$ are the density and gauge-invariant velocity of the charged sector (Sec.~\ref{sec:lagrangian}); for the neutral bulk this current vanishes identically. In the far field of a vortex-Gausson, the circulation quantization of Sec.~\ref{sec:charge} reduces it to the current of a point charge $Q = ne$.
+Here $\rho$ and $u^\nu$ are the density and gauge-invariant velocity of the charged sector (Sec.~\ref{sec:lagrangian}); for the neutral bulk this current vanishes identically. In the far field of a vortex-Gausson, this reduces to the current of a localized charged defect.
 
 Equation~(\ref{eq:maxwell}) is Maxwell's inhomogeneous equation. The homogeneous equations $\partial_{[\mu}F_{\nu\lambda]} = 0$ follow identically from the definition $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$ (the Bianchi identity).
 
@@ -180,52 +179,16 @@ In three-vector notation, at the background metric (the flat reduction; curvatur
 \end{align}
 where $\rho_{\mathrm{ch}} = J^0$ is the charge density and $\mathbf{J} = (J^1, J^2, J^3)$ is the current density. These are the full Maxwell equations, derived from the gauge field variation of the condensate Lagrangian.
 
-
-% ====================================================================
-\section{Charge Quantization from Vortex Topology}
-\label{sec:charge}
-% ====================================================================
-
-The vortex-Gausson solitons of the logarithmic condensate have quantized phase winding. For a vortex of winding number $n$, the phase increases by $2\pi n\heff$ around any closed loop encircling the core:
-\begin{equation}
-    \oint \partial_\mu S\,dx^\mu = 2\pi n\heff\,,
-    \qquad n \in \mathbb{Z}\,.
-\label{eq:winding}
-\end{equation}
-The gauge-invariant circulation is:
-\begin{equation}
-    \oint u_\mu\,dx^\mu
-    = \frac{1}{\meff}\oint(\partial_\mu S
-    - eA_\mu)\,dx^\mu
-    = \frac{2\pi n\heff}{\meff}
-    - \frac{e}{\meff}\oint A_\mu\,dx^\mu\,.
-\label{eq:circulation}
-\end{equation}
-In the absence of an external gauge field ($A_\mu = 0$ at infinity), the total charge enclosed by the loop is determined by the winding number:
-\begin{equation}
-    \boxed{\;Q = n\,e\,, \qquad n \in \mathbb{Z}\;}
-\label{eq:charge_quantized}
-\end{equation}
-Electric charge is quantized because vortex winding numbers are integers. This is the same mechanism by which magnetic flux is quantized in superconductors~\cite{london_1950}: the single-valuedness of the order parameter forces the enclosed quantity to be an integer multiple of the fundamental quantum.
-
-The physical identification is:
-\begin{itemize}
-\item Vortex-Gaussons with $n = +1$: positively
-charged particles (charge $+e$).
-\item Anti-vortices with $n = -1$: negatively charged
-particles (charge $-e$).
-\item Pure Gaussons with $n = 0$: electrically neutral
-particles (charge $0$).
-\end{itemize}
-The vortex-Gausson thus carries both mass (from its soliton energy $E_v$, generating gravity) and charge (from its winding number $n$, generating electromagnetism).
+The defects that source this current carry a conserved topological index. A vortex-Gausson of winding number $n$ has phase increasing by $2\pi n\heff$ around any loop encircling its core, $\oint \partial_\mu S\,dx^\mu = 2\pi n\heff$ with $n \in \mathbb{Z}$, by single-valuedness of the order parameter. The integer $n$ labels a conserved sector: $n = 0$ is the topologically trivial bulk, and $n \neq 0$ are the localized defects. As shown in Sec.~\ref{sec:london}, only the latter can carry the gauge coupling; the current~(\ref{eq:current}) is nonzero only there.
 
 
 % ====================================================================
-\section{Electromagnetic Waves in the Condensate}
+\newpage
+\section{Electromagnetic Waves and the Achromatic Photon}
 \label{sec:em_waves}
 % ====================================================================
 
-In the vacuum background the neutral bulk does not couple to $A_\mu$ (Sec.~\ref{sec:lagrangian}); with no charged defects present, $J^\nu = 0$ and the Maxwell equations~(\ref{eq:maxwell}) reduce to:
+In the vacuum background the neutral bulk does not couple to $A_\mu$ (Sec.~\ref{sec:london}); with no charged defects present, $J^\nu = 0$ and the Maxwell equations~(\ref{eq:maxwell}) reduce to:
 \begin{equation}
     \Box A_\mu = 0
     \qquad\text{(in Lorenz gauge)}\,,
@@ -235,15 +198,19 @@ where $\Box = \partial_t^2/c^2 - \nabla^2$ and $c = c_s(\rho_0)$ is the sound sp
 
 This provides a unified explanation: the speed of light is the speed of sound because the photon is a gauge excitation propagating on the same condensate whose acoustic properties define $c$. The identity $c_{\mathrm{EM}} = c_{\mathrm{grav}} = c_{\mathrm{sound}}$ is not a coincidence but a structural consequence of both fields emerging from the same substrate.
 
-Near a gravitating mass, the acoustic metric modifies the effective spacetime seen by all excitations equally. Electromagnetic waves are deflected, redshifted, and time-delayed by the Painlev\'{e}-Gullstrand flow, reproducing the standard general relativistic predictions. The Shapiro time delay, the gravitational redshift, and the bending of light are automatically consistent with $\gamma = 1$ because the photon (gauge excitation) and the phonon (density excitation) share the same acoustic metric. The gapless excitation branch of the relativistic logarithmic condensate is exactly linear, $\omega = ck$ to all orders~\cite{kulangiev_2026a}: the second-order relativistic kinetic operator admits no $k^4$ correction, so electromagnetic propagation in the bulk is exactly achromatic, satisfying gravitational-wave and Lorentz-invariance constraints identically rather than by numerical suppression.
+The photon is moreover \emph{exactly} achromatic. The gapless excitation branch of the relativistic logarithmic condensate is linear, $\omega = ck$ to all orders~\cite{kulangiev_2026a}: the second-order relativistic kinetic operator admits no $k^4$ correction, in contrast to the non-relativistic Bogoliubov spectrum. Electromagnetic propagation in the bulk therefore carries no energy-dependent dispersion at any accessible scale, satisfying the gravitational-wave and Lorentz-invariance bounds identically rather than by numerical suppression. Any detection of an energy-dependent photon velocity at sub-Planckian energies would falsify this structure.
+
+Near a gravitating mass, the acoustic metric modifies the effective spacetime seen by all excitations equally. Electromagnetic waves are deflected, redshifted, and time-delayed by the Painlev\'{e}-Gullstrand flow, reproducing the standard general relativistic predictions. The Shapiro time delay, the gravitational redshift, and the bending of light are automatically consistent with $\gamma = 1$ because the photon (gauge excitation) and the phonon (density excitation) share the same acoustic metric. The conformal factor $\rho/c_s$ of the metric drops out of the source-free gauge action (Sec.~\ref{sec:lagrangian}), so the photon responds only to the flow, not to the conformal part---the geometric statement behind its achromaticity.
 
 
 % ====================================================================
-\section{The London Equation and Electromagnetic Screening}
+\section{The Gauge Coupling Cannot Act on the Bulk}
 \label{sec:london}
 % ====================================================================
 
-Consider first the consequence of letting the \emph{bulk} condensate carry the gauge coupling, as a literal reading of Eq.~(\ref{eq:L_gauged}) would imply. In a region of uniform density ($\rho = \rho_0$) and smooth phase, the gauge-invariant velocity~(\ref{eq:u_gauge}) contains the piece
+We now establish the central structural result: a literal reading of Eq.~(\ref{eq:L_gauged}), in which the bulk condensate itself carries the gauge coupling, is excluded.
+
+In a region of uniform density ($\rho = \rho_0$) and smooth phase, the gauge-invariant velocity~(\ref{eq:u_gauge}) contains the piece
 \begin{equation}
     u_\mu = -\frac{e}{\meff}\,A_\mu\,,
 \label{eq:london_velocity}
@@ -264,43 +231,32 @@ with London penetration depth
     \frac{1}{\sqrt{\rho_0}}\,.
 \label{eq:london_depth}
 \end{equation}
-This is the Anderson-Higgs mechanism: the gauge field absorbs the condensate phase and propagates with mass $m_\gamma = \heff/(\lambda_L c)$. With $\rho_0$ at the Planck density, $\lambda_L$ is microscopic and $m_\gamma$ is of order the Planck mass up to the dimensionless coupling---at least forty orders of magnitude above the observational bound $m_\gamma < 10^{-18}\,\mathrm{eV}$. A minimally gauged bulk would be a Planck-scale superconductor, opaque to electromagnetic radiation. Independently, the background carrier phase $\partial_t S = -\meff c^2$, structural throughout the framework~\cite{kulangiev_2026a}, makes $u^0 \neq 0$: the gauged bulk would also carry a uniform charge density $J^0 \propto e\rho_0$, for which Gauss's law admits no consistent solution in an infinite homogeneous medium.
+This is the Anderson-Higgs mechanism: the gauge field absorbs the condensate phase and propagates with mass $m_\gamma = \heff/(\lambda_L c)$. With $\rho_0$ at the Planck density, $\lambda_L$ is microscopic and $m_\gamma$ is of order the Planck mass up to the dimensionless coupling---at least forty orders of magnitude above the observational bound $m_\gamma < 10^{-18}\,\mathrm{eV}$. A minimally gauged bulk would be a Planck-scale superconductor, opaque to electromagnetic radiation.
+
+Independently, the same conclusion follows from the charge density. The background carrier phase $\partial_t S = -\meff c^2$, structural throughout the framework~\cite{kulangiev_2026a}, makes $u^0 \neq 0$: the gauged bulk would carry a uniform charge density $J^0 \propto e\rho_0$, for which Gauss's law admits no consistent solution in an infinite homogeneous medium. The photon-mass obstruction and the charge-density obstruction are independent, and either alone is fatal.
 
 Two seemingly natural escapes fail. Electrical \emph{neutrality} of the bulk does not help: the screening kernel in Eq.~(\ref{eq:london_current}) is proportional to $e^2\rho_0$, not to the net charge, and laboratory superconductors---globally neutral systems---expel magnetic fields for precisely this reason. Nor does spatial variation of the macroscopic phase: far from gravitating masses $\nabla S \to 0$ and $\rho \to \rho_0$, so the screening would be \emph{strongest} exactly where electromagnetic waves are observed to propagate freely. (Note also that $\lambda_L \propto 1/\sqrt{\rho}$: screening weakens, not strengthens, where the density drops toward a vortex core.)
 
-The resolution is supplied by the charge quantization of Sec.~\ref{sec:charge}. Charge is winding, $Q = ne$; the bulk condensate is topologically trivial, $n = 0$, and therefore carries no charge. Consistency thus forces the reading of Eq.~(\ref{eq:L_gauged}) announced in Sec.~\ref{sec:lagrangian}: the covariant derivative acts only on the charged, topological sector---the vortex-Gausson defects---while the neutral bulk is governed by the ungauged $\mathcal{L}_0$. With the bulk decoupled, the photon mass term vanishes identically, electromagnetic waves propagate freely at $\omega = ck$ (Sec.~\ref{sec:em_waves}), and the Coulomb field of a charged particle is sourced by its localized winding charge through Gauss's law in the standard way.
+The resolution is forced. The bulk condensate is topologically trivial, $n = 0$, and must lie outside the gauge-coupled sector; the covariant derivative acts only on the charged topological defects, while the neutral bulk is governed by the ungauged $\mathcal{L}_0$. With the bulk decoupled, the photon mass term vanishes identically, electromagnetic waves propagate freely at $\omega = ck$ (Sec.~\ref{sec:em_waves}), and the Coulomb field of a charged particle is sourced by its charge through Gauss's law in the standard way. This is the reading of Eq.~(\ref{eq:L_gauged}) announced in Sec.~\ref{sec:lagrangian}, now seen to be not a choice but the only consistent option.
 
 The London response then reappears where it belongs. Wherever charged defects condense into a coherent macroscopic state---a laboratory superconductor---the charged-sector density $\rho_{\mathrm{ch}}$ is nonzero over a macroscopic region, and Eqs.~(\ref{eq:london_velocity})--(\ref{eq:london_depth}) apply with $\rho_0 \to \rho_{\mathrm{ch}}$: a finite penetration depth and the Meissner effect. The screening that consistency forbids in the vacuum is recovered as the correct electrodynamics of superconducting matter: the vacuum is a transparent dielectric; a charged condensate of defects is a superconductor.
 
 
 % ====================================================================
-\section{Common Origin of Gravity and Electromagnetism in the Condensate}
+\section{The Coupling Asymmetry of the Two Interactions}
 \label{sec:common_origin}
 % ====================================================================
 
-The gauged logarithmic condensate produces two emergent interactions from a single Lagrangian:
+The gauged logarithmic condensate produces two emergent interactions from a single Lagrangian, coupled through the condensate but not symmetric in character.
 
 \emph{Gravity} is the emergent geometry itself: the acoustic metric $g_{\mu\nu}(\rho, u)$ on which all condensate excitations propagate. The soliton energy density (mass) sets the scale of the metric perturbation, and self-consistency of the metric selects the Painlev\'{e}-Gullstrand form equivalent to Schwarzschild, with coupling $\Geff \sim c^2/(\xi^2\rho_0)$, $\xi \sim \ell_P$, $\rho_0$ at the Planck density~\cite{kulangiev_2026b,kulangiev_2026e}. The microscopic origin of the collective flow that realizes this metric remains an open problem~\cite{kulangiev_2026b}.
 
-\emph{Electromagnetism} arises from the gauge field $A_\mu$ required by local $U(1)$ invariance. Its source is the topological winding number (charge). Its field equation is Maxwell's $\partial_\mu F^{\mu\nu} = J^\nu$. Its coupling constant is $e$.
+\emph{Electromagnetism} arises from the gauge field $A_\mu$ required by local $U(1)$ invariance. Its source is the charge of the topological defect sector. Its field equation is Maxwell's $\nabla_\mu F^{\mu\nu} = J^\nu$. Its coupling constant is $e$.
 
-The two interactions are coupled through the condensate:
-\begin{itemize}
-\item Charged particles (vortex-Gaussons) create 
-  both gravitational (acoustic metric) and
-  electromagnetic (gauge) fields simultaneously.
-\item Within charged matter (condensed defects), the
-  electromagnetic field modifies the charged-sector
-  flow through the London
-  relation~(\ref{eq:london_velocity}); the neutral
-  bulk vacuum does not couple.
-\item The gravitational flow (PG inflow) modifies
-  the effective spacetime for electromagnetic
-  wave propagation---this is the gravitational
-  deflection of light.
-\end{itemize}
+The two are coupled through the condensate: a charged vortex-Gausson creates both a gravitational (acoustic-metric) and an electromagnetic (gauge) field; within charged matter the electromagnetic field modifies the charged-sector flow through the London relation~(\ref{eq:london_velocity}), while the neutral bulk does not couple; and the gravitational flow deflects electromagnetic waves, giving the bending of light.
 
-The two interactions are not symmetric in status. Electromagnetism is a genuine gauge field propagating \emph{on} the condensate: it is sourced by the topological winding charge, satisfies Maxwell's equations on the acoustic metric, and is mechanically well-defined. Gravity is not a field on the same footing but the emergent \emph{geometry} on which the photon and all other excitations propagate; the acoustic metric reproduces the weak-field observables ($\gamma = 1$, the Shapiro delay, deflection) but its collective flow is not derived from the microscopic dynamics in the present single-field treatment. What the framework does establish cleanly is the difference in coupling: electromagnetism is topological (only $n \neq 0$ defects carry charge, which cancels for neutral matter), whereas the geometric coupling is universal (every soliton carries energy). This is the condensate origin of the fact, postulated in general relativity, that electromagnetism couples to charge while gravity couples to all matter.
+The essential result of this paper is the difference in \emph{how} they couple. The geometric coupling is universal: every soliton carries energy, so every soliton sources the acoustic metric, and gravity acts on all matter. The gauge coupling is selective: only defects with $n \neq 0$ carry charge, the trivial bulk is neutral, and the charge of ordinary matter cancels. This asymmetry is not imposed---it is forced by the obstruction of Sec.~\ref{sec:london}, which excludes any universal (bulk) electromagnetic coupling. It is the condensate origin of a fact that general relativity postulates without explanation: gravity couples to all energy, electromagnetism only to charge.
+
 
 % ====================================================================
 \section{Discussion}
@@ -309,7 +265,7 @@ The two interactions are not symmetric in status. Electromagnetism is a genuine 
 
 \subsection{What is derived and what is assumed}
 
-The derivation rests on four inputs:
+The results rest on four inputs:
 
 (i) The logarithmic wave equation~(\ref{eq:log_kg}), which defines the condensate dynamics.
 
@@ -317,44 +273,33 @@ The derivation rests on four inputs:
 
 (iii) The gauge field kinetic term $-\frac{1}{4}F_{\mu\nu}F^{\mu\nu}$, which is the unique allowed term.
 
-(iv) The restriction of the gauge coupling to the topological sector, leaving the bulk neutral. This is forced by consistency---the photon-mass and vacuum-charge obstruction of Sec.~\ref{sec:london}---and is consonant with the charge quantization $Q = ne$, but it is an input at the level of the effective Lagrangian: a microscopic derivation of why the bulk phase is not gauged is left open.
+(iv) The restriction of the gauge coupling to the topological sector, leaving the bulk neutral.
 
-Of these, (i) is the foundation of the entire framework. Input (ii) is a symmetry principle---the same one used in the Standard Model to derive electromagnetism from the electron field's $U(1)$ symmetry~\cite{weinberg_1995}. Input (iii) is uniquely determined by Lorentz invariance, gauge invariance, and the requirement of at most two derivatives. Input (iv) is forced by observational consistency rather than assumed for convenience: a bulk-gauged condensate is excluded by the photon mass and vacuum charge it would generate (Sec.~\ref{sec:london}), and the topological sector is the only place the coupling can consistently reside. Its status as an input---rather than a derived feature---marks the principal open problem of this work: a microscopic account of why the bulk phase decouples from $A_\mu$.
+Of these, (i) is the foundation of the entire framework. Input (ii) is a symmetry principle---the same one used in the Standard Model to derive electromagnetism from the electron field's $U(1)$ symmetry~\cite{weinberg_1995}. Input (iii) is uniquely determined by Lorentz invariance, gauge invariance, and the requirement of at most two derivatives. Input (iv) is not assumed but \emph{derived}: Sec.~\ref{sec:london} shows a bulk-gauged condensate is excluded by the photon mass and vacuum charge it would generate, and that the topological sector is the only place the coupling can consistently reside. What remains open is one level deeper---a microscopic account of \emph{why} the bulk phase decouples from $A_\mu$, rather than the demonstration \emph{that} it must. That microscopic account is the principal open problem of this work.
 
 The coupling constant $e$ is \emph{not} determined by the condensate parameters. Deriving its value (equivalently, the fine structure constant $\alpha = e^2/(4\pi\epsilon_0\hbar c) \approx 1/137$) would require computing the self-energy of a vortex-Gausson in the gauged condensate and matching it to the observed electron mass. This remains an open problem.
 
 \subsection{Comparison with the Standard Model}
 
-In the Standard Model, electromagnetism arises from gauging the $U(1)_Y$ hypercharge symmetry of the fermion and Higgs fields. The photon is the massless gauge boson associated with the unbroken $U(1)_{\mathrm{EM}}$ after electroweak symmetry breaking. The electron's charge is a coupling constant.
+In the Standard Model, electromagnetism arises from gauging the $U(1)_Y$ hypercharge symmetry of the fermion and Higgs fields. The photon is the massless gauge boson associated with the unbroken $U(1)_{\mathrm{EM}}$ after electroweak symmetry breaking, and the electron's charge is a coupling constant.
 
-In the present framework, electromagnetism arises from gauging the $U(1)$ phase symmetry of the vacuum condensate. The photon is the massless gauge excitation propagating on the condensate. The electron's charge is the same coupling constant $e$, and charge quantization follows from vortex topology rather than from anomaly cancellation.
-
-The key structural difference is that here, the condensate provides both the gravitational field (acoustic metric) and the electromagnetic field (gauge connection), whereas the Standard Model treats gravity as external.
+In the present framework, electromagnetism arises from gauging the $U(1)$ phase symmetry of the vacuum condensate. The photon is the massless gauge excitation propagating on the condensate, and the electron's charge is the same coupling constant $e$, carried by the topological defect sector rather than by the trivial bulk. The key structural difference is that here the condensate provides both the gravitational field (acoustic metric) and the electromagnetic field (gauge connection), whereas the Standard Model treats gravity as external---and the coupling asymmetry between them (Sec.~\ref{sec:common_origin}) emerges from the condensate rather than being postulated.
 
 \subsection{Limitations}
 
-The framework produces only a $U(1)$ gauge field. The Standard Model requires $SU(3) \times SU(2) \times U(1)$. Extending to non-Abelian gauge groups would require a multi-component order parameter (e.g., a spinor or matrix-valued condensate), which is beyond the scope of the present single-component model.
-
-The identification of electric charge with vortex winding number predicts that all charged particles have integer multiples of $e$. This is consistent with observation (quarks carry fractional charges, but they are confined, and all observable states carry integer charges). However, deriving quark confinement from the condensate would require the $SU(3)$ extension mentioned above.
+The framework produces only a $U(1)$ gauge field. The Standard Model requires $SU(3) \times SU(2) \times U(1)$. Extending to non-Abelian gauge groups would require a multi-component order parameter (e.g., a spinor or matrix-valued condensate), which is beyond the scope of the present single-component model. All observed charges are integer multiples of $e$; quarks carry fractional charges but are confined, so all observable states carry integer charge. Deriving the charge spectrum, and quark confinement, from the defect structure would require that non-Abelian extension and is left open.
 
 % ====================================================================
 \section{Conclusion}
 \label{sec:conclusion}
 % ====================================================================
 
-We have shown that gauging the $U(1)$ phase symmetry of the logarithmic superfluid vacuum---with the coupling necessarily restricted to the topological sector, the bulk remaining neutral---produces Maxwell's equations alongside the acoustic metric equations from a single Lagrangian, with a massless photon and the Meissner effect recovered as a property of charged matter rather than of the vacuum. The Madelung decomposition of the gauged equation separates cleanly into:
+Gauging the $U(1)$ phase symmetry of the logarithmic superfluid vacuum produces Maxwell's equations alongside the acoustic metric equations from a single Lagrangian, with an exactly massless, achromatic photon whose speed equals the gravitational sound speed as a structural identity. The central result is that the gauge coupling cannot act on the bulk condensate---a bulk-gauged vacuum is excluded by an Anderson-Higgs photon mass and an unsolvable vacuum charge density, with the obvious escapes closed---so the coupling is confined to the topological defect sector and the bulk is necessarily neutral. This yields, from the condensate, the asymmetry that general relativity postulates: gravity couples universally to energy, electromagnetism selectively to charge. London screening and the Meissner effect are recovered as the electrodynamics of charged matter rather than a property of the vacuum.
 
-(1) The gravitational sector: the acoustic metric $g_{\mu\nu}(\rho, u)$, governed by the Bernoulli relation and the Painlev\'{e}-Gullstrand flow, sourced by mass (soliton energy).
-
-(2) The electromagnetic sector: the gauge field $A_\mu$, governed by Maxwell's equations $\partial_\mu F^{\mu\nu} = J^\nu$, sourced by charge (vortex winding number).
-
-Electric charge is quantized ($Q = ne$, $n \in \mathbb{Z}$) because vortex winding numbers are integers. Both fields propagate at the sound speed $c$, explaining the identity $c_{\mathrm{EM}} = c_{\mathrm{grav}}$ as a structural consequence rather than a coincidence.
-
-The coupling constant $e$ (the fine structure constant) is not determined by the condensate parameters and remains an open problem. Extension to non-Abelian gauge groups requires a multi-component condensate and is deferred to future work.
+The coupling constant $e$ (the fine structure constant) is not determined by the condensate parameters, and a microscopic account of why the bulk phase decouples from $A_\mu$ remains open; both are identified as the principal directions for further work. Extension to non-Abelian gauge groups requires a multi-component condensate and is deferred.
 
 
 % ====================================================================
-\newpage
 \section*{Acknowledgments}
 % ====================================================================
 
@@ -381,19 +326,19 @@ P.~R.~Holland,
 B.~B.~Kulangiev,
 Conditions for Emergent Gravitational Light Bending from a Logarithmic Superfluid Vacuum,
 Preprint (2026).
-\url{https://kulangiev.github.io#paper1}
+\url{https://kulangiev.github.io/#paper1}
 
 \bibitem{kulangiev_2026b}
 B.~B.~Kulangiev,
-Emergent Newtonian Gravity and the Gravitational Feynman-Onsager Relation in the Logarithmic Superfluid Vacuum,
+Emergent Newtonian Gravity from the Collective Acoustic Metric of a Logarithmic Superfluid Vacuum,
 Preprint (2026).
-\url{https://kulangiev.github.io#paper2}
+\url{https://kulangiev.github.io/#paper2}
 
 \bibitem{kulangiev_2026e}
 B.~B.~Kulangiev,
 Singularity Regularization and the Emergent Planck Scale in the Logarithmic Superfluid Vacuum,
 Preprint (2026).
-\url{https://kulangiev.github.io#paper5}
+\url{https://kulangiev.github.io/#paper5}
 
 \bibitem{zloshchastiev_2023}
 K.~G.~Zloshchastiev,
@@ -414,10 +359,6 @@ S.~Weinberg,
 F.~London and H.~London,
 The electromagnetic equations of the supraconductor,
 Proc.\ Roy.\ Soc.\ A \textbf{149}, 71 (1935).
-
-\bibitem{london_1950}
-F.~London,
-\emph{Superfluids}, Vol.~1 (Wiley, 1950).
 
 \bibitem{volovik_2003}
 G.~E.~Volovik,
