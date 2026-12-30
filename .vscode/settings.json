@@ -1,0 +1,34 @@
+{
+    "latex-workshop.latex.tools": [
+        {
+            "name": "pdflatex",
+            "command": "pdflatex",
+            "args": [
+                "-interaction=nonstopmode",
+                "-synctex=1",
+                "%DOC%"
+            ]
+        }
+    ],
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "pdflatex",
+            "tools": [
+                "pdflatex"
+            ]
+        }
+    ],
+    "latex-workshop.latex.autoBuild.run": "never",
+    "latex-workshop.latex.build.forceRecipeUsage": true,
+    "latex-workshop.latex.outDir": "%DIR%",
+    "latex-workshop.latex.format.enable": true,
+    "latex-workshop.latex.format.args": [
+        "latexindent",
+        "-m"
+    ],
+    "latex-workshop.latexindent.path": "latexindent",
+    "latex-workshop.latexindent.local": true,
+    "latex-workshop.latexindent.modifyLineBreaks": true,
+    "latex-workshop.latexindent.cleanRuns": true,
+    "latex-workshop.view.pdf.viewer": "tab"
+}

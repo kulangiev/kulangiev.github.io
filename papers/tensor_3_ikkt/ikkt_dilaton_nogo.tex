@@ -1,0 +1,630 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\TTG}{\mathcal{T}^2}
+
+\title{A running dilaton is required for one-loop induced gravity\\
+in the IKKT matrix model}
+
+\author{B.~B.~Kulangiev\\\small{Nahariya, Israel}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the IKKT matrix model the Einstein--Hilbert action arises at one loop on
+space-time branes $\cM^{3,1}\times\cK$ with compact fuzzy extra dimensions
+$\cK$, with Newton constant $G_N\propto\rho^{2}/m_\cK^{2}$ set by the dilaton
+$\rho$ and the Kaluza--Klein scale $m_\cK$. We examine this mechanism against
+the constancy of couplings. First, we confirm independently that the induced
+term has the attractive sign: the torsion identity that converts the one-loop
+result into the Ricci scalar holds with the standard curvature convention,
+which we verify to thirty digits on generic matrix backgrounds. Second, on the
+covariant cosmological background the dilaton grows with the scale factor,
+$\rho\propto a$, so that $\dot G/G=2H$ or $4H$ depending on whether $m_\cK$ is
+frozen or tracks its one-loop minimum; under the model's own stiffness
+assumption it is frozen. Third, the escape route in which matter masses
+co-scale with the Kaluza--Klein scale works for geometric fermion masses but
+fails, because the same dilaton sets the gauge coupling,
+$g_{\rm YM}^2\propto\rho^{-2}$, giving $\dot\alpha/\alpha=-2H$, some $10^{7}$
+above atomic-clock bounds. Fourth, we show that basic branes are automatically
+unimodular in target-space coordinates and that their homogeneous classical
+solutions with constant dilaton are flat. Finally, we prove that the trace of
+the Weitzenb\"ock torsion of any matrix-model frame equals $2\,\partial\ln\rho$.
+Combined with the classification of isotropic torsion, this shows that in an
+exactly isotropic cosmology the one-loop stabilization of $\cK$, and hence the
+induced Einstein--Hilbert term, requires $\partial_\tau\ln\rho\neq0$. A
+time-dependent dilaton, and with it a time-dependent fine-structure constant,
+is therefore structural to this mechanism rather than an artefact of one
+background. We list the assumptions under which the conclusion can be evaded.
+\end{abstract}
+
+% ====================================================================
+\section{Introduction}
+\label{sec:intro}
+% ====================================================================
+
+Sakharov's observation that the Einstein--Hilbert action can be induced by
+quantum fluctuations rather than postulated \cite{sakharov_1967,visser_2002}
+has a sharp realization in the IKKT or IIB matrix model \cite{ikkt_1997}. On
+backgrounds describing a noncommutative space-time brane $\cM^{3,1}$ together
+with compact fuzzy extra dimensions $\cK$, the one-loop effective action
+contains an Einstein--Hilbert term for the effective metric on the brane, with
+Newton constant determined by the Kaluza--Klein scale of $\cK$
+\cite{steinacker_2021,steinacker_2023}. Maximal supersymmetry removes the
+lower terms of the trace-log expansion, so the result is finite and, unlike
+Sakharov's original mechanism, carries no regulator ambiguity
+\cite{kulangiev_2026a}. The resulting gravity theory, with dilaton, axion and
+a classical Yang--Mills-type term, has been developed further in
+\cite{kumar_steinacker_2023,steinacker_2026}.
+
+Any mechanism in which the Planck scale is set dynamically must keep it fixed
+to high accuracy over cosmological times. Lunar laser ranging bounds
+$|\dot G/G|$ at the level of $10^{-13}\,{\rm yr}^{-1}$ \cite{hofmann_2018},
+roughly $10^{-3}H_0$. Optical clocks are far more restrictive for the
+fine-structure constant and the proton-to-electron mass ratio, at
+$10^{-18}$ and $10^{-17}\,{\rm yr}^{-1}$ respectively \cite{lange_2021}.
+A generic modified-gravity model has $\dot G/G\sim H_0$ with a coefficient of
+order one, and must explain why the actual coefficient is a thousand times
+smaller. In the IKKT mechanism the relevant scales are the dilaton $\rho$ and
+$m_\cK$, and the dilaton also controls the gauge coupling on the brane
+\cite{steinacker_2009}. The question is therefore not only whether $G_N$ drifts,
+but whether the dilaton can be held fixed at all.
+
+This note answers that question within the one-loop framework of
+\cite{steinacker_2023}. Section~\ref{sec:setup} collects what is needed.
+Section~\ref{sec:sign} confirms the sign of the induced term.
+Section~\ref{sec:signature} records why Lorentzian signature and a time-like
+torsion are needed to stabilize $\cK$. Sections~\ref{sec:gdot}
+and~\ref{sec:matter} compute the drift of $G_N$, $\alpha$ and $m_p/m_e$ on the
+covariant cosmological background. Section~\ref{sec:basic} examines basic
+branes, where the dilaton can be constant. Section~\ref{sec:nogo} proves the
+main result: under exact isotropy, the stabilization that produces the
+Einstein--Hilbert term requires a running dilaton. Section~\ref{sec:discussion}
+lists the escapes.
+
+% ====================================================================
+\section{Setup}
+\label{sec:setup}
+% ====================================================================
+
+We follow the conventions of \cite{steinacker_2023}. The model is
+\begin{equation}
+  S[T,\Psi] = \frac{1}{g^2}\operatorname{Tr}\big([T^a,T^b][T_a,T_b]
+  + \bar\Psi\Gamma_a[T^a,\Psi]\big),
+\end{equation}
+with hermitian $T^a$, $a=0,\dots,9$, indices contracted with $\eta_{ab}$ of
+signature $(-,+,\dots,+)$, and path-integral weight $e^{iS}$ with Feynman's
+$i\varepsilon$. A background $T^a$ defines, in the semi-classical regime, a
+Poisson manifold $\cM$ with symplectic volume form $\Omega=\rho_\cM\,d^4x$, a
+frame $E^{a\mu}=\{T^a,x^\mu\}$, and the effective metric
+\begin{equation}
+  G^{\mu\nu}=\rho^{-2}\gamma^{\mu\nu},\qquad
+  \gamma^{\mu\nu}=\eta_{ab}E^{a\mu}E^{b\nu},\qquad
+  \Omega=\sqrt{|G|}\,\rho^{-2}\,d^4x ,
+\label{eq:metric}
+\end{equation}
+which fixes the dilaton through $\rho^2=\rho_\cM/\sqrt{|\gamma|}$. Because the
+frame vectors are Hamiltonian vector fields, they are divergence free with
+respect to the symplectic density,
+\begin{equation}
+  \partial_\mu\big(\rho_\cM E^{a\mu}\big)=0 .
+\label{eq:divfree}
+\end{equation}
+The Weitzenb\"ock torsion of the frame is the exterior derivative of the
+coframe, $T^a{}_{\mu\nu}=\partial_\mu\theta^a{}_\nu-\partial_\nu\theta^a{}_\mu$,
+and its frame index is converted to a coordinate index with the frame. We
+write
+\begin{equation}
+  \TTG \equiv T^{\rho}{}_{\sigma\mu}\,T_{\rho}{}^{\sigma}{}_{\nu}\,G^{\mu\nu}
+\label{eq:TTG}
+\end{equation}
+for the full contraction that appears in the one-loop action, all indices
+raised and lowered with $G$. The totally antisymmetric part of the torsion
+defines the axion vector $\tilde T_\mu$.
+
+On a background $\cM^{3,1}\times\cK$, with $T^i=m_\cK\cK^i$ for the six
+transverse directions, the mixed $\cK$--$\cM$ part of the one-loop action gives
+\cite{steinacker_2023}
+\begin{equation}
+  \Gamma^{\cK-\cM}_{\rm 1loop}
+  =-\frac{1}{2}\int d^4x\,\frac{\sqrt{|G|}}{16\pi G_N}\,\TTG ,
+  \qquad
+  \frac{1}{G_N}=\frac{2c_\cK^2}{\pi^3}\,\rho^{-2}m_\cK^2 ,
+  \qquad
+  c_\cK^2=\frac{\pi^2}{8}\sum_\Lambda\frac{C_\Lambda^2}{\mu_\Lambda^2}>0 ,
+\label{eq:Gamma}
+\end{equation}
+where the sum runs over the non-trivial Kaluza--Klein modes of $\cK$ with
+dimensionless masses $\mu_\Lambda$, and $C_\Lambda^2>0$ because the transverse
+target metric is Euclidean. With the identity \cite{fredenhagen_2021}
+\begin{equation}
+  \cR=-\tfrac12\TTG-\tfrac12\tilde T_\mu\tilde T^\mu
+  +2\rho^{-2}\partial_\mu\rho\,\partial^\mu\rho
+  -2\nabla^\mu\big(\rho^{-1}\partial_\mu\rho\big),
+\label{eq:identity}
+\end{equation}
+this becomes the Einstein--Hilbert action extended by axion and dilaton terms.
+
+Together with the bare action, the one-loop terms produce an effective
+potential for the Kaluza--Klein scale \cite{steinacker_2023},
+\begin{equation}
+  V(m_\cK)=\frac{c_\cK^2}{(2\pi)^4}\,\TTG\,m_\cK^2
+  +\Big(F_\cK^2+\delta_{\rm 1loop}\Big)m_\cK^4 ,
+\label{eq:potential}
+\end{equation}
+where $F_\cK^2>0$ comes from the bare action on $\cK$ and the one-loop
+correction $\delta_{\rm 1loop}$ is small at weak coupling. A non-trivial
+minimum, at which $V<0$ and the configuration with fuzzy extra dimensions is
+energetically preferred, exists if and only if $\TTG<0$. Without a stabilized
+$\cK$ there is no mixed term and no induced Einstein--Hilbert action.
+
+% ====================================================================
+\section{The sign of the induced coupling}
+\label{sec:sign}
+% ====================================================================
+
+The question of the sign is not idle. In Sakharov's mechanism the sign of the
+induced coupling depends on details of the field content and of the curvature
+coupling of scalars, and it is not fixed by bosonic or fermionic statistics
+alone \cite{visser_2002,kulangiev_2026a}. In the IKKT mechanism the sign rests
+on three steps, each of which we check.
+
+\paragraph{Conventions.} With weight $e^{iS}$ and signature $(-,+,+,+)$, the
+quadratic part of the matrix action for a fluctuation $A$ is
+$-(2/g^2)\operatorname{Tr}(A\,\Box A)$, where $\Box=[T^a,[T_a,\cdot\,]]$ has
+eigenvalue $k\cdot k$ on plane waves. The Gaussian integral then gives
+$\Gamma=\tfrac{i}{2}\operatorname{Tr}\log(\Box-i\varepsilon)$, as in
+\cite{steinacker_2023}. The matter convention
+$\delta S_{\rm matter}/\delta G^{\mu\nu}=-T_{\mu\nu}$ is the mostly-plus
+standard up to normalization. Combined with
+$S_{\rm EH}=+\int\sqrt{|G|}\,\cR/16\pi G_N$ this gives
+$G_{\mu\nu}=+8\pi G_N T_{\mu\nu}$.
+
+\paragraph{The factor of $i$.} The prefactor $3i/4$ of the one-loop trace
+multiplies momentum integrals of the type
+$\int d^4k\,(k\cdot k+m^2-i\varepsilon)^{-n}$. The counter-clockwise Wick
+rotation $\int dk^0=i\int dk^4_E$ is consistent with the pole positions and
+gives $\kappa_{(3)}=i\pi^2/(2m^2)\rho^{-4}$ and
+$\kappa_{(4)}=i\pi^2/(6m^4)\rho^{-4}$, hence
+$4\rho^2\tilde\kappa_{(4)}=i\pi^2/(3m^2)\rho^{-4}$. The product
+$(3i/4)\times i$ is negative, and the coefficient in~\eqref{eq:Gamma} follows,
+including its numerical prefactor. The statement in \cite{steinacker_2023}
+that the prefactor $i$ is an artefact is thus borne out.
+
+\paragraph{The identity.} The step from~\eqref{eq:Gamma} to an attractive
+Einstein--Hilbert term requires the identity~\eqref{eq:identity} with $\cR$ the
+Ricci scalar in the convention in which $\cR>0$ on spheres. We verified this
+independently. We take a constant Poisson tensor, a generic polynomial
+background $T^a(x)$ with cubic terms, the frame as Hamiltonian vector fields,
+and the definitions~\eqref{eq:metric}. We then compute both sides
+of~\eqref{eq:identity} by an exact second-order Taylor expansion about rational
+points. The two sides agree to thirty digits at two independent points, with
+all four terms on the right non-zero. The opposite sign of $\cR$ is excluded.
+The constraint~\eqref{eq:divfree} is essential: a test with a conformally
+rescaled metric that violates it fails by a factor of three.
+
+\begin{proposition}
+Within the semi-classical one-loop approximation of \cite{steinacker_2023}, and
+for $\tilde T_\mu=0=\partial\rho$, the induced term is
+$+\int\sqrt{|G|}\,\cR/16\pi G_N$ with $G_N>0$: gravity is attractive.
+\end{proposition}
+
+The sign is fixed by the positivity of the transverse metric through
+$C_\Lambda^2>0$. There is no free parameter analogous to the non-minimal
+coupling $\zeta$ of Sakharov's mechanism \cite{kulangiev_2026a}.
+
+% ====================================================================
+\section{Stabilization of \texorpdfstring{$\cK$}{K} and signature}
+\label{sec:signature}
+% ====================================================================
+
+Since $\TTG$ is a full contraction of the torsion with three copies of the
+metric, it is a sum of squares in Euclidean signature, so $\TTG\geq0$. By the
+criterion below~\eqref{eq:potential}, the only minimum is then
+$m_\cK=0$: no extra dimensions and no induced gravity. This is noted in
+\cite{steinacker_2023}.
+
+In Lorentzian signature $\TTG$ can be negative. On the covariant FLRW
+background of \cite{steinacker_2023}, the torsion is
+$T^{\alpha\beta\mu}=-R^{-2}(\eta^{\alpha\mu}x^\beta-\eta^{\beta\mu}x^\alpha)$
+with $\gamma_{\mu\nu}=\sinh^{-2}\!\eta\;\eta_{\mu\nu}$ and
+$x\cdot x=-R^2\cosh^2\eta$. A short computation gives
+\begin{equation}
+  T^{\alpha\beta\mu}T_{\alpha\beta}{}^{\nu}\gamma_{\mu\nu}
+  =\frac{2}{R^4}\,\gamma_{\mu\nu}\big(\eta^{\mu\nu}x^2-x^\mu x^\nu\big)
+  =-\frac{6}{R^2}\coth^2\eta<0 .
+\end{equation}
+The sign comes entirely from $x^\mu$ being time-like. The extra dimensions are
+stabilized by torsion generated along the cosmic time direction. It is this
+time-like vector, not a time coordinate, that the mechanism requires.
+
+% ====================================================================
+\section{Drift of the Newton constant}
+\label{sec:gdot}
+% ====================================================================
+
+On the covariant background the effective metric and dilaton are
+$G_{\mu\nu}=\rho^2\gamma_{\mu\nu}$ with $\rho^2\propto\sinh^3\eta$
+\cite{steinacker_2023}. Computing the proper time and the scale factor gives,
+at late times,
+\begin{equation}
+  a=\tfrac32\,\tau ,\qquad H=\tau^{-1},\qquad \rho^2\propto a^2 .
+\end{equation}
+This is a coasting universe. (The relation is sometimes quoted as
+$a^2\approx\tfrac32 t$; the integration gives $a\approx\tfrac32 t$.) Since the
+physical Kaluza--Klein mass is $\rho^{-1}m_\cK$, eq.~\eqref{eq:Gamma} gives
+$G_N\propto\rho^2/m_\cK^2$. Two regimes are possible.
+
+If $m_\cK$ tracks its one-loop minimum,
+$m_\cK^2=-c_\cK^2\TTG/(2(2\pi)^4F_\cK^2)\propto a^{-2}$ \cite{steinacker_2023},
+then $G_N\propto a^4$ and $\dot G/G=4H$.
+
+Which regime applies is decided by the kinetic term
+$2(\cK_i\cK^i)(\partial m_\cK)^2$ that the matrix model provides for $m_\cK$
+\cite{steinacker_2023}. Linearizing the equation for $m_\cK$ about its minimum
+gives an effective mass
+$\mu^2=c_\cK^2\rho^{-2}|\TTG|/\big((2\pi)^4\cK_i\cK^i\big)$. With
+$|\TTG|=6/a^2$ and $H^2=9/(4a^2)$,
+\begin{equation}
+  \frac{\mu^2}{H^2}=\frac{8}{3(2\pi)^4}\,\frac{c_\cK^2\rho^{-2}}{\cK_i\cK^i}
+  \;\leq\;1.7\times10^{-3},
+\end{equation}
+where the inequality is the stiffness condition
+$c_\cK^2\rho^{-2}/\cK_i\cK^i\leq1$ assumed in \cite{steinacker_2023} to keep
+$G_N$ locally constant. The modulus $m_\cK$ is therefore ultralight and
+Hubble-frozen. It does not track the minimum, and the energetic argument for
+the stabilization of $\cK$ holds only if $m_\cK$ started close to it.
+
+With $m_\cK$ frozen, $G_N\propto\rho^2\propto a^2$ and $\dot G/G=2H$. For
+$H_0=70\,{\rm km\,s^{-1}Mpc^{-1}}$ this is
+$1.4\times10^{-10}\,{\rm yr}^{-1}$, against the lunar laser ranging value
+$\dot G/G=(7.1\pm7.6)\times10^{-14}\,{\rm yr}^{-1}$ \cite{hofmann_2018}. The
+excess is a factor of about $600$, or $1300$ in the tracking regime. Freezing
+$m_\cK$ does not help, because the dilaton alone carries the drift.
+
+% ====================================================================
+\section{Matter masses and the gauge coupling}
+\label{sec:matter}
+% ====================================================================
+
+Lunar laser ranging constrains a dimensionless combination of $G_N$ with the
+masses of the bodies and the atomic time standard, not $G_N$ in isolation. If
+all masses co-scaled with $\rho^{-1}m_\cK$, the drift of $G_N$ would be
+unobservable. We check whether they do.
+
+\paragraph{Fermion masses.} The fermionic part of the action is
+$\int\Omega\,\bar\Psi\big(i\Gamma_aE^{a\mu}\partial_\mu+m_\cK\lambda\big)\Psi$,
+where $m_\cK\lambda$ is an eigenvalue of the internal Dirac operator on $\cK$.
+This includes masses that arise from displacements of $\cK$ interpreted as
+Higgs condensates \cite{steinacker_zahn_2014,steinacker_zahn_2015}. Since the
+orthonormal frame of $G$ is $E/\rho$ and $\Omega=\sqrt{|G|}\rho^{-2}$, the
+physical mass is
+\begin{equation}
+  m_f=\lambda\,m_\cK/\rho ,
+\end{equation}
+which scales like the physical Kaluza--Klein mass. For such geometric masses
+$G_Nm_f^2$ is constant, and the escape route works.
+
+\paragraph{Gauge coupling.} The gauge kinetic term is
+$g^{-2}\int\Omega\,\gamma\gamma FF=g^{-2}\int\sqrt{|G|}\,\rho^2\,GGFF$, so
+\begin{equation}
+  g_{\rm YM}^2=g^2\rho^{-2},
+\end{equation}
+in agreement with the observation in \cite{steinacker_2009} that the density
+factor acts as a varying bare gauge coupling. With $\rho\propto a$ this gives
+$\dot\alpha/\alpha=-2H$.
+
+The proton mass is dominated by $\Lambda_{\rm QCD}=M\exp\!\big(-2\pi/(b_3\alpha_s(M))\big)$.
+Even with the matching scale $M\propto\rho^{-1}m_\cK$ co-scaling, the running
+of $\alpha_s\propto\rho^{-2}$ gives
+$d\ln(m_p/m_e)/d\ln a\approx-4\pi/(b_3\alpha_s(M))\approx-45$ for $b_3=7$ and
+$\alpha_s(M)\approx1/25$. This is an order-of-magnitude estimate. The
+gravitating bodies of lunar laser ranging are baryonic, so the escape route
+fails for them as well.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lccc}
+\toprule
+quantity & rate & $2\sigma$ uncertainty & excess \\
+\midrule
+$G_N m_f^2$, geometric masses & $0$ & --- & --- \\
+$\dot G/G$, $m_\cK$ frozen & $+2H$ & $1.5\times10^{-13}\,{\rm yr}^{-1}$ \cite{hofmann_2018} & $\sim6\times10^{2}$ \\
+$\dot\alpha/\alpha$ & $-2H$ & $2.2\times10^{-18}\,{\rm yr}^{-1}$ \cite{lange_2021} & $\sim6\times10^{7}$ \\
+$\dot\mu/\mu$, $\mu=m_p/m_e$ & $\approx-45H$ & $7.2\times10^{-17}\,{\rm yr}^{-1}$ \cite{lange_2021} & $\sim4\times10^{7}$ \\
+\bottomrule
+\end{tabular}
+\caption{Drift rates on the covariant background with $\rho\propto a$ and
+$m_\cK$ frozen, for $H_0=7.2\times10^{-11}\,{\rm yr}^{-1}$.}
+\label{tab:rates}
+\end{table}
+
+Table~\ref{tab:rates} shows that the decisive quantity is not $m_\cK$ but the
+dilaton. If $\rho$ were constant and $m_\cK$ frozen, then $G_N$, $\alpha$ and
+$\mu$ would all be constant. Viability requires
+$|d\ln\rho/d\ln a|\lesssim10^{-8}$.
+
+% ====================================================================
+\section{Basic branes and a constant dilaton}
+\label{sec:basic}
+% ====================================================================
+
+Consider a basic brane, $\cM^{3,1}\subset\mathbb{R}^{3,1}$ embedded by
+$y^a=T^a$, with Poisson tensor $\theta^{ab}(y)=\{y^a,y^b\}$ and symplectic form
+$\omega=\theta^{-1}$. In target coordinates the frame is $\theta$ itself,
+$\rho_\cM=1/|\Pf\theta|$, and
+$\det\gamma^{ab}=\det(\theta\eta\theta^{T})=-(\Pf\theta)^4$. Hence:
+
+\begin{lemma}
+On a basic brane, $\rho^2=|\Pf\theta^{ab}|$ and $\det G_{ab}=-1$ identically
+in target coordinates.
+\end{lemma}
+
+Basic branes are therefore unimodular, with the target volume $d^4y$ as their
+fixed volume element. A constant dilaton is the further condition that the
+symplectic volume coincide with it up to a constant, $\Pf\theta=$ const.
+
+Kinematically this is not restrictive. For example, the closed form with
+magnetic part $B=(0,0,b)$ and electric part $E=(ky^0,0,c)$ has
+$\Pf\omega=E\cdot B=bc$, constant, and its effective metric has
+$\cR=k^2/(2bc)\neq0$.
+
+Dynamically it is restrictive. For a homogeneous closed form $\omega(y^0)$,
+closure forces the magnetic part $B$ to be constant and leaves the electric
+part $E(y^0)$ free. We computed the classical equations of motion
+$\{y^b,\{y_b,y^a\}\}=0$ symbolically. Up to non-vanishing factors they reduce
+to
+\begin{equation}
+  |B|^2\,B\cdot E'=0,\qquad B\times\big((E\times E')\times B\big)=0 .
+\end{equation}
+The first equation makes $\Pf\omega=E\cdot B$ constant: the dynamics enforces
+a constant dilaton. The second requires $E\times E'\parallel B$. A non-zero
+multiple of $B$ would have to be orthogonal to $E$, contradicting
+$E\cdot B\neq0$, so $E\times E'=0$. Then $E'\parallel E$ and $E'\perp B$
+together give $E'=0$.
+
+\begin{proposition}
+Homogeneous classical basic-brane solutions have constant dilaton and constant
+$\theta$, hence flat effective metric.
+\end{proposition}
+
+In this sector, a constant dilaton comes with a static geometry. The expanding
+IKKT backgrounds known so far are the covariant ones, and on them the dilaton
+grows.
+
+% ====================================================================
+\section{Isotropy requires a running dilaton}
+\label{sec:nogo}
+% ====================================================================
+
+We now show that this is not a property of particular backgrounds.
+
+\begin{lemma}
+\label{lem:trace}
+For any frame satisfying~\eqref{eq:divfree}, the trace of the Weitzenb\"ock
+torsion is
+\begin{equation}
+  T^{\mu}{}_{\mu\kappa}=2\,\partial_\kappa\ln\rho .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $T^\mu{}_{\mu\kappa}=E_a{}^\mu(\partial_\mu\theta^a{}_\kappa
+-\partial_\kappa\theta^a{}_\mu)$. Jacobi's formula gives
+$E_a{}^\mu\partial_\kappa\theta^a{}_\mu=\partial_\kappa\ln\sqrt{|\gamma|}$.
+Differentiating $E_a{}^\mu\theta^a{}_\kappa=\delta^\mu_\kappa$ gives
+\[
+E_a{}^\mu\partial_\mu\theta^a{}_\kappa=-\theta^a{}_\kappa\,\partial_\mu E_a{}^\mu ,
+\]
+and~\eqref{eq:divfree} gives
+$\partial_\mu E_a{}^\mu=-E_a{}^\mu\partial_\mu\ln\rho_\cM$. Hence
+$T^\mu{}_{\mu\kappa}=\partial_\kappa\ln(\rho_\cM/\sqrt{|\gamma|})
+=\partial_\kappa\ln\rho^2$.
+\end{proof}
+
+We confirmed the lemma numerically on a generic polynomial background, where
+the ratio of the two sides is exactly $2$ in all components. A constant
+dilaton is therefore equivalent to vanishing vector torsion.
+
+A torsion tensor invariant under the isometries of a homogeneous and isotropic
+cosmology has only two independent components \cite{tsamparlis_1979}, a vector
+part and an axial part:
+\begin{equation}
+  T_{\lambda\mu\nu}=h\,(G_{\lambda\mu}u_\nu-G_{\lambda\nu}u_\mu)
+  +f\,\varepsilon_{\lambda\mu\nu\sigma}u^\sigma ,
+\label{eq:isotropic}
+\end{equation}
+with $u$ the cosmic four-velocity. Its trace is $3h\,u_\nu$, so by
+Lemma~\ref{lem:trace}, $h=-\tfrac23\,u^\kappa\partial_\kappa\ln\rho$. The full
+square~\eqref{eq:TTG} has no cross term and evaluates to
+\begin{equation}
+  \TTG=-6h^2+6f^2=-\frac83\Big(\frac{d\ln\rho}{d\tau}\Big)^2+6f^2 .
+\label{eq:TTGiso}
+\end{equation}
+
+\begin{proposition}
+\label{prop:nogo}
+Assume the one-loop effective action of \cite{steinacker_2023} at weak
+coupling, a frame satisfying~\eqref{eq:divfree}, and a torsion tensor
+invariant under homogeneous and isotropic cosmological symmetry. Then $\cK$ is
+stabilized, and an Einstein--Hilbert term is induced, only if
+\begin{equation}
+  \Big(\frac{d\ln\rho}{d\tau}\Big)^2>\frac94\,f^2 \geq 0 .
+\end{equation}
+In particular a constant dilaton is incompatible with the induced
+gravitational action under exact isotropy.
+\end{proposition}
+
+\begin{proof}
+Stabilization requires $\TTG<0$ by~\eqref{eq:potential}. Apply~\eqref{eq:TTGiso}.
+\end{proof}
+
+The covariant background illustrates this. With $\rho\propto a=\tfrac32\tau$
+one has $d\ln\rho/d\tau=H=3/(2a)$, and~\eqref{eq:TTGiso} with $f=0$ gives
+$\TTG=-6/a^2$. This is exactly the value obtained directly in
+Section~\ref{sec:signature}. The torsion that stabilizes the extra dimensions
+on that background is entirely the gradient of the dilaton.
+
+Proposition~\ref{prop:nogo} turns Table~\ref{tab:rates} from a property of
+one background into a property of the mechanism. Keeping
+$|\dot\alpha/\alpha|=2|\dot\rho/\rho|$ within the clock bound requires
+$|\TTG|\lesssim(10^{-8}H_0)^2$. With $1/G_N\propto c_\cK^4\rho^{-2}|\TTG|/F_\cK^2$
+at the minimum \cite{steinacker_2023}, the hierarchy factor
+$c_\cK^4\rho^{-2}/F_\cK^2$ would then have to exceed the value already needed
+on the covariant background by roughly $10^{16}$.
+
+% ====================================================================
+\section{Discussion}
+\label{sec:discussion}
+% ====================================================================
+
+The results combine into a single statement. In the one-loop IKKT mechanism the
+same structure that stabilizes the fuzzy extra dimensions, and hence produces
+the Einstein--Hilbert term, also drives the dilaton. The dilaton sets both
+$G_N$ and the gauge couplings, so the mechanism predicts drifts that atomic
+clocks exclude by many orders of magnitude, unless one of the assumptions of
+Proposition~\ref{prop:nogo} fails. There are three ways it can fail.
+
+\begin{enumerate}
+\item \emph{A different stabilization of $\cK$.} The proposition concerns the
+  one-loop potential~\eqref{eq:potential}, driven by $\TTG$. Fluxes, mass
+  terms, higher loops or non-perturbative effects could stabilize $\cK$
+  without a negative $\TTG$. A constant dilaton with purely axial torsion is
+  then not excluded.
+\item \emph{Statistical rather than exact isotropy.} The traceless, non-axial
+  part of the torsion excluded by~\eqref{eq:isotropic} can make $\TTG$
+  negative with constant dilaton, at the price of local anisotropy whose
+  stress must average out on cosmological scales. This has not been explored.
+\item \emph{Strong coupling}, where the one-loop potential is not reliable.
+\end{enumerate}
+
+A further remark concerns what the dilaton is. By~\eqref{eq:metric},
+$\rho^{-2}=\Omega/\sqrt{|G|}$ is the number of quantum cells of the matrix
+configuration per unit physical four-volume. A constant dilaton is an
+incompressible distribution of cells, and the basic branes of
+Section~\ref{sec:basic} realize it. That a medium producing gravity should be
+incompressible, so that the volume element is fixed and vacuum energy
+decouples, was proposed on independent grounds in \cite{kulangiev_2026b}.
+The present results locate the obstruction precisely. In the IKKT mechanism,
+expansion with exact isotropy and induced gravity are achieved by giving up
+incompressibility. A constant Planck scale in an expanding universe requires
+that the scale which fixes it not be carried by a time-dependent order
+parameter.
+
+\section*{Acknowledgments}
+
+Claude (Anthropic) was used as an editorial and computational tool during
+manuscript preparation, including the symbolic and numerical verification of
+the torsion identity, of Lemma~\ref{lem:trace}, of the basic-brane equations of
+motion and of the drift rates. The scripts are available from the author. All
+scientific content, equations, and interpretations are the author's own.
+
+\begin{thebibliography}{99}
+
+\bibitem{sakharov_1967}
+A.~D.~Sakharov,
+Vacuum quantum fluctuations in curved space and the theory of gravitation,
+Sov.\ Phys.\ Dokl.\ \textbf{12} (1968) 1040.
+
+\bibitem{visser_2002}
+M.~Visser,
+Sakharov's induced gravity: a modern perspective,
+Mod.\ Phys.\ Lett.\ A \textbf{17} (2002) 977.
+
+\bibitem{ikkt_1997}
+N.~Ishibashi, H.~Kawai, Y.~Kitazawa, and A.~Tsuchiya,
+A large-$N$ reduced model as superstring,
+Nucl.\ Phys.\ B \textbf{498} (1997) 467--491 [hep-th/9612115],
+\href{https://doi.org/10.1016/S0550-3213(97)00290-3}{doi:10.1016/S0550-3213(97)00290-3}.
+
+\bibitem{steinacker_2021}
+H.~C.~Steinacker,
+Gravity as a quantum effect on quantum space-time,
+arXiv:2110.03936.
+
+\bibitem{steinacker_2023}
+H.~C.~Steinacker,
+One-loop effective action and emergent gravity on quantum spaces in the IKKT
+matrix model,
+J.\ High Energy Phys.\ \textbf{05} (2023) 129 [arXiv:2303.08012].
+
+\bibitem{kumar_steinacker_2023}
+K.~Kumar and H.~C.~Steinacker,
+Modified Einstein equations from the 1-loop effective action of the IKKT
+model, arXiv:2312.01317.
+
+\bibitem{steinacker_2026}
+H.~C.~Steinacker,
+Modified gravity at large scales on quantum spacetime in the IKKT model,
+arXiv:2601.08031.
+
+\bibitem{fredenhagen_2021}
+S.~Fredenhagen and H.~C.~Steinacker,
+Exploring the gravity sector of emergent higher-spin gravity: effective action
+and a solution,
+J.\ High Energy Phys.\ \textbf{05} (2021) 183 [arXiv:2101.07297],
+\href{https://doi.org/10.1007/JHEP05(2021)183}{doi:10.1007/JHEP05(2021)183}.
+
+\bibitem{steinacker_2009}
+H.~Steinacker,
+Emergent gravity and noncommutative branes from Yang--Mills matrix models,
+Nucl.\ Phys.\ B \textbf{810} (2009) 1 [arXiv:0806.2032].
+
+\bibitem{steinacker_zahn_2014}
+H.~C.~Steinacker and J.~Zahn,
+An extended standard model and its Higgs geometry from the matrix model,
+Prog.\ Theor.\ Exp.\ Phys.\ \textbf{2014} (2014) 083B03.
+
+\bibitem{steinacker_zahn_2015}
+H.~C.~Steinacker and J.~Zahn,
+Self-intersecting fuzzy extra dimensions from squashed coadjoint orbits in
+$\mathcal{N}=4$ SYM and matrix models,
+J.\ High Energy Phys.\ \textbf{02} (2015) 027 [arXiv:1409.1440].
+
+\bibitem{tsamparlis_1979}
+M.~Tsamparlis,
+Cosmological principle and torsion,
+Phys.\ Lett.\ A \textbf{75} (1979) 27--28,
+\href{https://doi.org/10.1016/0375-9601(79)90265-2}{doi:10.1016/0375-9601(79)90265-2}.
+
+\bibitem{hofmann_2018}
+F.~Hofmann and J.~M\"uller,
+Relativistic tests with lunar laser ranging,
+Class.\ Quantum Grav.\ \textbf{35} (2018) 035015,
+\href{https://doi.org/10.1088/1361-6382/aa8f7a}{doi:10.1088/1361-6382/aa8f7a}.
+
+\bibitem{lange_2021}
+R.~Lange, N.~Huntemann, J.~M.~Rahm, C.~Sanner, H.~Shao, B.~Lipphardt,
+Chr.~Tamm, S.~Weyers, and E.~Peik,
+Improved limits for violations of local position invariance from atomic clock
+comparisons,
+Phys.\ Rev.\ Lett.\ \textbf{126} (2021) 011102 [arXiv:2010.06620].
+
+\bibitem{kulangiev_2026a}
+B.~B.~Kulangiev,
+The sign of the induced Newton constant is fixed by the scalar non-minimal
+coupling, Zenodo (2026),
+\href{https://doi.org/10.5281/zenodo.23349826}{doi:10.5281/zenodo.23349826}.
+
+\bibitem{kulangiev_2026b}
+B.~B.~Kulangiev,
+What a medium must be to produce gravity: mode counting, the induced Newton
+constant, and the decoupling of vacuum energy, Zenodo (2026),
+\href{https://doi.org/10.5281/zenodo.24406522}{doi:10.5281/zenodo.24406522}.
+
+\end{thebibliography}
+
+\end{document}

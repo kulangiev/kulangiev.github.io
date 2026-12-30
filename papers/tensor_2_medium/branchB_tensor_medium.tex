@@ -1,0 +1,420 @@
+\documentclass[12pt, a4paper]{article}
+
+\usepackage[margin=1.8cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{bm,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{float}
+
+\newcommand{\lP}{\ell_{\mathrm{P}}}
+\newcommand{\mP}{m_{\mathrm{P}}}
+\newcommand{\hb}{\hbar}
+
+\begin{document}
+
+\title{What a Medium Must Be to Produce Gravity:\\
+A Clock, a Rank-Two Order Parameter,\\
+and the Induced Newton Constant}
+\author{B. B. Kulangiev\\\small{Nahariya, Israel}}
+\date{December 2026}
+\maketitle
+
+\begin{abstract}
+\noindent
+We ask what structural properties a physical medium must possess if the gravitational field is to emerge from its collective excitations, and we derive the answer from the observational constraints rather than from any particular microscopic model. Four requirements emerge. The order parameter must be a symmetric rank-two tensor, because a scalar condensate carries only spin-zero branches and cannot reproduce the measured light-deflection parameter $\gamma = 1$, while an elastic medium with a displacement vector fares no better, its transverse modes carrying helicity $\pm1$ rather than $\pm2$. The medium must carry a clock. We take this to be a preferred frame, and we show that it need not be a background structure: in khronometric gravity the frame is the normalized gradient of a scalar, which is a phase gradient, and a phase has level surfaces, so a pregeometric substrate acquires a preferred time without acquiring a space. The third mode that such a frame introduces is then not an embarrassment but the Goldstone mode of the clock. The cost is that the low-energy action is no longer uniquely Einstein--Hilbert: the stress-tensor correlator acquires roughly eight independent structures rather than one, and seven coefficients must vanish. With a short-distance cutoff set by the medium, Sakharov's mechanism generates the Einstein--Hilbert term with $G = \kappa\,\xi^2 c^3/\hb$, and the sign of the induced coupling is fixed by the non-minimal coupling of the medium's scalars; in the spectral-triple realization that coupling is not free: the heat-kernel expansion fixes it at the conformal value $\zeta = 1/6$, where the scalar sector contributes nothing and the sign must come from elsewhere. Finally, if the medium is incompressible the volume element is fixed, the emergent theory is unimodular, and vacuum energy of any magnitude decouples identically. The obstacle we cannot remove is the percolation of Lorentz violation from the cutoff to the infrared. We state it at full strength and identify the one mechanism that could suppress it.
+\end{abstract}
+
+
+% ====================================================================
+\section{Introduction}
+\label{sec:intro}
+% ====================================================================
+
+Emergent-gravity programmes generally begin with a medium and ask what geometry its excitations experience. The acoustic-metric construction~\cite{unruh_1981,visser_1998,volovik_2003} shows that long-wavelength perturbations of a moving fluid propagate on an effective Lorentzian metric, and this observation has motivated a large literature in which spacetime is treated as a condensed phase of some underlying substrate.
+
+The construction is kinematic. It determines what geometry excitations \emph{see}, given the state of the medium; it does not determine the state of the medium given the matter distribution. That second step requires a field equation, and it is where such programmes have usually stopped short. A medium that reproduces the light cone need not reproduce the dynamics.
+
+Here we invert the usual order of argument. Rather than adopting a medium and asking what gravity it yields, we take the measured properties of gravity as constraints and ask what a medium must be in order to satisfy them. The constraints are few, sharp, and well established:
+\begin{itemize}
+\itemsep2pt
+\item the post-Newtonian deflection parameter $\gamma = 1$ to $2.3\times10^{-5}$~\cite{bertotti_2003};
+\item a Newtonian potential $\Phi \sim 1/r$ from localized sources;
+\item two propagating gravitational-wave polarizations;
+\item $|c_{\mathrm{GW}}/c_{\mathrm{EM}} - 1| \lesssim 10^{-15}$~\cite{abbott_2017};
+\item universality of free fall to $10^{-15}$~\cite{touboul_2022}.
+\end{itemize}
+
+Two assumptions are usually left unexamined in this kind of programme, and both are examined here. The first is that time is a dimension. The second is that the speed of light is a constant. Neither is a consequence of the measurements above; both are inherited from the framework in which those measurements are usually interpreted. We do not claim to derive their negations, but we do try to build a specification that does not presuppose them, and to say plainly where the price is paid.
+
+Sections~\ref{sec:spin}--\ref{sec:frame} show that these constraints force the order parameter to be a symmetric rank-two tensor, and that the dynamics admits a genuine choice between exact diffeomorphism invariance and a preferred frame. We argue for the frame, on the ground that it is the clock. Section~\ref{sec:sakharov} supplies the coefficient through Sakharov's mechanism and fixes the cutoff. Section~\ref{sec:unimodular} observes that incompressibility of the medium converts the result into unimodular gravity and decouples vacuum energy. Section~\ref{sec:open} states what remains, and the percolation problem is the largest item on that list.
+
+It is worth stating plainly what is and is not new here, since most of the ingredients are not. That a massless spin-two mediator is required for $\gamma = 1$ dates to the failure of scalar gravity and was settled by the Weinberg--Deser argument; that five tensor components reduce to two only through gauge redundancy is Fierz--Pauli; that a cutoff induces an Einstein--Hilbert term is Sakharov's; that unimodular gravity decouples vacuum energy is due to Anderson and Finkelstein and to Unruh; that $\Lambda$ is conjugate to the four-volume is Henneaux and Teitelboim's; that a preferred frame is carried by a hypersurface-orthogonal gradient is the khronometric construction of Blas, Pujol\`as and Sibiryakov. What this paper contributes is, first, the assembly of these into a single specification in which each requirement is traced to a measurement and the requirements are shown to be mutually consistent; second, the observation that the preferred frame required by a clock is a phase gradient and therefore does not reintroduce a background, so that the pregeometric conclusion survives the frame; and third, the argument that incompressibility of a medium and tracelessness of the helicity-two order parameter are the same condition, reached from unrelated directions, so that what appears in the unimodular literature as an unwelcome fiduciary structure is here a physical property of the substrate. The result is a synthesis with three new connections, not a new dynamical theory, and we have tried to keep the distinction visible.
+
+
+% ====================================================================
+\section{The Order Parameter Must Carry Rank Two}
+\label{sec:spin}
+% ====================================================================
+
+The deflection of light by a static mass is governed by $\gamma$, and $\gamma$ is a measurement of the helicity content of the field mediating the interaction. A massless spin-zero mediator gives $\gamma = 0$; a massless spin-two mediator gives $\gamma = 1$. The Cassini bound therefore excludes any theory in which the gravitational interaction is carried by a scalar, at the level of one part in $10^5$.
+
+This immediately constrains the medium, because the helicity content of the emergent field is fixed by the tensor structure of the order parameter.
+
+\paragraph{Single-component condensate.} A complex scalar order parameter $\psi = \sqrt{\rho}\,e^{iS/\hb}$ has exactly two excitation branches: an amplitude branch, generically gapped, and a phase branch, gapless by Goldstone's theorem. Both are spin-zero. The hydrodynamic velocity
+\begin{equation}
+    v_\mu = \frac{1}{m}\,\partial_\mu S
+\label{eq:vel}
+\end{equation}
+appears vectorial, but it is the gradient of a scalar and carries no helicity-two content. Any effective potential built from it is a scalar functional, and the resulting deflection is that of a scalar theory.
+
+It is worth stating the consequence explicitly, because a natural attempt to evade it fails in an instructive way. Suppose the emergent potential is quadratic in the flow, $\Phi_{\mathrm{eff}} = -\tfrac12 v^2$, as occurs when the density contribution to $g_{tt}$ cancels. Then $\Phi_{\mathrm{eff}} \sim 1/r$ requires $v \sim r^{-1/2}$. But $v = \nabla\sigma/m$ with $\sigma$ a scalar, and a localized source produces either $\sigma \sim 1/r$ (massless branch, giving $v \sim r^{-2}$) or an exponentially screened profile (gapped branch). Neither is $r^{-1/2}$: the required profile corresponds, through
+\begin{equation}
+    \nabla^2 \sigma \;\propto\; r^{-3/2},
+\label{eq:spacefilling}
+\end{equation}
+to a source filling all space rather than a localized one. A scalar medium cannot imitate helicity two by geometric arrangement of a scalar flow.
+
+\paragraph{Elastic medium.} A solid with displacement field $u_i$ has three modes: one longitudinal and two transverse. The count of transverse modes coincides with the graviton's two polarizations, and this coincidence has motivated elastic analogies of spacetime. It is nevertheless insufficient: the transverse modes of a vector field carry helicity $\pm1$, not $\pm2$. An elastic medium produces the mode content of electromagnetism, not of gravity.
+
+\paragraph{Tensor order parameter.} A symmetric rank-two field $A_{ij}$ decomposes as
+\begin{equation}
+    \underbrace{6}_{\text{symmetric}} \;-\; \underbrace{1}_{\text{trace}} \;-\; \underbrace{3}_{\text{longitudinal}} \;=\; 2 ,
+\label{eq:count}
+\end{equation}
+the transverse-traceless remainder carrying helicity $\pm2$. This is the minimal structure compatible with $\gamma = 1$. Superfluid $^3$He, whose order parameter $A_{\mu i}$ is a $3\times3$ complex matrix, possesses it; $^4$He, a single complex scalar, does not. That distinction is the reason analogue-gravity work on emergent tensor modes is carried out in $^3$He~\cite{volovik_2003}.
+
+One qualification is needed before the next section, because the argument above is often stated more strongly than it should be. The failure of the scalar condensate is a failure of \emph{helicity}, not of $\gamma$ alone. In a theory with a preferred frame the post-Newtonian parameter $\gamma$ returns to unity for a different reason, and the Cassini bound then has no purchase on the frame. What survives is the requirement that the graviton itself be helicity two, and that requirement is what Eq.~(\ref{eq:count}) supplies.
+
+
+% ====================================================================
+\section{The Medium Must Carry a Clock}
+\label{sec:frame}
+% ====================================================================
+
+The preceding section fixes the tensor structure of the order parameter. It does not fix the dynamics, and there the specification admits a genuine choice.
+
+\paragraph{Two options.} A theory may possess exact four-dimensional diffeomorphism invariance, or it may possess a preferred frame. The difference is not cosmetic.
+
+With exact diffeomorphism invariance the canonical count is $10-4-4=2$, and by the Weinberg--Deser argument a consistently self-coupled massless helicity-two field is general relativity~\cite{weinberg_1964,deser_1970}. The stress-tensor correlator $\langle T^{\mu\nu}T^{\rho\sigma}\rangle$ then has a \emph{single} independent tensor structure: with Lorentz invariance the only available covariants are $\eta_{\mu\nu}$ and the momentum $q_\mu$, and conservation together with tracelessness leaves one coefficient. The induced action is Einstein--Hilbert and $\gamma = 1$ follows with no freedom. There is nothing to tune.
+
+With a preferred frame the count is $3$---two tensor and one scalar---and the action is Einstein--Hilbert together with the aether couplings. A further covariant $u^\mu$ is available, the decomposition is by $SO(3)$ rather than $SO(3,1)$, and the number of independent structures rises to roughly eight: two tensor, two vector, four scalar. One of these is the Einstein--Hilbert term; the remaining seven are the aether couplings, and all seven are generated at the same order by the same loop. The obstruction is therefore not the smallness of corrections but their number. This is the strongest argument for the first option, and it is the argument that must be given up if the frame is retained.
+
+\paragraph{Why the frame is not a background.} The natural objection is that a preferred frame is a background, and a background is precisely what the relabelling argument excludes. The objection is wrong, and the reason is worth stating precisely.
+
+In khronometric gravity the frame is not an independent vector field. It is the normalized gradient of a scalar,
+\begin{equation}
+    u_\mu = \frac{\partial_\mu\varphi}
+                 {\sqrt{\partial_\nu\varphi\,\partial^\nu\varphi}} ,
+\label{eq:khronon}
+\end{equation}
+and hypersurface orthogonality---the condition distinguishing khronometric from general Einstein--aether---is automatic for a gradient, for the elementary reason that a phase has level surfaces~\cite{blas_2010}. Equation~(\ref{eq:khronon}) is a phase gradient. It is the same object as $\partial_\mu S/\hb$ in the Madelung form of the order parameter, and the same object that accumulates the clock.
+
+The frame is therefore a property of the state rather than of the space. It is defined dynamically, it disappears when the phase is trivial, and a pregeometric substrate can carry it without carrying a background. The exclusion argument of Sec.~\ref{sec:open}, correctly stated, excludes substrates that sit in a space; it does not exclude substrates that have a clock. This is the point at which the earlier versions of this work took a wrong turn. They assumed exact diffeomorphism invariance in order to avoid a preferred frame, and then argued that a preferred frame would force a background. The second step does not follow.
+
+\paragraph{The third mode.} If the frame is the clock, the extra scalar is not an embarrassment. It is the Goldstone mode of the clock: the mode that allows the clock to tick at different rates in different places. In a framework in which time is phase accumulation, a mode of exactly this kind is expected rather than tolerated.
+
+Three properties make it harmless at low energy. It does not violate the equivalence principle, because matter couples minimally to the metric and not to the frame, so universality of free fall is preserved at tree level. It does not shift the post-Newtonian deflection parameter: in Einstein--aether and khronometric gravity every PPN parameter agrees with general relativity except the preferred-frame ones, so that $\gamma = \beta = 1$ for any choice of couplings~\cite{jacobson_2008}. And it does not remove the rank-two requirement of Sec.~\ref{sec:spin}, because the frame is an additional structure rather than a replacement for the helicity-two field.
+
+What the frame costs, beyond uniqueness, is measured in three places. The preferred-frame parameters are bounded at $\alpha_1 \lesssim 10^{-4}$ and $\alpha_2 \lesssim 4\times 10^{-7}$, and the propagation speed of the tensor mode is bounded at $|c_{\mathrm{GW}}/c_{\mathrm{EM}}-1| \lesssim 10^{-15}$ by GW170817~\cite{abbott_2017}. The last is the sharpest, and it is the one that matters in what follows.
+
+\paragraph{The obstacle, stated at full strength.} Lorentz violation introduced at the cutoff does not stay at the cutoff. It reaches the infrared through loop corrections without suppression of the form $(E/\Lambda)^2$. Loop counting gives $\delta_{\mathrm{IR}} \sim 6.3\times10^{-3}$ after one loop, $4.0\times10^{-5}$ after two and $2.5\times10^{-7}$ after three~\cite{collins_2004}, and the general argument of Nicolis, Penco, Piazza and Rattazzi gives $\Delta c_s^2 \sim c_s^2$, that is, corrections that are $O(1)$ \emph{relative}, from assumptions that include neither Lorentz invariance nor anything about the field content~\cite{nicolis_2015}. The requirement is $10^{-15}$, and $10^{-32}$ from photon birefringence. The gap is roughly seven loop factors, and no mechanism in the construction supplies them.
+
+Both results are theorems about Lorentz-violating \emph{quantum field theory}. They assume a Lorentzian QFT with Lorentz-violating propagators and compute loop corrections within it. If time is a phase rather than a dimension, the ultraviolet object is not a QFT and the loop expansion is not the appropriate tool; the premises fail. That is a real loophole, and it is the same move this framework makes everywhere else. But it is not free. Having said that the theorem does not apply, one owes a replacement argument for why the frame is invisible in the infrared. The candidate is a strongly coupled ultraviolet fixed point with $O(1)$ anomalous dimensions, so that the Lorentz-invariant direction is an infrared attractor with $\Delta_{\mathrm{LV}} \gtrsim 5.7$~\cite{nielsen_1978}. That mechanism is not excluded by anything known, and it has no known realization.
+
+We therefore record the percolation problem as the central open question of the programme rather than as a technicality. The frame is affordable only if it can be made invisible below some scale, and that is a dynamical statement about a flow, not a symmetry statement about a Lagrangian.
+
+
+% ====================================================================
+\section{The Newton Constant from the Medium's Cutoff}
+\label{sec:sakharov}
+
+The preceding sections fix the form of the gravitational action but not its coefficient. That coefficient is supplied by the medium, through the mechanism identified by Sakharov~\cite{sakharov_1967}: integrating out fluctuations propagating on a curved background generates, among other terms, one proportional to the Ricci scalar. With an ultraviolet cutoff $\Lambda = 1/\xi$ set by the medium's microscopic scale, the one-loop effective action contains
+\begin{equation}
+    \Gamma \;\supset\; \frac{\Lambda^2}{32\pi^2}\left(\sum_i c_i\right)\int d^4x\,\sqrt{-g}\;R ,
+\label{eq:induced}
+\end{equation}
+where $c_i$ are heat-kernel coefficients depending on the spin and coupling of each fluctuating field, related to the quantities $S_i$ of Eq.~(\ref{eq:Svalues}) below by $c_i = S_i/6$. Comparison with $\mathcal{L}_{\mathrm{EH}} = R/(16\pi G)$ gives
+\begin{equation}
+    \frac{1}{16\pi G} \;=\; \frac{\Lambda^2}{32\pi^2}\sum_i c_i .
+\label{eq:Gmatch}
+\end{equation}
+
+Two features of~(\ref{eq:Gmatch}) require comment. The magnitude turns out to be the weaker of the two: it fixes $\xi$ once $G$ is measured, and nothing further. The sign is the stronger, and it is where the construction makes its sharpest demand on the substrate.
+
+\paragraph{What is to be summed.} The sum in~(\ref{eq:Gmatch}) does not run over the Standard Model. Sakharov's mechanism integrates out fields propagating \emph{on} a background metric in order to generate that metric's dynamics, whereas $A_{ij}$ \emph{is} the metric perturbation; integrating out the tensor mode to induce its own kinetic term would be circular. The fields to be integrated out are the medium's own excitations below the cutoff, about which we have so far assumed nothing. It is worth establishing first what the sum is sensitive to, and for that the Standard Model is the natural test case: it is the one field content that is completely known, so whatever indeterminacy survives there is not indeterminacy of ignorance.
+
+The same integration that produces~(\ref{eq:induced}) also produces the aether couplings of Sec.~\ref{sec:frame}. This is worth noting because it changes the status of those couplings. They are not free parameters of a fundamental Lagrangian; they are induced coefficients, computed from the medium's spectrum in the same way as $G$ itself. In particular they vanish if and only if the low-energy spectrum is Lorentz invariant, so that the question of whether the medium has a frame becomes a question about the spectrum rather than about the action.
+
+\paragraph{Sign.} The relevant heat-kernel coefficient is $a_2 \propto \mathrm{tr}\{6E+R\}$, with $E$ the endomorphism of the fluctuation operator~\cite{vassilevich_2003}. Writing $S \equiv \mathrm{tr}\{6E+R\}/R$ for each species, and using the effective action $W = \tfrac12\ln\det D$ for commuting fields, the contribution to $1/(16\pi G)$ is $+S$ for commuting statistics and $-S$ for anticommuting. The endomorphisms are $E = -\zeta R$ for a scalar of non-minimal coupling $\zeta$, $E = -\tfrac14 R$ for a Dirac spinor, and $E_{\mu\nu} = -R_{\mu\nu}$ for a gauge vector, giving
+\begin{equation}
+    S_{\mathrm{scalar}} = 1-6\zeta, \qquad
+    S_{\mathrm{Dirac}} = -2, \qquad
+    S_{\mathrm{vector}} = -2 ,
+\label{eq:Svalues}
+\end{equation}
+so that a minimally coupled real scalar contributes $+1$, a Dirac fermion $+2$---its negative $S$ reversed by anticommuting statistics---and a gauge vector together with its ghosts $-4$. The fermionic contribution is positive, not negative as is sometimes assumed; the sign of the induced coupling has a long history of confusion, reviewed in~\cite{visser_2002}.
+
+Applied to the Standard Model, these values very nearly cancel. Twelve gauge bosons give $-48$ and forty-five Weyl fermions give $+45$, so that the entire residue rests on the scalar sector, which contributes $4(1-6\zeta)$ for a Higgs doublet. Table~\ref{tab:zeta} collects the result.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\hline
+ & no $\nu_R$ & three $\nu_R$ \\
+\hline
+$\zeta = 0$ \;(minimal)     & $S = +1$ & $S = +4$ \\
+$\zeta = 1/12$              & $S = -1$ & $S = +2$ \\
+$\zeta = 1/6$ \;(conformal) & $S = -3$ & $S = \phantom{+}0$ \\
+\hline
+\end{tabular}
+\caption{The Standard Model residue $S$, and hence the sign of the induced Newton constant, as a function of the Higgs non-minimal coupling $\zeta$ and the number of right-handed neutrinos. The gauge and fermion contributions, $-48$ and $+45$, cancel to roughly one part in fifty, leaving the scalar sector decisive.}
+\label{tab:zeta}
+\end{table}
+
+The lesson is not that the Standard Model gives $G>0$ for some choices and $G<0$ for others, but that a field content known exactly, with no free parameters of any other kind, still fails to determine the sign of the induced coupling. The obstruction is a single continuous parameter. The neutrino count is an integer and at worst shifts $S$ by a few units; $\zeta$ is continuous and passes the residue through zero within the range ordinarily entertained, with a conformally coupled scalar contributing nothing at all. Whether gravity is attractive is decided, in this mechanism, by how the scalars couple to curvature.
+
+For the medium this sharpens the requirement considerably. It is not enough that the excitations below the cutoff be bosonic: a conformally coupled boson contributes exactly zero, and a boson with $\zeta > 1/6$ contributes with the wrong sign. What is required is
+\begin{equation}
+    \zeta \;<\; 1/6
+\label{eq:zetacond}
+\end{equation}
+for the modes that dominate the sum. This is a statement about how the medium's excitations couple to curvature, and it is not implied by anything established in Secs.~\ref{sec:spin}--\ref{sec:frame}, nor is it constrained by any measurement: $\zeta$ enters no observable of the low-energy theory. It is, in that sense, a stronger demand on the substrate than Eq.~(\ref{eq:xifix}) below, which merely converts a measured number into a length.
+
+It may not be an independent demand. A conformally coupled scalar is by construction insensitive to local rescalings of the metric, and hence to the local volume element; the medium considered here is required in Sec.~\ref{sec:unimodular} to be incompressible, which is a condition on precisely that element. Whether incompressibility of the medium forces $\zeta \neq 1/6$ for its own excitations, and with which sign, is a question we can pose but not answer here. We record~(\ref{eq:zetacond}) as a requirement, while noting that it may prove to be a consequence.
+
+One realization of the substrate does supply a value, and it converts~(\ref{eq:zetacond}) from a requirement into a consequence. If the medium is a spectral triple and the scalar is an inner fluctuation of the Dirac operator, the coefficient is fixed by the heat-kernel expansion of the spectral action rather than chosen. Chamseddine, Connes and Marcolli obtain, in Euclidean signature,
+\begin{equation}
+    \frac{f_0}{2\pi^2}\,a\,|D_\mu\varphi|^2
+    \;-\; \frac{f_0}{12\pi^2}\,a\,R\,|\varphi|^2 ,
+\label{eq:ncg}
+\end{equation}
+with $f_0 = f(0)$ and $a$ the trace over the finite geometry that normalizes the kinetic term~\cite{chamseddine_2007}. The symbol $R$ there denotes minus the scalar curvature $s$ \cite[Lemma 3.12, eq.~(3.35)]{chamseddine_2007}, so the curvature term is $+\tfrac{f_0}{12\pi^2}\,a\,s|\varphi|^2$ and the ratio to the kinetic term gives $\zeta = +1/6$: the conformal value. The value is not specific to the Standard Model finite space. Writing the spinor Lichnerowicz term as $-\alpha R$, the $a_4$ coefficient gives $\zeta = 2\alpha - \tfrac13$, and $\alpha = 1/4$ yields $1/6$; every scalar arising as an inner fluctuation inherits it, as derived in Ref.~\cite{kulangiev_2026}. The consequence for the sign is that the scalar sector drops out: $S_{\rm scalar} = 0$, and the Standard Model residue is $-3$ without right-handed neutrinos and exactly $0$ with the three the spectral model requires. The one realization that fixes $\zeta$ fixes it on the boundary of~(\ref{eq:zetacond}). Two remarks limit how much this decides. The spectral action is a plain trace postulated as the bare action, with no statistical sign, so its own Einstein--Hilbert coefficient is positive by construction and is not the Sakharov sum; what it supplies here is a value for $\zeta$, not for $S$. And since the sum should run over the medium's excitations rather than the Standard Model, a conformally coupled Higgs decoupling from the induced term is consistent with that view: whatever else is integrated out must supply the coefficient.
+
+\paragraph{Magnitude.} Whatever the detailed spectrum, Eq.~(\ref{eq:Gmatch}) fixes the parametric relation
+\begin{equation}
+    G \;=\; \kappa\,\frac{\xi^2 c^3}{\hb} ,
+    \qquad \kappa = \mathcal{O}(1) ,
+\label{eq:xifix}
+\end{equation}
+with $\kappa$ determined by the number and type of the medium's excitations below the cutoff. Matching the measured $G$ therefore places $\xi$ at the Planck length up to a factor of order unity. We do not fix $\kappa$, and the obstruction is not merely that a microscopic model is missing. The step from $a_2$ to $1/G$ runs through a quadratically divergent integral whose coefficient is a property of the regulator rather than of the field content. In dimensional regularization the quadratic divergence is absent altogether and no Einstein--Hilbert term is induced at this order~\cite{visser_2002}; a sharp proper-time cutoff at $t=\xi^2$ and a sharp momentum cutoff at $\Lambda = 1/\xi$ assign the induced vacuum energy coefficients differing by a factor of four, a discrepancy absorbable into the identification of $\xi$ with $1/\Lambda$ but not into any statement independent of it. The dimensionless combination $S$ is a heat-kernel invariant and is scheme independent; the numerical factor relating it to $\kappa$ is not. What plays the role of the regulator physically is the medium's own spectrum, so $\kappa$ is fixed only once that spectrum is, which is precisely what a microscopic model would supply and what we do not have. Equation~(\ref{eq:xifix}) is nonetheless not an independent postulate. It states that the gravitational coupling measures the medium's microscopic scale, and it is the one quantitative relation the construction imposes on the substrate.
+
+The two paragraphs stand in a useful asymmetry. The magnitude is underdetermined in a way that costs nothing: $\xi$ is fixed by matching $G$, and $\kappa$ affects only an order-unity factor in a length nobody can measure directly. The sign is underdetermined in a way that costs everything, and it is fixed by a parameter that no low-energy observation constrains. If the medium is to do work in this construction rather than merely be posited, Eq.~(\ref{eq:zetacond}) is where it must do it.
+
+
+% ====================================================================
+\section{Incompressibility, Unimodularity, and Vacuum Energy}
+\label{sec:unimodular}
+% ====================================================================
+
+The same one-loop integration that produces~(\ref{eq:induced}) produces a term of zeroth order in curvature,
+\begin{equation}
+    \Gamma \;\supset\; \frac{\Lambda^4}{32\pi^2}\int d^4x\,\sqrt{-g} ,
+\label{eq:ccterm}
+\end{equation}
+an induced vacuum energy density of order $\Lambda^4$. With $\Lambda$ of order the Planck scale, as Eq.~(\ref{eq:xifix}) requires up to the factor $\kappa$, this exceeds the observed dark-energy density by some $122$ orders of magnitude. The cosmological constant problem is thus inherited in its sharpest form, and it is inherited from the same integral that gave the correct $G$.
+
+There is, however, a structural property of the medium that removes it, and it is a property already required for another reason.
+
+Suppose the medium is incompressible, so that the volume element is fixed. In the effective description this is the statement $\sqrt{-g} = \text{const}$, and at linear order $\delta\sqrt{-g} = \tfrac12 h$, hence
+\begin{equation}
+    h^\mu{}_\mu = 0 .
+\label{eq:traceless}
+\end{equation}
+Equation~(\ref{eq:traceless}) is the tracelessness condition already imposed in Sec.~\ref{sec:spin} to isolate helicity $\pm2$. The two requirements coincide, having been reached from unrelated directions.
+
+A metric theory with fixed volume element is unimodular gravity~\cite{anderson_1971,unruh_1989}. Its field equations are the traceless part of Einstein's,
+\begin{equation}
+    R_{\mu\nu} - \tfrac14 g_{\mu\nu} R
+    = 8\pi G\left(T_{\mu\nu} - \tfrac14 g_{\mu\nu} T\right),
+\label{eq:unimodular}
+\end{equation}
+with the Bianchi identity implying that the quantity conventionally written as $\Lambda$ is a constant of integration rather than a coupling determined by the vacuum. The gauge group is not the full diffeomorphism group but the transverse diffeomorphisms together with Weyl rescalings, the WTDiff transformations~\cite{carballo_rubio_2022}; having the same dimension as the diffeomorphism group, it leaves the same two propagating modes, the residual freedom being a single global constant.
+
+The consequence for~(\ref{eq:ccterm}) is immediate. A vacuum energy contributes $T_{\mu\nu} = -\rho_{\mathrm{vac}}\,g_{\mu\nu}$, with trace $T = -4\rho_{\mathrm{vac}}$, so that
+\begin{equation}
+    T_{\mu\nu} - \tfrac14 g_{\mu\nu}T
+    = -\rho_{\mathrm{vac}}g_{\mu\nu} + \rho_{\mathrm{vac}}g_{\mu\nu}
+    = 0 .
+\label{eq:vaccancel}
+\end{equation}
+Vacuum energy of any magnitude sources nothing. The $122$ orders of magnitude do not enter the field equations, and the observed cosmological term is set by a boundary condition on the cosmological solution.
+
+The constant admits a mechanical reading. In the Henneaux--Teitelboim formulation $\Lambda/8\pi G$ is canonically conjugate to the four-volume $V=\int\sqrt{-g}\,d^4x$~\cite{henneaux_1989}, so for a medium of fixed content, in which $V$ is not a dynamical variable, $\Lambda$ is the momentum conjugate to a frozen coordinate: a constant of the motion rather than a coupling.
+
+Two remarks on how this section sits with the frame of Sec.~\ref{sec:frame}. First, the argument is independent of the frame: it uses only incompressibility, and unimodular versions of Ho\v{r}ava gravity exist, so a fixed volume element and a khronon are compatible. Second, the fixed volume element has a different status under the two options. With exact diffeomorphism invariance it is standardly described as a fiduciary background structure, and it is the feature that distinguishes the theory's gauge group from that of general relativity~\cite{carballo_rubio_2022}. With a frame it is simply the medium's own conserved density, and what appears as background structure in the metric description is a physical property of the substrate. We offer this as an interpretation of an established formal difference, not as a claim that the difference is absent.
+
+We are careful about what this does and does not accomplish. It explains why a large vacuum energy does not gravitate; it does not predict the observed value of $\Lambda$, which remains an integration constant to be fixed by observation. The improvement is that a single unexplained number replaces a cancellation of $122$ orders.
+
+It is worth recording that the two properties required here---a fixed volume element and the absence of thermodynamic control parameters---appear together in the one entry of the condensed-matter classification that is not realized in nature. The framid, the minimal state breaking only boosts, has $\langle T^{\mu\nu}\rangle \propto \eta^{\mu\nu}$ and hence $p = -\rho$ identically, and correspondingly admits no moduli space of homogeneous solutions and no conjugate pair $(p,V)$~\cite{nicolis_2015}. Incompressibility in the sense used above and the absence of thermodynamics in that sense are the same condition. Under unimodular field equations, which are traceless, a stress tensor proportional to the metric drops out identically: such a medium would be invisible to the gravity it induces, which is what is required if its rest frame is not to appear in the field equations. The authors of~\cite{nicolis_2015} ask whether the mechanism protecting the Lorentz invariance of $\langle T^{\mu\nu}\rangle$ in that state might bear on the cosmological constant. Unimodularity supplies one answer.
+
+
+% ====================================================================
+\section{What the Construction Requires, and What Remains}
+\label{sec:open}
+% ====================================================================
+
+The requirements accumulated above form a specification for the medium:
+\begin{enumerate}
+\itemsep2pt
+\item a symmetric rank-two order parameter, so that helicity $\pm2$ excitations exist at all;
+\item a clock, carried by a preferred frame that is a phase gradient, so that time is accumulation rather than a coordinate and a varying $c$ is a well-posed notion;
+\item incompressibility, so that the volume element is fixed, the order parameter is traceless, and vacuum energy decouples;
+\item a microscopic cutoff $\xi$ of order the Planck length, so that the induced Newton constant matches observation through Eq.~(\ref{eq:xifix});
+\item bosonic modes dominating the induced coefficient with $S > 0$, so that $G > 0$; by Eq.~(\ref{eq:Svalues}) this requires their non-minimal coupling to satisfy $\zeta < 1/6$, since a conformally coupled scalar contributes nothing and the requirement is not met by bosonic statistics alone. In the spectral-triple realization of the substrate $\zeta$ is not free: Eq.~(\ref{eq:ncg}) fixes it at $1/6$, exactly on the boundary, so the scalars contribute nothing and the condition must be met by other modes.
+\end{enumerate}
+
+Given these, the observational constraints listed in Sec.~\ref{sec:intro} are satisfied by construction rather than by adjustment: $\gamma = 1$ and $\beta = 1$ hold for any couplings in a theory with a frame, the Newtonian limit follows from the Einstein--Hilbert action, and universality of free fall follows from the fact that matter couples to the single emergent metric and not to the frame. What is \emph{not} satisfied by construction is $c_{\mathrm{GW}} = c_{\mathrm{EM}}$, and that is the subject of the first item below.
+
+\paragraph{Percolation.} This is the central open problem and it has been stated at full strength in Sec.~\ref{sec:frame}. Lorentz violation at the cutoff reaches the infrared without $(E/\Lambda)^2$ suppression, at a level that exceeds the GW170817 bound by many orders of magnitude. The construction is viable only if the frame becomes invisible below some scale, and the only mechanism on the table is a strongly coupled ultraviolet fixed point with $O(1)$ anomalous dimensions. Two questions have to be answered, and they are independent. Does such a fixed point exist in a pregeometric model? And does the Lorentz-invariant direction remain the attractor when the scalar sector is included, not only the tensor? The second is the sharper of the two, because the tensor sector can be made to flow to general relativity by construction while the scalar need not follow.
+
+\paragraph{Does $\lambda$ run?} The khronometric theory has three couplings, and after the observational bounds the surviving freedom is essentially $\lambda$, a one-parameter deformation of general relativity. Whether $\lambda$ is driven to zero or to one by the same flow that suppresses the frame decides whether the programme has a measurable prediction at all. This is a well-posed question in the low-energy effective theory and requires no ultraviolet model, which makes it the cheapest of the open items.
+
+\paragraph{Does the phase identification constrain the couplings?} If the frame is the gradient of the same phase that defines the clock, it is not an independent field. Hypersurface orthogonality is then automatic, which reduces four aether couplings to three. The open question is whether the identification with $S/\hb$ imposes a further relation, for instance by tying one combination to the normalization of the phase. If it does, the framework produces a relation that khronometric gravity does not already contain, and that would be a genuine prediction. If it does not, the frame is khronometric gravity and nothing more.
+
+\paragraph{A microscopic realization, and why it cannot be a substance in space.} We have not exhibited a physical system meeting requirements 1--3, but the specification is restrictive enough to exclude an entire class. Requirement 2 states that the frame is a phase gradient, and requirement 3 that the volume element is conserved. If the labels of material points are unphysical then the points carry no identities; if they carry no identities they have no positions; and if they have no positions there is no background space in which the medium resides. The substrate cannot be a substance situated in space---it must be the structure from which space emerges. Any ordinary condensed-matter candidate is thereby excluded: superfluid $^3$He, quantum spin liquids, and lattice fracton phases all possess the tensor structure or the gauge redundancy~\cite{pretko_2017}, but each sits in a background, and that background breaks the relabelling invariance. Such systems supply a kinematic analogy, not the dynamics. The exclusion can be sharpened from an argument into a citation. Nicolis, Penco, Piazza and Rattazzi classify the ways a Poincar\'e-invariant theory can break to the Euclidean group, and obtain eight patterns, four of them realized in nature~\cite{nicolis_2015}. Condensed matter is characterized there precisely as a state that spontaneously breaks boosts, so every entry in the classification breaks them. The required substrate is therefore not merely absent from the list of known media: every entry in the classification breaks boosts, and no such state can serve. What the enumeration does not do is reach the substrate itself, which is background-independent and so lies outside its domain. The gain is that it closes the condensed-matter class completely, rather than leaving it to the relabelling argument alone.
+
+Two further remarks narrow the target. First, in a purely relational structure the available data are relations between pairs of constituents, and a collection of pairwise relations is a symmetric matrix: an object of rank two by construction. The tensor order parameter of Sec.~\ref{sec:spin} is then not an additional assumption but what a relational structure already is, with the metric its continuum limit. Second, requirement 3---a conserved constituent count---distinguishes the specification from most background-independent programmes, in which constituents are created and annihilated. A structure with fixed constituent number and dynamics residing only in their relations is matrix-valued rather than field-theoretic. We record this as the direction the specification indicates, not as a realization: the outstanding difficulties of such programmes, Lorentzian signature and the emergence of four dimensions among them, are not addressed here.
+
+\paragraph{The value of $\Lambda$.} Unimodularity removes the discrepancy but leaves the observed value unexplained.
+
+\paragraph{Constancy of $c$.} The frame changes the status of this question, and it is worth being explicit because the earlier versions of this work reached the opposite conclusion. Under exact diffeomorphism invariance a spatially or temporally varying speed of light is not merely constrained but is not a well-defined notion, since a single light cone is shared by all excitations and any rescaling is absorbed into the choice of units. With a frame the notion is well defined: the phase gradient supplies a preferred time, and propagation speeds can be referred to it. What remains bounded is the present-day difference between the tensor and electromagnetic speeds, at $10^{-15}$~\cite{abbott_2017}, and the variation of $\xi$, which implies a variation of $G$ through~(\ref{eq:xifix}) bounded by lunar laser ranging at $|\dot G/G| \lesssim 10^{-13}\,\mathrm{yr}^{-1}$. A varying $c$ is therefore a prediction of this branch rather than an impossibility, and it is one of the few places where the two branches of the programme differ observably.
+
+
+% ====================================================================
+\section{Conclusion}
+% ====================================================================
+
+Taking the measured properties of gravity as the starting point and asking what medium could produce them yields a short and rigid list. The order parameter must be a symmetric rank-two tensor, because the graviton must carry helicity two and no arrangement of a scalar flow imitates it. The medium must carry a clock, and the clock must be a phase gradient rather than a background; we have argued that this is not a compromise but the natural reading, since a frame defined by a gradient has level surfaces and therefore supplies a foliation without supplying a space. The price of the clock is that the low-energy action is no longer unique: the stress-tensor correlator acquires seven coefficients that must vanish, and their suppression is the percolation problem, which we have not solved. The coefficient of the Einstein--Hilbert term is supplied by the medium's cutoff through Sakharov's mechanism, placing the cutoff at the Planck length up to a factor of order unity, subject to a condition on the field content that fixes the sign of the induced coupling; in the spectral-triple realization the scalar coupling is fixed at the conformal value $\zeta = 1/6$, so the scalars drop out of the sign and the condition falls on the remaining modes. If the medium is incompressible, the volume element is fixed, the emergent theory is unimodular, and vacuum energy of any magnitude decouples identically from the field equations; the tracelessness this requires is the same one that isolated helicity $\pm2$ at the outset.
+
+What has been established is a specification, not a model. The construction is consistent and its parts reinforce one another, and it is restrictive enough to exclude any substrate that is a substance situated in space: exact relabelling invariance deprives the constituents of positions, so the structure must be pregeometric, and the conservation of their number points toward a matrix-valued realization. The substrate satisfying the specification has not been exhibited, and until it is, the argument constrains emergent-gravity programmes rather than completing one. The one thing we would not now give up is the clock. A framework that questions whether time is a dimension cannot consistently forbid the foliation that a phase accumulator defines, and the earlier versions of this work did exactly that.
+
+
+% ====================================================================
+\section*{Acknowledgments}
+% ====================================================================
+
+Claude (Anthropic) was used as an editorial and computational tool during manuscript preparation, including symbolic verification of the heat-kernel coefficients. All scientific content, equations, and interpretations are the author's own.
+
+\begin{thebibliography}{26}
+
+\bibitem{unruh_1981}
+W.~G.~Unruh,
+Experimental black-hole evaporation?,
+Phys.\ Rev.\ Lett.\ \textbf{46}, 1351 (1981).
+
+\bibitem{visser_1998}
+M.~Visser,
+Acoustic black holes: horizons, ergospheres and Hawking radiation,
+Class.\ Quantum Grav.\ \textbf{15}, 1767 (1998).
+
+\bibitem{volovik_2003}
+G.~E.~Volovik,
+\emph{The Universe in a Helium Droplet}
+(Oxford University Press, 2003).
+
+\bibitem{bertotti_2003}
+B.~Bertotti, L.~Iess, and P.~Tortora,
+A test of general relativity using radio links with the Cassini spacecraft,
+Nature \textbf{425}, 374 (2003).
+
+\bibitem{abbott_2017}
+B.~P.~Abbott et al. (LIGO Scientific Collaboration and Virgo Collaboration),
+Gravitational waves and gamma-rays from a binary neutron star merger: GW170817 and GRB 170817A,
+Astrophys.\ J.\ Lett.\ \textbf{848}, L13 (2017).
+
+\bibitem{touboul_2022}
+P.~Touboul et al. (MICROSCOPE Collaboration),
+MICROSCOPE mission: final results of the test of the equivalence principle,
+Phys.\ Rev.\ Lett.\ \textbf{129}, 121102 (2022).
+
+\bibitem{weinberg_1964}
+S.~Weinberg,
+Photons and gravitons in $S$-matrix theory: derivation of charge conservation and equality of gravitational and inertial mass,
+Phys.\ Rev.\ \textbf{135}, B1049 (1964).
+
+\bibitem{deser_1970}
+S.~Deser,
+Self-interaction and gauge invariance,
+Gen.\ Relativ.\ Gravit.\ \textbf{1}, 9 (1970).
+
+\bibitem{sakharov_1967}
+A.~D.~Sakharov,
+Vacuum quantum fluctuations in curved space and the theory of gravitation,
+Sov.\ Phys.\ Dokl.\ \textbf{12}, 1040 (1968).
+
+\bibitem{vassilevich_2003}
+D.~V.~Vassilevich,
+Heat kernel expansion: user's manual,
+Phys.\ Rep.\ \textbf{388}, 279 (2003).
+
+\bibitem{visser_2002}
+M.~Visser,
+Sakharov's induced gravity: a modern perspective,
+Mod.\ Phys.\ Lett.\ A \textbf{17}, 977 (2002).
+
+\bibitem{nicolis_2015}
+A.~Nicolis, R.~Penco, F.~Piazza, and R.~Rattazzi,
+Zoology of condensed matter: framids, ordinary stuff, extra-ordinary stuff,
+J.\ High Energy Phys.\ \textbf{06} (2015) 155.
+
+\bibitem{carballo_rubio_2022}
+R.~Carballo-Rubio, L.~J.~Garay, and G.~Garc\'{\i}a-Moreno,
+Unimodular gravity vs general relativity: a status report,
+Class.\ Quantum Grav.\ \textbf{39}, 243001 (2022).
+
+\bibitem{henneaux_1989}
+M.~Henneaux and C.~Teitelboim,
+The cosmological constant and general covariance,
+Phys.\ Lett.\ B \textbf{222}, 195 (1989).
+
+\bibitem{anderson_1971}
+J.~L.~Anderson and D.~Finkelstein,
+Cosmological constant and fundamental length,
+Am.\ J.\ Phys.\ \textbf{39}, 901 (1971).
+
+\bibitem{unruh_1989}
+W.~G.~Unruh,
+Unimodular theory of canonical quantum gravity,
+Phys.\ Rev.\ D \textbf{40}, 1048 (1989).
+
+\bibitem{pretko_2017}
+M.~Pretko,
+Emergent gravity of fractons: Mach's principle revisited,
+Phys.\ Rev.\ D \textbf{96}, 024051 (2017).
+
+\bibitem{chamseddine_2007}
+A.~H.~Chamseddine, A.~Connes, and M.~Marcolli,
+Gravity and the standard model with neutrino mixing,
+Adv.\ Theor.\ Math.\ Phys.\ \textbf{11}, 991 (2007).
+
+\bibitem{kulangiev_2026}
+B.~B.~Kulangiev,
+The sign of the induced Newton constant is fixed by the scalar non-minimal coupling,
+Zenodo (2026), doi:\href{https://doi.org/10.5281/zenodo.23349826}{10.5281/zenodo.23349826}.
+
+\bibitem{jacobson_2008}
+T.~Jacobson,
+Einstein-aether gravity: a status report,
+Proc.\ Sci.\ QG-Ph (2007) 020 [arXiv:0801.1547].
+
+\bibitem{blas_2010}
+D.~Blas, O.~Pujol\`as, and S.~Sibiryakov,
+Models of non-relativistic quantum gravity: the good, the bad and the healthy,
+J.\ High Energy Phys.\ \textbf{04} (2011) 018.
+
+\bibitem{collins_2004}
+J.~Collins, A.~Perez, and D.~Sudarsky,
+Lorentz invariance violation and its role in quantum gravity phenomenology,
+in \emph{Approaches to Quantum Gravity} (Cambridge University Press, 2009)
+[arXiv:hep-th/0603002].
+
+\bibitem{nielsen_1978}
+H.~B.~Nielsen and M.~Ninomiya,
+Beta function in a non-covariant Yang--Mills theory,
+Nucl.\ Phys.\ B \textbf{141}, 153 (1978).
+
+\end{thebibliography}
+
+\end{document}

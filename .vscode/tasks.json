@@ -1,0 +1,19 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build LaTeX",
+            "type": "shell",
+            "command": "cmd",
+            "args": [
+                "/c",
+                "setlocal EnableDelayedExpansion && cd /d \"${fileDirname}\" && pdflatex -interaction=nonstopmode -synctex=1 \"${fileBasenameNoExtension}.tex\" && pdflatex -interaction=nonstopmode -synctex=1 \"${fileBasenameNoExtension}.tex\" && del /q \"${fileBasenameNoExtension}.aux\" \"${fileBasenameNoExtension}.bbl\" \"${fileBasenameNoExtension}.blg\" \"${fileBasenameNoExtension}.log\" \"${fileBasenameNoExtension}.out\" \"${fileBasenameNoExtension}.synctex.gz\" \"${fileBasenameNoExtension}.toc\" 2>nul"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        }
+    ]
+}
