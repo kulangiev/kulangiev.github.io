@@ -18,6 +18,42 @@ The horizon is open-ended. The work continues as long as it takes, and recogniti
 
 ---
 
+## Status update — December 2026
+
+This section takes precedence over older entries below, which were last revised in July 2026.
+
+**Direction.** The tensor-medium program is now the main line. The superfluid papers are its foundations.
+
+| ID | Title (abbreviated) | State |
+|---|---|---|
+| T1 | Sign of the induced Newton constant | Deposited 13 Oct 2026 |
+| T2 | What a medium must be to produce gravity | v6 deposited 19 Dec 2026 |
+| T3 | Running dilaton in the IKKT model | Deposited 20 Nov 2026 |
+| P1 | Light bending | v24 deposited. **γ = 1 from the inflow is superseded**; negative results stand |
+| P2 | Collective flow and G | v23 deposited. **Superseded in part** with P1 |
+| P3 | Cosmology | v22 deposited. Citations to retracted P4 removed; review dependence on P1 |
+| P4 | Static density no-go | Deposited 5 Aug 2026 with retraction notice |
+| P6 | Emergent time | v5 deposited 6 Aug 2026 |
+| P8 | Electromagnetism | v13 deposited 7 Aug 2026. Charge quantization withdrawn; review dependence on P1 |
+| P9 | Variable c | v5 deposited 8 Aug 2026. Solar-system argument depends on P1; review |
+| P13, P14 | No-go theorems | Deposited July 2026. Reword P13's statement that the flowing metric is exactly Schwarzschild |
+| P15 | Demixing | Deposited 21 Jul 2026. Register item D3 is answered in the paper: the charge is ΔN/a², not energy |
+
+### D7 — The inflow does not give γ = 1 in the relativistic fluid
+
+**Established:** 30 December 2026. Script: `papers/paper_1/flow_channel_consistency_check.py`.
+
+- The exact relativistic acoustic metric is (ρ/c_s)[η + (1 − c_s²/c²) u u]. At c_s = c, the program's background value, the flow term vanishes.
+- For c_s < c, with the Bernoulli density response kept, γ = (1 − c_s²/c²)/(3 − c_s²/c²). This tends to 1/3 as c_s → 0 and to 0 as c_s → c, and is never 1.
+- With P2's own depletion ε = −2U at α = −1, the papers' formulas give γ = −1. The depletion drops out of the time component but not the spatial part.
+- γ = 1 is recovered only if the density is held uniform by hand and c_s < c.
+
+**Consequence.** P7 and Drop 2, which aimed to sustain the inflow, lose their motivation and should be reconsidered.
+
+**Next actions:** new versions of P1 and P2 with a notice; review P3, P8, P9 and P13 for dependence on the inflow.
+
+---
+
 ## Program statement
 
 The vacuum is a deterministic relativistic superfluid described by a complex order parameter ψ(x,t) obeying a logarithmic Klein-Gordon equation. Spacetime, gravity, electromagnetism, mass, charge, and time emerge as hydrodynamic consequences of this substrate. The methodological commitments are:

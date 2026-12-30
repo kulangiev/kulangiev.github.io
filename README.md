@@ -1,15 +1,38 @@
 # kulangiev.github.io
 
-Personal research portfolio for B. B. Kulangiev's work on hydrodynamic deterministic foundations of physics.
+Papers, simulation code and website for B. B. Kulangiev's research on emergent gravity: <https://kulangiev.github.io>
 
-## Overarching Aim
-Develop hydrodynamic deterministic foundations of physics, deriving all of quantum mechanics (QM), gravity, and electromagnetism (EM) from underlying deterministic fluid dynamics.
+## Current work: tensor medium
 
-## Repository Structure
-- `index.html`: Main portfolio website
-- `README.md`: Project overview and repository guide
-- `AGENTS.md`: Instructions for AI coding assistants and contributor conventions
-- `program_roadmap.md`: Research plan and development roadmap
-- `papers/`: LaTeX papers and Python simulation scripts
+| Paper | Folder | DOI |
+|---|---|---|
+| What a medium must be to produce gravity | `papers/tensor_2_medium` | [10.5281/zenodo.21908863](https://doi.org/10.5281/zenodo.21908863) |
+| Sign of the induced Newton constant | `papers/tensor_1_induced_G` | [10.5281/zenodo.23349825](https://doi.org/10.5281/zenodo.23349825) |
+| Running dilaton in the IKKT matrix model | `papers/tensor_3_ikkt` | [10.5281/zenodo.24406980](https://doi.org/10.5281/zenodo.24406980) |
 
-See [AGENTS.md](AGENTS.md) for detailed project conventions and common tasks.
+## Foundations: logarithmic superfluid vacuum
+
+| Paper | Subject | Status | DOI |
+|---|---|---|---|
+| 0 | Hubble constant from Ω_γ = α² | Published | [zenodo.20356700](https://doi.org/10.5281/zenodo.20356700) |
+| 1 | Light bending | Superseded in part | [zenodo.20357104](https://doi.org/10.5281/zenodo.20357104) |
+| 2 | Newton constant from collective flow | Superseded in part | [zenodo.20357342](https://doi.org/10.5281/zenodo.20357342) |
+| 3 | Cosmology | Published, needs review | [zenodo.20358114](https://doi.org/10.5281/zenodo.20358114) |
+| 4 | Static density no-go theorems | Published | [zenodo.20358340](https://doi.org/10.5281/zenodo.20358340) |
+| 5 | Planck scale | Published | [zenodo.20358482](https://doi.org/10.5281/zenodo.20358482) |
+| 6 | Emergent time | Published | [zenodo.20358744](https://doi.org/10.5281/zenodo.20358744) |
+| 8 | Electromagnetism | Published, needs review | [zenodo.20358787](https://doi.org/10.5281/zenodo.20358787) |
+| 9 | Variable speed of light | Published, needs review | [zenodo.21326847](https://doi.org/10.5281/zenodo.21326847) |
+| 13 | Single-field no-go theorem | Published | [zenodo.21346195](https://doi.org/10.5281/zenodo.21346195) |
+| 14 | Scalar-companion no-go theorem | Published | [zenodo.21461498](https://doi.org/10.5281/zenodo.21461498) |
+| 15 | Two-component demixing | Published | [zenodo.21478683](https://doi.org/10.5281/zenodo.21478683) |
+
+Papers 7 and 10–12 are early drafts. Paper N is in `papers/paper_N`.
+
+## Other files
+
+- `index.html`, `changelog.html`, `style.css`: the website
+- `program_roadmap.md`: research plan
+- `AGENTS.md`: conventions for AI assistants and contributors
+
+Each paper folder holds the current LaTeX source with its scripts and figures. Compiled PDFs are on Zenodo.

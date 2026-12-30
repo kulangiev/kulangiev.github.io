@@ -4,303 +4,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>B. B. Kulangiev — Logarithmic Superfluid Vacuum Research Program</title>
+  <title>B. B. Kulangiev — Emergent Gravity Research Program</title>
   <meta name="description"
-    content="Research program on emergent gravity and cosmology from the logarithmic superfluid vacuum framework.">
+    content="Research program on emergent gravity: what a physical medium must be to produce it, and what a superfluid vacuum cannot do.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400&display=swap"
     rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #faf9f7;
-      --text: #1a1a1a;
-      --text-secondary: #555;
-      --accent: #8b2500;
-      --accent-light: #c4522a;
-      --border: #ddd;
-      --card-bg: #fff;
-      --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-      --tag-gravity: #1a5276;
-      --tag-cosmo: #6c3483;
-      --tag-em: #b7950b;
-      --tag-qm: #117864;
-      --tag-predict: #922b21;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Crimson Pro', Georgia, serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      font-size: 18px;
-    }
-
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Header */
-    header {
-      padding: 60px 0 40px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    header h1 {
-      font-size: 28px;
-      font-weight: 600;
-      letter-spacing: -0.5px;
-      margin-bottom: 6px;
-    }
-
-    header .location {
-      color: var(--text-secondary);
-      font-size: 16px;
-      font-style: italic;
-    }
-
-    header .tagline {
-      margin-top: 20px;
-      font-size: 19px;
-      line-height: 1.6;
-      color: var(--text);
-    }
-
-    /* Navigation */
-    nav {
-      padding: 16px 0;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      gap: 28px;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 400;
-      letter-spacing: 0.3px;
-    }
-
-    nav a:hover {
-      text-decoration: underline;
-    }
-
-    /* Sections */
-    section {
-      padding: 40px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    section:last-of-type {
-      border-bottom: none;
-    }
-
-    h2 {
-      font-size: 22px;
-      font-weight: 600;
-      margin-bottom: 20px;
-      color: var(--accent);
-      letter-spacing: -0.3px;
-    }
-
-    h3 {
-      font-size: 17px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    /* Paper cards */
-    .paper {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      padding: 18px 22px;
-      margin-bottom: 14px;
-      transition: box-shadow 0.2s;
-    }
-
-    .paper:hover {
-      box-shadow: var(--card-shadow);
-    }
-
-    .paper-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .paper-id {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .paper-title {
-      font-size: 17px;
-      font-weight: 600;
-      line-height: 1.4;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    .paper-title a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .paper-title a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-    }
-
-    .paper-meta {
-      font-size: 14px;
-      color: var(--text-secondary);
-      margin-bottom: 8px;
-    }
-
-    .paper-desc {
-      font-size: 15px;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-
-    .tag {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 3px;
-      color: #fff;
-      margin-right: 4px;
-    }
-
-    .tag-gravity {
-      background: var(--tag-gravity);
-    }
-
-    .tag-cosmo {
-      background: var(--tag-cosmo);
-    }
-
-    .tag-em {
-      background: var(--tag-em);
-    }
-
-    .tag-qm {
-      background: var(--tag-qm);
-    }
-
-    .tag-predict {
-      background: var(--tag-predict);
-    }
-
-    .status {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 3px;
-      margin-left: 6px;
-    }
-
-    .status-review {
-      background: #fdebd0;
-      color: #935116;
-    }
-
-    .status-published {
-      background: #d5f5e3;
-      color: #1e8449;
-    }
-
-    .status-submitted {
-      background: #d6eaf8;
-      color: #1f618d;
-    }
-
-    /* Key results */
-    .results-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    @media (max-width: 600px) {
-      .results-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .result-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      padding: 16px;
-    }
-
-    .result-card .equation {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 14px;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-
-    .result-card .label {
-      font-size: 14px;
-      color: var(--text-secondary);
-    }
-
-    /* Contact */
-    .contact-line {
-      font-size: 16px;
-      margin-bottom: 6px;
-    }
-
-    .contact-line a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .contact-line a:hover {
-      text-decoration: underline;
-    }
-
-    /* Footer */
-    footer {
-      padding: 30px 0;
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-
-    /* Equation block */
-    .eq-highlight {
-      background: #f5f0eb;
-      border-left: 3px solid var(--accent);
-      padding: 14px 20px;
-      margin: 20px 0;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 15px;
-      color: var(--text);
-      overflow-x: auto;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -309,61 +22,274 @@
 
     <header>
       <h1>B. B. Kulangiev</h1>
-      <div class="location">Independent Researcher · Haifa, Israel</div>
+      <div class="location">Independent Researcher · Nahariya, Israel</div>
       <p class="tagline">
-        Developing a multi-paper framework for emergent gravity and cosmology
-        from the relativistic logarithmic superfluid vacuum. The vacuum condensate's Madelung
-        hydrodynamics provides a unified starting point for the Schwarzschild metric, the Planck
-        scale, and dark energy from a single wave equation.
+        What must a physical medium be for gravity to emerge from it? Current work derives the requirements from
+        observation: a rank-two order parameter, a clock, and a Newton constant induced at the Planck scale. It grew
+        out of an earlier program on the logarithmic superfluid vacuum, whose no-go theorems showed why a scalar
+        condensate is not enough.
       </p>
     </header>
 
     <nav>
-      <a href="#papers">Papers</a>
       <a href="#results">Key Results</a>
+      <a href="#papers">Current Papers</a>
+      <a href="#foundations">Foundations</a>
       <a href="#predictions">Testable Predictions</a>
+      <a href="changelog.html">Changelog</a>
       <a href="#contact">Contact</a>
     </nav>
 
-    <!-- ============================================================ -->
     <section id="results">
       <h2>Key Results</h2>
 
       <div class="results-grid">
         <div class="result-card">
-          <div class="equation">γ = 1 (PPN)</div>
-          <div class="label">The Painlevé–Gullstrand acoustic metric yields γ = 1, Cassini-consistent — given the PG
-            inflow profile, whose collective origin remains an open problem.</div>
+          <div class="equation">6 − 1 − 3 = 2</div>
+          <div class="label">A symmetric rank-two order parameter is the minimal structure that leaves the graviton's two polarizations. Scalar condensates and elastic media do not have it (Tensor 2).</div>
         </div>
         <div class="result-card">
-          <div class="equation">G ~ c²/(ξ²ρ₀)</div>
-          <div class="label">Gravitational constant emerges from vacuum stiffness. With the natural-packing
-            assumption, self-consistency fixes ξ ~ ℓ_P, ρ₀ ~ Planck density.</div>
+          <div class="equation">ζ &lt; 1/6</div>
+          <div class="label">For the known Standard Model fields, the sign of the induced Newton constant depends on how the Higgs couples to curvature. Scalars push it toward attraction only below the conformal value (Tensor 1).</div>
+        </div>
+        <div class="result-card">
+          <div class="equation">T<sub>μν</sub> − ¼g<sub>μν</sub>T = 0</div>
+          <div class="label">In an incompressible medium, uniform vacuum energy of any size drops out of the field equations. The observed value of Λ remains unexplained (Tensor 2).</div>
+        </div>
+        <div class="result-card">
+          <div class="equation">∂<sub>τ</sub> ln ρ ≠ 0</div>
+          <div class="label">Isotropic cosmology in the IKKT matrix model needs a running dilaton, which conflicts with atomic-clock bounds on the fine-structure constant (Tensor 3).</div>
+        </div>
+        <div class="result-card">
+          <div class="equation">No-go (P4, P13–15)</div>
+          <div class="label">Static density cannot source gravity. A single superfluid field gives electromagnetism but not gravity, no linearly coupled scalar companion repairs it, and a two-component vacuum gives demixing, not gravity.</div>
         </div>
         <div class="result-card">
           <div class="equation">w = −1</div>
-          <div class="label">Dark energy as native vacuum pressure — the exact ratio w = P/ε at the
-            potential extremum, independent of the coupling. The sound-speed pole pins it into a genuine,
-            constant cosmological constant.</div>
-        </div>
-        <div class="result-card">
-          <div class="equation">Q = ne</div>
-          <div class="label">Charge quantized by vortex topology; Maxwell's equations from gauging the
-            condensate. Both fields propagate at c.</div>
-        </div>
-        <div class="result-card">
-          <div class="equation">No-go (P13–15)</div>
-          <div class="label">Three theorems bound where mechanical gravity can come from: a single field
-            gives electromagnetism, not gravity; no linearly coupled scalar companion repairs it; and a
-            two-component relative sector yields a real long-range force that is critical demixing, not
-            gravity. The exclusion map is the program's sharpest structural result.</div>
+          <div class="label">In the superfluid model, dark energy is the vacuum's own pressure: P/ε = −1 at the potential extremum, independent of the coupling (Paper 3).</div>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================ -->
     <section id="papers">
-      <h2>Papers</h2>
+      <h2>Current Papers: Tensor Medium</h2>
+
+      <div class="paper" id="tensor2">
+        <div class="paper-header">
+          <div>
+            <div class="paper-title">
+              <a href="https://doi.org/10.5281/zenodo.21908863" target="_blank">
+                What a Medium Must Be to Produce Gravity: A Clock, a Rank-Two Order Parameter, and the Induced Newton Constant
+              </a>
+            </div>
+            <div class="paper-meta">
+              <span class="tag tag-gravity">gravity</span>
+              <span class="status status-published">Zenodo</span>
+            </div>
+          </div>
+          <div class="paper-id">Tensor 2</div>
+        </div>
+        <div class="paper-desc">
+          Starts from the measured properties of gravity and asks what any medium would need in order to produce them: a symmetric rank-two order parameter, a clock given by a phase gradient, a Planck-scale cutoff, and incompressibility, which makes vacuum energy drop out of the field equations. The result is a specification, not yet a model. The central open problem is that Lorentz violation at the cutoff reaches low energies without suppression.
+        </div>
+      </div>
+
+      <div class="paper" id="tensor1">
+        <div class="paper-header">
+          <div>
+            <div class="paper-title">
+              <a href="https://doi.org/10.5281/zenodo.23349825" target="_blank">
+                The Sign of the Induced Newton Constant Is Fixed by the Scalar Non-Minimal Coupling
+              </a>
+            </div>
+            <div class="paper-meta">
+              <span class="tag tag-gravity">gravity</span>
+              <span class="tag tag-qm">quantum</span>
+              <span class="status status-published">Zenodo</span>
+            </div>
+          </div>
+          <div class="paper-id">Tensor 1</div>
+        </div>
+        <div class="paper-desc">
+          In Sakharov's induced gravity, the Standard Model's gauge (−48) and fermion (+45) contributions nearly cancel, so the Higgs curvature coupling ζ decides whether the induced coupling is attractive. The Chamseddine–Connes spectral action fixes ζ at the conformal value 1/6, exactly where the scalar contribution vanishes.
+        </div>
+      </div>
+
+      <div class="paper" id="tensor3">
+        <div class="paper-header">
+          <div>
+            <div class="paper-title">
+              <a href="https://doi.org/10.5281/zenodo.24406980" target="_blank">
+                A Running Dilaton Is Required for One-Loop Induced Gravity in the IKKT Matrix Model
+              </a>
+            </div>
+            <div class="paper-meta">
+              <span class="tag tag-gravity">gravity</span>
+              <span class="tag tag-cosmo">cosmology</span>
+              <span class="status status-published">Zenodo</span>
+            </div>
+          </div>
+          <div class="paper-id">Tensor 3</div>
+        </div>
+        <div class="paper-desc">
+          In an exactly isotropic cosmology, the one-loop mechanism that induces the Einstein–Hilbert term needs a time-dependent dilaton. The same dilaton sets the gauge coupling, so the fine-structure constant would drift about 10⁷ times faster than atomic clocks allow. The assumptions that could evade this are listed.
+        </div>
+      </div>
+    </section>
+
+    <section id="foundations">
+      <h2>Foundations: The Superfluid Vacuum</h2>
+      <p class="section-intro" id="combined">
+        This earlier program modelled the vacuum as a relativistic logarithmic superfluid. The no-go papers come first,
+        because they are what led to the tensor-medium work.
+      </p>
+
+      <div class="paper" id="paper4">
+        <div class="paper-header">
+          <div>
+            <div class="paper-title">
+              <a href="https://doi.org/10.5281/zenodo.20358340" target="_blank">
+                The Static Density Channel Cannot Source Gravity: Four No-Go Theorems
+              </a>
+            </div>
+            <div class="paper-meta">
+              <span class="tag tag-gravity">gravity</span>
+              <span class="status status-published">Zenodo</span>
+            </div>
+          </div>
+          <div class="paper-id">Paper 4</div>
+        </div>
+        <div class="paper-desc">
+          Retracts and replaces the earlier frozen-vacuum dark-matter proposal at this DOI. The conformal prefactor
+          Ω² = ρ/c_s, derived from the determinant identity, kills the first-order potential the earlier version read
+          off
+          the metric. Four theorems then close the static density channel entirely: induced response is Keplerian, no
+          barotropic EOS gives γ = 1, the potential vanishes and reverses at α = −1, and static wells are diverging
+          lenses.
+        </div>
+      </div>
+
+      <div class="paper" id="paper13">
+        <div class="paper-header">
+          <div>
+            <div class="paper-title">
+              <a href="https://doi.org/10.5281/zenodo.21346195" target="_blank">
+                Electromagnetism but Not Gravity: A Helmholtz–Gap No-Go Theorem for Single-Component Superfluid Vacuum
+                Models
+              </a>
+            </div>
+            <div class="paper-meta">
+              <span class="tag tag-em">electromagnetism</span>
+              <span class="status status-published">Zenodo</span>
+            </div>
+          </div>
+          <div class="paper-id">Paper 13</div>
+        </div>
+        <div class="paper-desc">
+          A single-component logarithmic superfluid vacuum cannot mechanically source the
+          Painlevé–Gullstrand inflow that such models rely on for gravity. Three arguments converge: a continuity/multipole bound (localized
+          sources give r⁻² or steeper, never r⁻¹ᐟ²), a gapped amplitude branch (Yukawa healing at
+          the Planck scale), and a Helmholtz argument — the gapless sector is divergence-free
+          circulation, i.e. electromagnetism. The transient loophole is closed numerically. Prescription:
+          gravity requires a second gapless compressible field.
+        </div>
+      </div>
+
+      <div class="paper" id="paper14">
+        <div class="paper-header">
+          <div>
+            <div class="paper-title">
+              <a href="https://doi.org/10.5281/zenodo.21461498" target="_blank">
+                No Scalar Companion: A Second No-Go Theorem for Mechanically Sourced Gravity in Logarithmic Superfluid
+                Vacuum
+              </a>
+            </div>
+            <div class="paper-meta">
+              <span class="tag tag-gravity">gravity</span>
+              <span class="status status-published">Zenodo</span>
+            </div>
+          </div>
+          <div class="paper-id">Paper 14</div>
+        </div>
+        <div class="paper-desc">
+          No linearly coupled scalar companion repairs the single-field gap. Density coupling breaks
+          the equivalence principle exactly (scale anomaly); energy coupling gives γ = 1 but a
+          parameter-free background instability, |c_B²|/c² = π(m_P/m_B)²; derivative coupling decouples
+          from static matter; conversion coupling is Josephson-locked, r_max ~ ℓ_P²/r_s. One mechanism:
+          the Planck-dense background turns every linear coupling against its purpose.
+        </div>
+      </div>
+
+      <div class="paper" id="paper15">
+        <div class="paper-header">
+          <div>
+            <div class="paper-title">
+              <a href="https://doi.org/10.5281/zenodo.21478683" target="_blank">
+                Critical Demixing as a False Gravity: the Relative Sector of a Two-Component Logarithmic Superfluid
+                Vacuum
+              </a>
+            </div>
+            <div class="paper-meta">
+              <span class="tag tag-gravity">gravity</span>
+              <span class="status status-published">Zenodo</span>
+            </div>
+          </div>
+          <div class="paper-id">Paper 15</div>
+        </div>
+        <div class="paper-desc">
+          An internal doublet's relative sector mediates the first mechanically generated universal
+          long-range attraction in the program — exactly solvable, GPU-confirmed, and identified as the
+          critical precursor of phase separation. Like-polarized matter attracts (1/d); an ensemble-inversion
+          theorem fixes the signs. Excluded as gravity twice: charge ∝ ΔN/a² (not energy) and the MICROSCOPE
+          bound, ~14 orders. Survives as a sub-gravitational fifth-force window.
+        </div>
+      </div>
+
+      <div class="paper" id="paper1">
+        <div class="paper-header">
+          <div>
+            <div class="paper-title">
+              <a href="https://doi.org/10.5281/zenodo.20357104" target="_blank">
+                Conditions for Emergent Gravitational Light Bending from a Logarithmic Superfluid Vacuum
+              </a>
+            </div>
+            <div class="paper-meta">
+              <span class="tag tag-gravity">gravity</span>
+              <span class="status status-published">Zenodo, Qeios Preprint</span> · <a
+                href="https://doi.org/10.32388/OWEUNJ.7" target="_blank">Qeios link</a>
+              <span class="status status-superseded">superseded in part</span>
+            </div>
+          </div>
+          <div class="paper-id">Paper 1</div>
+        </div>
+        <div class="paper-desc">
+          Shows that a real scalar field gives γ = 0 (the kinematic trap), and that the static density channel of a superfluid vacuum gives γ = 1 for no equation of state. It then proposed that a Painlevé–Gullstrand inflow restores γ = 1.
+        </div>
+        <div class="paper-note">The negative results stand. The inflow result is superseded: it does not follow for this fluid when the sound speed equals c. See the <a href="changelog.html#2026-12-30">changelog</a>.</div>
+      </div>
+
+      <div class="paper" id="paper2">
+        <div class="paper-header">
+          <div>
+            <div class="paper-title">
+              <a href="https://doi.org/10.5281/zenodo.20357342" target="_blank">
+                Emergent Newtonian Gravity from the Collective Acoustic Metric
+              </a>
+            </div>
+            <div class="paper-meta">
+              <span class="tag tag-gravity">gravity</span>
+              <span class="status status-published">Zenodo, Qeios Preprint</span> · <a
+                href="https://doi.org/10.32388/INA4A7.3" target="_blank">Qeios link</a>
+              <span class="status status-superseded">superseded in part</span>
+            </div>
+          </div>
+          <div class="paper-id">Paper 2</div>
+        </div>
+        <div class="paper-desc">
+          Analyses the inflow of Paper 1 as a collective effect of many solitons, and obtains G ~ c²/(ξ²ρ₀) from a postulated single-soliton potential.
+        </div>
+        <div class="paper-note">Builds on the inflow result of Paper 1, which is superseded. The scaling of G rests on that postulate and is not an independent derivation. See the <a href="changelog.html#2026-12-30">changelog</a>.</div>
+      </div>
 
       <div class="paper" id="paper0">
         <div class="paper-header">
@@ -385,55 +311,6 @@
           The empirical identity Ω_γ = α²; imposed as an exact constraint it maps the FIRAS photon temperature onto H₀ =
           68.15 km/s/Mpc, between the Planck and SH0ES values. Presented as a falsifiable empirical relation, not a
           derivation.
-        </div>
-      </div>
-
-      <div class="paper" id="paper1">
-        <div class="paper-header">
-          <div>
-            <div class="paper-title">
-              <a href="https://doi.org/10.5281/zenodo.20357104" target="_blank">
-                Conditions for Emergent Gravitational Light Bending from a Logarithmic Superfluid Vacuum
-              </a>
-            </div>
-            <div class="paper-meta">
-              <span class="tag tag-gravity">gravity</span>
-              <span class="status status-published">Zenodo, Qeios Preprint</span> · <a
-                href="https://doi.org/10.32388/OWEUNJ.7" target="_blank">Qeios link</a>
-            </div>
-          </div>
-          <div class="paper-id">Paper 1</div>
-        </div>
-        <div class="paper-desc">
-          The kinematic trap (γ = 0 for any real scalar field), the Madelung escape,
-          the static-metric pole (γ_static diverges at α = −1), and the Painlevé–Gullstrand flow yielding γ = 1 with
-          exactly achromatic propagation (ω = ck). Deriving that flow from collective dynamics is identified as the open
-          problem.
-        </div>
-      </div>
-
-      <div class="paper" id="paper2">
-        <div class="paper-header">
-          <div>
-            <div class="paper-title">
-              <a href="https://doi.org/10.5281/zenodo.20357342" target="_blank">
-                Emergent Newtonian Gravity from the Collective Acoustic Metric
-              </a>
-            </div>
-            <div class="paper-meta">
-              <span class="tag tag-gravity">gravity</span>
-              <span class="status status-published">Zenodo, Qeios Preprint</span> · <a
-                href="https://doi.org/10.32388/INA4A7.3" target="_blank">Qeios link</a>
-            </div>
-          </div>
-          <div class="paper-id">Paper 2</div>
-        </div>
-        <div class="paper-desc">
-          G_eff = c²/(ξ²ρ₀) from N-soliton collective response (single-soliton potential postulated as an ansatz).
-          The first-order density perturbation of the PG configuration vanishes identically (ε₁ = 0). PG flow is a
-          dynamical attractor of the imposed-potential Euler system (12.8% perturbation → 0.02%, slope −0.500) —
-          a test of stability, not of spontaneous emergence. The continuity mechanism is left open; a complete
-          resolution may require revisiting the single-field assumption.
         </div>
       </div>
 
@@ -459,31 +336,6 @@
           measured contrast. CMB acoustic peak invariance theorem (CAMB-verified). Parameter-free T_CMB(α, H₀)
           prediction
           matches FIRAS to 0.003%.
-        </div>
-      </div>
-
-      <div class="paper" id="paper4">
-        <div class="paper-header">
-          <div>
-            <div class="paper-title">
-              <a href="https://doi.org/10.5281/zenodo.20358340" target="_blank">
-                The Static Density Channel Cannot Source Gravity: Four No-Go Theorems
-              </a>
-            </div>
-            <div class="paper-meta">
-              <span class="tag tag-gravity">gravity</span>
-              <span class="status status-published">Zenodo</span>
-            </div>
-          </div>
-          <div class="paper-id">Paper 4</div>
-        </div>
-        <div class="paper-desc">
-          Retracts and replaces the earlier frozen-vacuum dark-matter proposal at this DOI. The conformal prefactor
-          Ω² = ρ/c_s, derived from the determinant identity, kills the first-order potential the earlier version read
-          off
-          the metric. Four theorems then close the static density channel entirely: induced response is Keplerian, no
-          barotropic EOS gives γ = 1, the potential vanishes and reverses at α = −1, and static wells are diverging
-          lenses. Gravity must live in the flow channel.
         </div>
       </div>
 
@@ -549,15 +401,9 @@
           <div class="paper-id">Paper 8</div>
         </div>
         <div class="paper-desc">
-          Gauging the condensate's U(1) phase symmetry yields Maxwell's equations; electric charge is
-          quantized by vortex winding (Q = ne). A no-go result shows the bulk vacuum cannot be gauged —
-          it would gain a Planck-scale photon mass — so the coupling lives in the topological sector:
-          the vacuum stays transparent, and the Meissner effect is recovered for charged matter, not the
-          vacuum. The gauge field propagates on the acoustic metric, and the conformal invariance of the
-          Maxwell action makes the emergent photon exactly achromatic while still deflected by the flow.
-          Electromagnetism and gravity are not symmetric in status: EM is a genuine gauge field on the
-          emergent geometry, whose collective flow remains an open problem.
+          Gauging the condensate's U(1) phase symmetry yields Maxwell's equations with an exactly massless, achromatic photon. A no-go result shows that the bulk vacuum cannot be gauged, since it would gain a Planck-scale photon mass, so the coupling lives in the topological defects. Why the bulk decouples remains the main open problem.
         </div>
+        <div class="paper-note">An earlier version claimed charge quantization (Q = ne). That claim was withdrawn in August 2026. Statements about gravitational deflection rely on Paper 1.</div>
       </div>
 
       <div class="paper" id="paper9">
@@ -577,162 +423,35 @@
           <div class="paper-id">Paper 9</div>
         </div>
         <div class="paper-desc">
-          The speed of light is the vacuum sound speed: δc/c = −ε. Around masses ε₁ = 0,
-          so solar-system constancy of c is derived and Cassini consistency automatic; light
-          bending is advective, not refractive. Gravitational and EM waves share one medium:
-          exactly zero multi-messenger lag. The naive refractive channel through frozen dark-matter
-          wells is excluded by strong-lensing time delays, bounding the photon–well coupling.
-          Decisive test: lensed repeating FRBs.
+          Treats the speed of light as the vacuum's sound speed, δc/c = −ε. Strong-lensing time delays exclude the simple refractive effect of static vacuum structure and bound any remaining one to a few percent of the Shapiro index. Proposed test: lensed repeating fast radio bursts.
         </div>
+        <div class="paper-note">The argument that c is constant around masses relies on the inflow result of Paper 1 and is under review.</div>
       </div>
 
-      <!--div class="paper" id="paper-inertia">
-        <div class="paper-header">
-          <div>
-            <div class="paper-title">
-              <a href="https://doi.org/10.55277/researchhub.3z0joqi1.9" target="_blank">
-                Emergent Inertia, Mass-Energy Equivalence, and the Helmholtz Decomposition of Charge and Spin
-              </a>
-            </div>
-            <div class="paper-meta">
-              <span class="tag tag-qm">quantum</span>
-              <span class="status status-published">ResearchHub</span>
-            </div>
-          </div>
-          <div class="paper-id">Inertia</div>
-        </div>
-        <div class="paper-desc">
-          F = ma from hydrodynamic added mass. E = mc² from momentum flux.
-          Charge = irrotational flow (divergence). Spin = solenoidal flow (curl).
-          su(2) from antisymmetric velocity gradient tensor.
-        </div>
-      </div>
-
-      <div class="paper" id="paper11">
-        <div class="paper-header">
-          <div>
-            <div class="paper-title">
-              <a href="https://doi.org/10.55277/researchhub.x7bw3yty.3" target="_blank">
-                The Quantum Hall Effect as Topological Phase-Locking
-              </a>
-            </div>
-            <div class="paper-meta">
-              <span class="tag tag-qm">quantum</span>
-              <span class="status status-published">ResearchHub</span>
-            </div>
-          </div>
-          <div class="paper-id">Paper 11</div>
-        </div>
-        <div class="paper-desc">
-          R_K = h/e² as circulation impedance. Landau levels as vortex-lattice modes.
-          σ_xy = νe²/h from winding number conservation. Reproduces IQHE to 10⁻⁹.
-        </div>
-      </div>
-      -->
-
-      <div class="paper" id="paper13">
-        <div class="paper-header">
-          <div>
-            <div class="paper-title">
-              <a href="https://doi.org/10.5281/zenodo.21346195" target="_blank">
-                Electromagnetism but Not Gravity: A Helmholtz–Gap No-Go Theorem for Single-Component Superfluid Vacuum
-                Models
-              </a>
-            </div>
-            <div class="paper-meta">
-              <span class="tag tag-em">electromagnetism</span>
-              <span class="status status-published">Zenodo</span>
-            </div>
-          </div>
-          <div class="paper-id">Paper 13</div>
-        </div>
-        <div class="paper-desc">
-          A single-component logarithmic superfluid vacuum cannot mechanically source the PG inflow
-          that gravity requires. Three arguments converge: a continuity/multipole bound (localized
-          sources give r⁻² or steeper, never r⁻¹ᐟ²), a gapped amplitude branch (Yukawa healing at
-          the Planck scale), and a Helmholtz argument — the gapless sector is divergence-free
-          circulation, i.e. electromagnetism. The transient loophole is closed numerically. Prescription:
-          gravity requires a second gapless compressible field.
-        </div>
-      </div>
-
-      <div class="paper" id="paper14">
-        <div class="paper-header">
-          <div>
-            <div class="paper-title">
-              <a href="https://doi.org/10.5281/zenodo.21461498" target="_blank">
-                No Scalar Companion: A Second No-Go Theorem for Mechanically Sourced Gravity in Logarithmic Superfluid
-                Vacuum
-              </a>
-            </div>
-            <div class="paper-meta">
-              <span class="tag tag-gravity">gravity</span>
-              <span class="status status-published">Zenodo</span>
-            </div>
-          </div>
-          <div class="paper-id">Paper 14</div>
-        </div>
-        <div class="paper-desc">
-          No linearly coupled scalar companion repairs the single-field gap. Density coupling breaks
-          the equivalence principle exactly (scale anomaly); energy coupling gives γ = 1 but a
-          parameter-free background instability, |c_B²|/c² = π(m_P/m_B)²; derivative coupling decouples
-          from static matter; conversion coupling is Josephson-locked, r_max ~ ℓ_P²/r_s. One mechanism:
-          the Planck-dense background turns every linear coupling against its purpose.
-        </div>
-      </div>
-
-      <div class="paper" id="paper15">
-        <div class="paper-header">
-          <div>
-            <div class="paper-title">
-              <a href="https://doi.org/10.5281/zenodo.21478683" target="_blank">
-                Critical Demixing as a False Gravity: the Relative Sector of a Two-Component Logarithmic Superfluid
-                Vacuum
-              </a>
-            </div>
-            <div class="paper-meta">
-              <span class="tag tag-gravity">gravity</span>
-              <span class="status status-published">Zenodo</span>
-            </div>
-          </div>
-          <div class="paper-id">Paper 15</div>
-        </div>
-        <div class="paper-desc">
-          An internal doublet's relative sector mediates the first mechanically generated universal
-          long-range attraction in the program — exactly solvable, GPU-confirmed, and identified as the
-          critical precursor of phase separation. Like-polarized matter attracts (1/d); an ensemble-inversion
-          theorem fixes the signs. Excluded as gravity twice: charge ∝ ΔN/a² (not energy) and the MICROSCOPE
-          bound, ~14 orders. Survives as a sub-gravitational fifth-force window.
-        </div>
-      </div>
-
+      <p class="section-intro">
+        <span id="paper10"></span><span id="paper11"></span><span id="paper-inertia"></span>Papers 7 and 10–12 are
+        early drafts and are not part of the current set. Their sources are in the
+        <a href="https://github.com/kulangiev/kulangiev.github.io/tree/main/papers" target="_blank">repository</a>.
+      </p>
     </section>
 
-    <!-- ============================================================ -->
     <section id="predictions">
       <h2>Testable Predictions</h2>
-
-      <!-- <div class="paper" style="border-left-color: var(--tag-predict);">
-        <h3>1. FRB Timing Residuals</h3>
-        <div class="paper-desc">
-          FRBs traversing cosmic voids arrive earlier than DM-predicted.
-          Testable with CHIME/FRB + SDSS/DESI cross-correlation.
-          Predicted magnitude: seconds for a 60 Mpc void crossing.
-        </div>
-      </div> -->
+      <p class="section-intro">
+        These come from the superfluid papers. The tensor-medium work does not yet make a numerical prediction.
+      </p>
 
       <div class="paper" style="border-left-color: var(--tag-predict);">
-        <h3>2. Environment-dependent speed of light (Paper 9)</h3>
+        <h3>1. Environment-dependent speed of light (Paper 9)</h3>
         <div class="paper-desc">
-          δc/c = −ε: c tracks vacuum density, not mass. Around masses ε₁ = 0, so c is
-          constant to O(U²) and Cassini-consistent automatically; bending is advective, not refractive.
-          Gravitational and EM waves share one medium — exactly zero multi-messenger lag. Decisive test:
-          lensed repeating FRBs against the strong-lensing time-delay bound.
+          If the speed of light tracks vacuum density, δc/c = −ε, then lensed repeating fast radio bursts would show
+          differential delays between images. Existing strong-lensing time delays already bound the effect to a few
+          percent of the Shapiro index.
         </div>
       </div>
 
       <div class="paper" style="border-left-color: var(--tag-predict);">
-        <h3>3. Declining H₀(z) from the local matter void (Paper 3)</h3>
+        <h3>2. Declining H₀(z) from the local matter void (Paper 3)</h3>
         <div class="paper-desc">
           The two Hubble values are two real expansion rates: the KBC matter void expands faster than the
           cosmic mean, so any probe measured within it — ladder, sirens, or time-delay — reads the elevated
@@ -743,7 +462,7 @@
       </div>
 
       <div class="paper" style="border-left-color: var(--tag-predict);">
-        <h3>4. CMB acoustic peak invariance under vacuum density variations</h3>
+        <h3>3. CMB acoustic peak invariance under vacuum density variations</h3>
         <div class="paper-desc">
           Theorem proven in Paper 3 and verified with CAMB: peak positions θ_ℓ are exact invariants
           under δρ₀/ρ₀ variations because both r_s and d_C scale linearly with the local sound speed.
@@ -753,7 +472,7 @@
       </div>
 
       <div class="paper" style="border-left-color: var(--tag-predict);">
-        <h3>5. Parameter-free T_CMB(α, H₀) prediction</h3>
+        <h3>4. Parameter-free T_CMB(α, H₀) prediction</h3>
         <div class="paper-desc">
           From the empirical relation Ω_γ = α² (Paper 0), promoted in Paper 3 to a framework
           postulate and combined with Friedmann:
@@ -763,7 +482,7 @@
       </div>
 
       <div class="paper" style="border-left-color: var(--tag-predict);">
-        <h3>6. Sub-gravitational fifth force from the relative sector (Paper 15)</h3>
+        <h3>5. Sub-gravitational fifth force from the relative sector (Paper 15)</h3>
         <div class="paper-desc">
           A two-component vacuum's relative sector mediates universal attraction within a polarization
           class (1/d at the symmetry point, Yukawa under breaking), with charge ∝ ΔN/a². Composition-dependent
@@ -771,10 +490,8 @@
           a target for equivalence-principle and fifth-force searches.
         </div>
       </div>
-
     </section>
 
-    <!-- ============================================================ -->
     <section id="contact">
       <h2>Contact</h2>
       <p class="contact-line">Email: <a href="mailto:bennybk.research@gmail.com">bennybk.research@gmail.com</a></p>
@@ -784,20 +501,9 @@
 
   <footer>
     <div class="container">
-      © 2026 B. B. Kulangiev · Last updated <span id="last-updated-month">April</span> <span
-        id="last-updated-year">2026</span>
+      © 2026 B. B. Kulangiev · Last updated December 2026 · <a href="changelog.html">Changelog</a>
     </div>
   </footer>
-
-  <script>
-    const monthNames = [
-      'January', 'February', 'March', 'April', 'May', 'June',
-      'July', 'August', 'September', 'October', 'November', 'December'
-    ];
-    const now = new Date();
-    document.getElementById('last-updated-month').textContent = monthNames[now.getMonth()];
-    document.getElementById('last-updated-year').textContent = now.getFullYear();
-  </script>
 
 </body>
 
