@@ -27,7 +27,7 @@ This section takes precedence over older entries below, which were last revised 
 | ID | Title (abbreviated) | State |
 |---|---|---|
 | T1 | Sign of the induced Newton constant | Deposited 13 Oct 2026 |
-| T2 | What a medium must be to produce gravity | v6 deposited 19 Dec 2026 |
+| T2 | What a medium must be to produce gravity | v7 deposited 2 Jan 2027 |
 | T3 | Running dilaton in the IKKT model | Deposited 20 Nov 2026 |
 | P1 | Light bending | v24 deposited. **γ = 1 from the inflow is superseded**; negative results stand |
 | P2 | Collective flow and G | v23 deposited. **Superseded in part** with P1 |
